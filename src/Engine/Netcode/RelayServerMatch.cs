@@ -670,7 +670,7 @@ namespace Royale2D
         {
             if (inputs.Count == 0) return true;
 
-            int maxFrameCount = 4 * Math.Max(settings.maxDelayFrames, settings.delayFrames) + 60;
+            int maxFrameCount = settings.GetMaxDisconnectFrameCount();
             int firstFrame = inputs.Keys.Min();
             int lastFrame = inputs.Keys.Max();
             return firstFrame >= 0 && inputs.Count <= maxFrameCount && lastFrame - firstFrame + 1 == inputs.Count;

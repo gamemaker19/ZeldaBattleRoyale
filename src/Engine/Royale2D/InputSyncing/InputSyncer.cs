@@ -620,7 +620,11 @@ namespace Royale2D
 
                 // Should never be behind more than the number of delay frames - 1, even with respect to a DC'ing player.
                 // The extra - 2 is just safety to account for potential off-by-one errors, and maxDelayFrames covers us for dynamic delay frames
-                for (int i = Math.Max(frameNum - maxDelayFrames - 3, 0); i <= lastCompletedFrameISaw; i++)
+                int firstFrame = Math.Max(frameNum - maxDelayFrames - 3, 0);
+                // A dead player or spectator can lag further behind, and the relay server would throw out a report that long. The newest frames
+                // are the ones that matter, since they decide the last final frame
+                firstFrame = Math.Max(firstFrame, lastCompletedFrameISaw - onlineMatch.settings.GetMaxDisconnectFrameCount() + 1);
+                for (int i = firstFrame; i <= lastCompletedFrameISaw; i++)
                 {
                     lastCompletedFramesISaw[i] = disconnectedPlayer.frameToInputs[i];
                 }

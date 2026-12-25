@@ -92,6 +92,9 @@ namespace Royale2D
             botTeamCount = botTeamSize <= 0 ? 0 : Math.Max(0, cpuCount / botTeamSize);
         }
 
+        // The most frames of a disconnected player's inputs a client can report. The relay server rejects longer reports
+        public int GetMaxDisconnectFrameCount() => 4 * Math.Max(maxDelayFrames, delayFrames) + 60;
+
         public static string SanitizeMatchName(string? name)
         {
             name = Regex.Replace((name ?? "").Trim(), @"[^ -~]+", "?");
