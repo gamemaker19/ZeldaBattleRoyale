@@ -42,7 +42,7 @@ A fork's versions are its own. Since the new `AppId` already separates it from t
 None of these use `AppId`, so a fork that doesn't change them shares them with the original on the same machine:
 
 - **Save folder:** `Documents/<DocumentsFolderName>` when the player chose (or on Mac, allowed) Documents, otherwise the game folder. It holds `options.txt`, `controls.txt`, `servers.txt`, `replays/`, logs, presets and **`custom_assets/`** (custom maps, skins and sprite exports). A fork sharing it would load the original's options and custom content, and list replays it can't play. Change `PathConstants.DocumentsFolderName`.
-- **Debug folder:** the desktop (`PathConstants.debugFolderPath`). Dev-only output: debug logs, screenshots, `diagsessions/`, `r2d_*` files, and the editors' `map_editor_config.json` and `sprite_editor_config.json`. Only matters if you develop the original and a fork on the same machine.
+- **Debug folder:** the desktop (`PathConstants.debugFolderPath`). Dev-only output: debug logs, screenshots, `diagsessions/` and `r2d_*` files, plus the editors' and AudioFileAdjuster's configs if `saveDevConfigsOnDesktop` is set to true. Only matters if you develop the original and a fork on the same machine.
 - **Editor workspaces:** `workspace_preferences.json` (gitignored) inside each workspace holds the dev's own paths.
 
 ## Networking

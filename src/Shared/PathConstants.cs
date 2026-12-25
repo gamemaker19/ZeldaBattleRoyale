@@ -5,13 +5,17 @@ public static class PathConstants
     public const string DocumentsFolderName = Versions.GameName;
     public const string OptionsFileName = "options.txt";
 
-    // Where debug output (logs, screenshots, exported images, editor configs, etc) is written. Currently the desktop
+    // Where debug output (logs, screenshots, exported images, etc) is written. Currently the desktop
     public static readonly FolderPath debugFolderPath = new(GetDesktopRawFolderPath());
 
     // Where profiler captures (.diagsession) and their analyzer reports go
     public static readonly FolderPath diagsessionsFolderPath = debugFolderPath.AppendFolder("diagsessions");
 
     public static readonly FolderPath appFolderPath = new(AppContext.BaseDirectory);
+
+    // Set to true to keep the dev tools' configs (Debug builds of the editors, and AudioFileAdjuster) on the desktop instead of next to each tool
+    static readonly bool saveDevConfigsOnDesktop = false;
+    public static readonly FolderPath devConfigFolderPath = saveDevConfigsOnDesktop ? debugFolderPath : appFolderPath;
 
     // Resolves a path relative to the application folder. Use this instead of a bare relative path, which resolves against the
     // working directory and so depends on how the program was launched (i.e. "../../assets" from a shallow one landed in C:/assets)

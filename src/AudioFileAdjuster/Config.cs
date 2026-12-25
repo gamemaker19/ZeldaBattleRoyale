@@ -8,7 +8,7 @@ namespace AudioFileAdjuster;
 // A missing or empty file, a key or section left out of it, or an empty section uses the defaults here
 public class Config
 {
-    public static readonly FilePath filePath = PathConstants.debugFolderPath.AppendFile("audio_file_adjuster_config.ini");
+    public static readonly FilePath filePath = PathConstants.devConfigFolderPath.AppendFile("audio_file_adjuster_config.ini");
 
     // false = volume normalization (sound grid), true = loop point finder (music list)
     public bool loopFinderMode = false;

@@ -36,7 +36,7 @@ public partial class Config
     static FilePath GetConfigFilePath()
     {
 #if DEBUG
-        return PathConstants.debugFolderPath.AppendFile(ConfigFileName);
+        return PathConstants.devConfigFolderPath.AppendFile(ConfigFileName);
 #else
         if (!saveInAppFolder && !appFolderConfigFilePath.Exists() && documentsFolderPath?.Exists() == true)
         {
