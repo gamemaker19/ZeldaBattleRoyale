@@ -25,6 +25,7 @@ namespace Royale2D
 
         public List<GridCoords> path = new();
         public int pathIndex;
+        // While set, a worker thread may be writing path, so nothing else can read it
         Task? updatePathTask;
         bool recomputePathRequested;
         bool useLiveAStar;
@@ -168,7 +169,7 @@ namespace Royale2D
         // counting at maxTiles. A ledge jump or the path's end breaks the run too, so moving straight down it never runs into anything
         public int GetStraightTilesAhead(IntPoint step, int maxTiles)
         {
-            if (bot.character.section.name != sectionName) return 0;
+            if (updatePathTask != null || bot.character.section.name != sectionName) return 0;
 
             int count = 0;
             for (int i = pathIndex + 1; i < path.Count && count < maxTiles; i++)
@@ -201,7 +202,7 @@ namespace Royale2D
         // so moving straight along step keeps passing through the path's nodes
         public bool IsLinedUpAlong(IntPoint step, int maxOffset)
         {
-            if (pathIndex >= path.Count || bot.character.section.name != sectionName) return false;
+            if (updatePathTask != null || pathIndex >= path.Count || bot.character.section.name != sectionName) return false;
 
             FdPoint rel = path[pathIndex].ToNavMeshNodeFdPoint() - bot.GetCurrentOrPredictedCenterPos();
             Fd along = (rel.x * step.x) + (rel.y * step.y);
@@ -256,7 +257,7 @@ namespace Royale2D
         // can't lift it right now should let go of what's stopping it before walking into it
         public bool IsObstructedJustAhead()
         {
-            if (bot.character.section.name != sectionName) return false;
+            if (updatePathTask != null || bot.character.section.name != sectionName) return false;
             int endIndex = Math.Min(pathIndex + 2, path.Count);
             for (int i = pathIndex; i < endIndex; i++)
             {
