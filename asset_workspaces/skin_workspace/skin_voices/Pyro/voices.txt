@@ -1,0 +1,2 @@
+need arrows: need rupees, need magic, need weapon, need heart piece
+enemy up: enemy down, enemy left, enemy right

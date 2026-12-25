@@ -1,0 +1,15 @@
+{
+  "name": "Garfield",
+  "author": "Fwiller",
+  "file": "garfield.2.zspr",
+  "version": 2,
+  "vtversion": "26",
+  "tags": [
+    "Male",
+    "Animal"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

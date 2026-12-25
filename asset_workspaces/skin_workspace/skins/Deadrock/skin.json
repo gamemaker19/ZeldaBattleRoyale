@@ -1,0 +1,15 @@
+{
+  "name": "Deadrock",
+  "author": "Glan",
+  "file": "deadrock.1.zspr",
+  "version": 1,
+  "vtversion": "30",
+  "tags": [
+    "Legend of Zelda",
+    "ALTTP NPC"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleExecutable</key>
+	<string>$(ExeName)</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.zbr.engine</string>
+	<key>CFBundleName</key>
+	<string>$(GameName)</string>
+	<key>CFBundleDisplayName</key>
+	<string>$(GameName)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(EngineVersion)</string>
+	<key>CFBundleVersion</key>
+	<string>$(EngineVersion)</string>
+	<key>CFBundleIconFile</key>
+	<string>icon.icns</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.games</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>$(GameName) saves your settings, controls, logs and replays in Documents/$(GameName).</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>$(GameName) connects to other players and relay servers on your local network for LAN matches.</string>
+</dict>
+</plist>

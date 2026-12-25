@@ -1,0 +1,61 @@
+{
+  "layers": [
+    {
+      "tileGrid": "IAAdAHALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALLAxzCzwgcws8IHMLPCBzCzwgcws8IHMLPCAfDHALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAssDC0Mdwt4C3cLeAt3C3gLdwt4C3cLeAt3C3gLHgwfDHALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwCywMLQwuDH8Lfgt/C34Lfwt+C38Lfgt/C34Lfwt+Cx0MHgwfDHALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALLAwtDC4MngyGC4cLhguHC4YLhwuGC4cLhguHC4YLhwuhDB0MHgwfDHALcAtwC3ALcAtwC3ALcAtwC3ALcAssDC0MLgyeDJ8MmQuaC5kLmguZC5oLmQuaC5kLmguZC5oLoAyhDB0MHgwfDHALcAtwC3ALcAtwC3ALcAtwCywMLQwuDJ4MnwyTC5ILkwuSC5MLkguTC5ILkwuSC5MLkguTC5ILoAyhDB0MHgwfDHALcAtwC3ALcAtwC3ALLAwtDC4MngyfDJkLmgsRDRINEg0SDRINEg0SDRINEg0SDRINFQ2ZC5oLoAyhDB0MHgwfDHALcAtwC3ALcAssDC0MLgyeDJ8MkwuSC5MLGg3lG+Qb5RvkG+Ub5BvlG+Qb5RvkGyENkguTC5ILoAyhDB0MHgwfDHALcAtwC3ALewt8C5ALkQuZC5oLEQ0SDVMg6xvqG+sb6hvrG+ob6xvqG+sb6htUIBINFQ2ZC5oLlguXC4ELggtwC3ALcAtwCz0ggwuEC5gLkguTCxoN5RvkG+Ub5BvlG+Qb5RvkG+Ub5BvlG+Qb5RvkGyENkguTC50LjguPCz4gcAtwC3ALcAt7C3wLkAuRC5kLmgsaDesb6hvrG+ob6xvqG+sb6hvrG+ob6xvqG+sb6hshDZkLmguWC5cLgQuCC3ALcAtwC3ALPSCDC4QLmAuSC5MLQQ1CDUINQg1VIOUb5BvlG+Qb5RvkG1YgQg1CDUINQw2SC5MLnQuOC48LPiBwC3ALcAtwC3sLfAuQC5ELmQuaCz8gQCBBIEIgGg3rG+ob6xvqG+sb6hshDT8gQCBBIEIgmQuaC5YLlwuBC4ILcAtwC3ALcAs9IIMLhAuYC5ILkwtDIEQgRSBGIEENQg1CDUINQg1CDUINQw1DIEQgRSBGIJILkwudC44Ljws+IHALcAtwC3ALewt8C5ALkQuZC5oLRyBIIEkgSiCZC5oLmQuaC5kLmguZC5oLRyBIIEkgSiCZC5oLlguXC4ELggtwC3ALcAtwCz0ggwuEC5gLkguTC0sgTCBNIE4gkguTC5ILkwuSC5MLkguTC0sgTCBNIE4gkguTC50LjguPCz4gcAtwC3ALcAt7C3wLkAuRC5kLmguZC5oLmQuaC5kLmguZC5oLmQuaC5kLmguZC5oLmQuaC5kLmguWC5cLgQuCC3ALcAtwC3ALPSCDC4QLmAuSC5MLkguTC5ILkwuSC5MLkguTC5ILkwuSC5MLkguTC5ILkwuSC5MLnQuOC48LPiBwC3ALcAtwCysMKgwpDOIM4wyaC5kLmguZC5oLmQuaC5kLmguZC5oLmQuaC5kLmguZC5oLmQvJDMoMOQw6DDsMcAtwC3ALcAtwCysMKgwpDOIM4wySC5MLkguTC5ILkwuSC5MLkguTC5ILkwuSC5MLkguTC8kMygw5DDoMOwxwC3ALcAtwC3ALcAtwCysMKgwpDOIM4wyaC5kLmguZC5oLmQuaC5kLmguZC5oLmQuaC5kLyQzKDDkMOgw7DHALcAtwC3ALcAtwC3ALcAtwCysMKgwpDOIM4wySC5MLkguTC5ILkwuSC5MLkguTC5ILkwvJDMoMOQw6DDsMcAtwC3ALcAtwC3ALcAtwC3ALcAtwCysMKgwpDOIMsQuyC7ELsgvIC8kLygvLC7ELsguxC7ILygw5DDoMOwxwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwCysMKgwpDLgLtwu4C7cLzAvNC84Lzwu4C7cLuAu3CzkMOgw7DHALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwCysMKgy9C74LvQu+C9AL0QvSC9MLvQu+C70Lvgs6DDsMcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwCysMxAtQIMQLUCBRINUL1gtSIMQLUCDEC1AgOwxwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3AL"
+    }
+  ],
+  "instances": [
+    {
+      "name": "25",
+      "pos": {
+        "x": 128,
+        "y": 228
+      },
+      "instanceType": "Entrance",
+      "entranceData": {
+        "direction": "up"
+      }
+    },
+    {
+      "name": "BigFairy",
+      "pos": {
+        "x": 128,
+        "y": 88
+      },
+      "instanceType": "BigFairy"
+    }
+  ],
+  "zones": [],
+  "defaultMusicName": "fairy_fountain",
+  "navMesh": {
+    "nodes": [
+      {
+        "id": 0,
+        "type": 1,
+        "coords": {
+          "i": 25,
+          "j": 15
+        },
+        "neighbors": [
+          1
+        ],
+        "entranceName": "25"
+      },
+      {
+        "id": 1,
+        "type": 4,
+        "coords": {
+          "i": 11,
+          "j": 16
+        },
+        "neighbors": [
+          0
+        ]
+      }
+    ]
+  },
+  "dropData": {
+    "dropTileCoordHashes": [],
+    "fluteDropTileCoordHashes": []
+  }
+}

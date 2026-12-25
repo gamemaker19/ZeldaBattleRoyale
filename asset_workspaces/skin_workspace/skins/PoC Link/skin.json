@@ -1,0 +1,14 @@
+{
+  "name": "PoC Link",
+  "author": "Nolouls",
+  "file": "poc-link.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.11",
+  "tags": [
+    "Link"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+<link rel="shortcut icon" href="icon.png" />
+<title>Hosting an Internet Server - The Legend of Zelda: Battle Royale</title>
+</head>
+<body>
+
+<header id="hero"></header>
+
+<main id="content">
+
+  <section class="panel prose" id="overview">
+    <h2><span class="gem"></span>Hosting an Internet Server<span class="gem"></span></h2>
+    <p>
+      To play over the internet without a VPN, someone in your group runs the standalone relay server on a machine everyone can reach: usually a cloud server, i.e. an Azure or AWS virtual machine, or a home machine with its ports forwarded on the router.
+      Players then add the server's address to their <code>servers.txt</code> and connect to it (see <a href="netplay.html#internet">Internet (Hosted Server)</a>).
+    </p>
+    <p>
+      See <a href="netplay.html#relay-server">Relay Server</a> on the Netplay page for the download, which machines it runs on and the ports it uses, and <a href="netplay.html#security">Security</a> for what to keep in mind when hosting one.
+    </p>
+  </section>
+
+  <section class="panel prose" id="azure">
+    <h2><span class="gem"></span>Azure Example<span class="gem"></span></h2>
+    <p>
+      On Azure, the relay server runs on a virtual machine (VM). Here's what to keep in mind when creating one:
+    </p>
+    <ul>
+      <li>
+        <strong>Size:</strong> pick an x64 size. ARM sizes, like the Ampere ones with a "p" in their name (i.e. <code>Standard_D2ps_v5</code>), won't run the relay server.
+        The relay server only forwards players' inputs and doesn't run the game itself, so it needs very little. A small 2 vCPU size like <code>Standard_B2als_v2</code>, which the example below uses, is plenty for a group of friends.
+        That's a burstable size, which builds up CPU credits while idle and spends them when busy, so if the VM's "CPU Credits Remaining" chart keeps hitting zero during play, move up a size.
+        A Windows VM needs about 4 GB of memory, while a Linux one can go smaller.
+      </li>
+      <li><strong>Region:</strong> pick one close to your players, since inputs that go through the server travel there and back. For a group spread out across a country, run one in each half and add both to <code>servers.txt</code>.</li>
+      <li><strong>Public IP address:</strong> make it static, so the address players put in <code>servers.txt</code> doesn't change when the VM restarts.</li>
+      <li>
+        <strong>Network security group:</strong> this is Azure's firewall. Allow inbound TCP and UDP 10000-10100 for the relay server, and remote desktop (TCP 3389) if you manage the VM that way.
+        Consider limiting remote desktop's source to your own IP address rather than anyone.
+      </li>
+      <li>
+        <strong>Cost:</strong> stopping the VM from the Azure portal stops its compute charges, though its disk and static IP address are still billed while it's stopped. Leaving the VM running all the time is usually the biggest cost.
+        Data the server sends out is also billed past a monthly free amount (100 GB at the time of writing). A full 16 player match with everyone's inputs going through the server sends roughly 6 GB an hour, and a match with a few players and bots under 1 GB.
+      </li>
+    </ul>
+    <p>
+      Once the VM is running, connect to it with remote desktop, download the <a href="netplay.html#relay-server">relay server</a> and run it, and open its ports in the VM's own firewall too (see <a href="#troubleshooting">Troubleshooting</a>).
+    </p>
+
+    <h3>Example template</h3>
+    <p>
+      This Azure Resource Manager (ARM) template creates a Windows Server VM with a static public IP address and a network security group set up as above.
+      To use it, search for "Deploy a custom template" in the Azure portal, choose "Build your own template in the editor", paste it in, then pick a resource group and region, and enter a VM name, admin username and password.
+      Change the size to suit you, and deploy it again with another region and name for a second server.
+    </p>
+    <pre class="scrollable"><code>{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "vmName": {
+            "defaultValue": "RelayVM",
+            "type": "String"
+        },
+        "location": {
+            "defaultValue": "[resourceGroup().location]",
+            "type": "String"
+        },
+        "adminUsername": {
+            "type": "String"
+        },
+        "adminPassword": {
+            "type": "SecureString"
+        }
+    },
+    "variables": {
+        "nsgName": "[concat(parameters('vmName'), '-nsg')]",
+        "ipName": "[concat(parameters('vmName'), '-ip')]",
+        "vnetName": "[concat(parameters('vmName'), '-vnet')]",
+        "nicName": "[concat(parameters('vmName'), '-nic')]"
+    },
+    "resources": [
+        {
+            "type": "Microsoft.Network/networkSecurityGroups",
+            "apiVersion": "2025-09-01",
+            "name": "[variables('nsgName')]",
+            "location": "[parameters('location')]",
+            "properties": {
+                "securityRules": [
+                    {
+                        "name": "InboundNetcodePorts",
+                        "properties": {
+                            "sourcePortRange": "*",
+                            "destinationPortRange": "10000-10100",
+                            "sourceAddressPrefix": "*",
+                            "destinationAddressPrefix": "*",
+                            "priority": 100,
+                            "protocol": "*",
+                            "access": "Allow",
+                            "direction": "Inbound"
+                        }
+                    },
+                    {
+                        "name": "RDPInbound",
+                        "properties": {
+                            "sourcePortRange": "*",
+                            "destinationPortRange": "3389",
+                            "sourceAddressPrefix": "*",
+                            "destinationAddressPrefix": "*",
+                            "priority": 120,
+                            "protocol": "TCP",
+                            "access": "Allow",
+                            "direction": "Inbound"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "type": "Microsoft.Network/publicIPAddresses",
+            "apiVersion": "2025-09-01",
+            "name": "[variables('ipName')]",
+            "location": "[parameters('location')]",
+            "sku": {
+                "name": "Standard",
+                "tier": "Regional"
+            },
+            "properties": {
+                "publicIPAddressVersion": "IPv4",
+                "publicIPAllocationMethod": "Static",
+                "idleTimeoutInMinutes": 4
+            }
+        },
+        {
+            "type": "Microsoft.Network/virtualNetworks",
+            "apiVersion": "2025-09-01",
+            "name": "[variables('vnetName')]",
+            "location": "[parameters('location')]",
+            "properties": {
+                "addressSpace": {
+                    "addressPrefixes": [
+                        "172.16.0.0/16"
+                    ]
+                },
+                "subnets": [
+                    {
+                        "name": "default",
+                        "properties": {
+                            "addressPrefixes": [
+                                "172.16.0.0/24"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "type": "Microsoft.Network/networkInterfaces",
+            "apiVersion": "2025-09-01",
+            "name": "[variables('nicName')]",
+            "location": "[parameters('location')]",
+            "dependsOn": [
+                "[resourceId('Microsoft.Network/publicIPAddresses', variables('ipName'))]",
+                "[resourceId('Microsoft.Network/virtualNetworks', variables('vnetName'))]",
+                "[resourceId('Microsoft.Network/networkSecurityGroups', variables('nsgName'))]"
+            ],
+            "properties": {
+                "ipConfigurations": [
+                    {
+                        "name": "ipconfig1",
+                        "properties": {
+                            "privateIPAllocationMethod": "Dynamic",
+                            "publicIPAddress": {
+                                "id": "[resourceId('Microsoft.Network/publicIPAddresses', variables('ipName'))]"
+                            },
+                            "subnet": {
+                                "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets', variables('vnetName'), 'default')]"
+                            }
+                        }
+                    }
+                ],
+                "networkSecurityGroup": {
+                    "id": "[resourceId('Microsoft.Network/networkSecurityGroups', variables('nsgName'))]"
+                }
+            }
+        },
+        {
+            "type": "Microsoft.Compute/virtualMachines",
+            "apiVersion": "2026-04-01",
+            "name": "[parameters('vmName')]",
+            "location": "[parameters('location')]",
+            "dependsOn": [
+                "[resourceId('Microsoft.Network/networkInterfaces', variables('nicName'))]"
+            ],
+            "properties": {
+                "hardwareProfile": {
+                    "vmSize": "Standard_B2als_v2"
+                },
+                "storageProfile": {
+                    "imageReference": {
+                        "publisher": "MicrosoftWindowsServer",
+                        "offer": "WindowsServer",
+                        "sku": "2025-datacenter-azure-edition",
+                        "version": "latest"
+                    },
+                    "osDisk": {
+                        "osType": "Windows",
+                        "createOption": "FromImage",
+                        "caching": "ReadWrite",
+                        "deleteOption": "Delete"
+                    },
+                    "diskControllerType": "SCSI"
+                },
+                "osProfile": {
+                    "computerName": "[parameters('vmName')]",
+                    "adminUsername": "[parameters('adminUsername')]",
+                    "adminPassword": "[parameters('adminPassword')]",
+                    "windowsConfiguration": {
+                        "provisionVMAgent": true,
+                        "enableAutomaticUpdates": true,
+                        "patchSettings": {
+                            "patchMode": "AutomaticByPlatform",
+                            "automaticByPlatformSettings": {
+                                "rebootSetting": "IfRequired"
+                            },
+                            "assessmentMode": "ImageDefault",
+                            "enableHotpatching": true
+                        }
+                    }
+                },
+                "securityProfile": {
+                    "uefiSettings": {
+                        "secureBootEnabled": true,
+                        "vTpmEnabled": true
+                    },
+                    "securityType": "TrustedLaunch"
+                },
+                "networkProfile": {
+                    "networkInterfaces": [
+                        {
+                            "id": "[resourceId('Microsoft.Network/networkInterfaces', variables('nicName'))]",
+                            "properties": {
+                                "deleteOption": "Delete"
+                            }
+                        }
+                    ]
+                },
+                "diagnosticsProfile": {
+                    "bootDiagnostics": {
+                        "enabled": true
+                    }
+                }
+            }
+        }
+    ]
+}</code></pre>
+  </section>
+
+  <section class="panel prose" id="troubleshooting">
+    <h2><span class="gem"></span>Troubleshooting<span class="gem"></span></h2>
+    <p>
+      A standalone <a href="netplay.html#relay-server">relay server</a> on a cloud server, i.e. an Azure or AWS virtual machine, usually sits behind two firewalls: the machine's own, and the cloud provider's in front of it.
+      Both have to let in the relay server ports. If TCP is blocked, players get "No response from the server" when they try to connect, and if only UDP is blocked, they get an error saying the server didn't respond over UDP. Unlike a player's own machine, a server has nobody around to click a firewall prompt, so open the ports yourself.
+      The UDP range below covers up to 101 matches at once, so widen it if you expect more.
+    </p>
+
+    <h3>Windows server firewall</h3>
+    <p>Run these in PowerShell as administrator on the server:</p>
+    <pre><code>New-NetFirewallRule -DisplayName "ZBR Relay TCP" -Direction Inbound -Protocol TCP -LocalPort 10000 -Action Allow
+New-NetFirewallRule -DisplayName "ZBR Relay UDP" -Direction Inbound -Protocol UDP -LocalPort 10000-10100 -Action Allow</code></pre>
+    <p>These are mainly for servers. On a player's own machine, allowing the game at the firewall prompt does the same job.</p>
+
+    <h3>Linux server firewall</h3>
+    <p>
+      Which firewall a Linux server uses depends on its distro, and many cloud images ship with it turned off. On Ubuntu and Debian, it's usually <code>ufw</code>.
+      Check it with <code>sudo ufw status</code>, and if it's active, run:
+    </p>
+    <pre><code>sudo ufw allow 10000/tcp
+sudo ufw allow 10000:10100/udp</code></pre>
+    <p>On Fedora, CentOS, Rocky, AlmaLinux and Amazon Linux, it's usually <code>firewalld</code>. Check it with <code>sudo firewall-cmd --state</code>, and if it's running, run:</p>
+    <pre><code>sudo firewall-cmd --permanent --add-port=10000/tcp --add-port=10000-10100/udp
+sudo firewall-cmd --reload</code></pre>
+    <p>If neither is running, the machine itself likely isn't blocking anything, and the cloud provider's firewall is the one to check.</p>
+
+    <h3>Cloud provider firewall</h3>
+    <ul>
+      <li>
+        The cloud provider's firewall blocks incoming connections even when the machine's own firewall allows them. It blocks everything by default, apart from anything you opened when creating the machine, like remote desktop or SSH.
+        Add inbound rules for TCP 10000 and UDP 10000-10100 there too.
+      </li>
+      <li><strong>Azure:</strong> it's the network security group. Open the VM's "Networking" page, then "Add inbound port rule".</li>
+      <li><strong>AWS:</strong> it's the instance's security group. Open the instance's "Security" tab, click its security group, then edit the inbound rules.</li>
+      <li>Other providers have something similar, often called a security group or a firewall in the server's network settings.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer></footer>
+
+</body>
+</html>

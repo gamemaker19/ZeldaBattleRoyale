@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scripts</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-root="" data-page="scripts">
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main>
+    <div class="content">
+      <h1>Scripts</h1>
+      <p class="lead">Scripts are short typed commands that automate an editor task, like generating a map's bot nav mesh or removing unused tiles.</p>
+      <p>Both editors have scripts. They cover jobs that would be tedious by hand, or too specialized to deserve their own button. Many of the <a href="mapmaking/exporting_and_sharing.html">mapmaking</a> steps are done with scripts.</p>
+
+      <h2 id="running">Running a script</h2>
+      <ol>
+        <li>Type the script's name into the <strong>Script</strong> box, i.e. <code>ru</code>.</li>
+        <li>If the script takes arguments, add them after the name, separated by spaces, i.e. <code>nen d3</code>.</li>
+        <li>Press <strong>Run Script</strong>.</li>
+      </ol>
+      <p>The Script box keeps its text between sessions, so a script you run often is ready to go next time.</p>
+      <p>If the name doesn't match a script, the editor shows an "Invalid script command" error. If a script fails while running, the editor shows the error message instead of crashing.</p>
+
+      <h2 id="finding">Finding scripts</h2>
+      <p>Choose <strong>Edit &gt; Show Scripts</strong> from the top menu (or run the <code>ss</code> script) to list every script with a short description, grouped by category such as Nav Mesh, Drop Zones or Tile Cleanup. Descriptions also say how to use scripts that take arguments, i.e. <code>nen &lt;name&gt;</code>.</p>
+
+      <h2 id="selection">What a script works on</h2>
+      <p>Many scripts act on what's currently selected or open: the selected map section, tiles, nodes or sprite. For example, <code>es</code> exports the selected section's selected layers as an image. Check the description before running one, and select the right things first.</p>
+      <p>Others act on the whole workspace at once, like <code>apd</code>, which rebuilds the drop tiles of every map section with drop markers.</p>
+
+      <h2 id="undo">Undo and saving</h2>
+      <p>Most scripts make normal edits you can undo with <kbd>Ctrl</kbd>+<kbd>Z</kbd> and save as usual. Some can't be undone: they save to disk as soon as they run and clear your undo history.</p>
+      <div class="warning">
+        <p>Save and back up your workspace (i.e. commit it, if you use git) before running a script you haven't used before, especially one that can't be undone.</p>
+      </div>
+
+      <h2 id="writing">Writing your own scripts</h2>
+      <p>Scripts are written by the editors' developers and compiled into the editors themselves, so there's no way to add your own to a downloaded editor. If you're comfortable with code, you can build and run the editors from source and write your own scripts there to automate any of your specific tedious tasks imaginable.</p>
+    </div>
+  </main>
+</div>
+<script src="nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "Catgirl (Hidari)",
+  "shortName": "Catgirl",
+  "author": "Hidari",
+  "file": "catgirl-hidari.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.5",
+  "tags": [
+    "Personality"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

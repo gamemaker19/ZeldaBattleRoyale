@@ -1,0 +1,17 @@
+{
+  "mapDisplayName": "Temple of Time",
+  "gameMode": "Gladiator",
+  "spawnConfigs": {
+    "1v1": "b,g",
+    "2v2": "a,c,f,h",
+    "1v2": "b,f,h",
+    "1v3": "b,f,g,h",
+    "1v1v1": "b,d,g",
+    "1v1v1v1": "b,d,e,g"
+  },
+  "stormConfigs": [
+    { "name": "Default", "waitSecondsByCircle": [60], "shrinkSecondsByCircle": [60] },
+    { "name": "Fast", "waitSecondsByCircle": [30], "shrinkSecondsByCircle": [30] },
+    { "name": "Slow", "waitSecondsByCircle": [90], "shrinkSecondsByCircle": [90] }
+  ]
+}

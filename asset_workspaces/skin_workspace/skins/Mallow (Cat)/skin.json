@@ -1,0 +1,17 @@
+{
+  "name": "Mallow (Cat)",
+  "shortName": "Mallow",
+  "author": "FedoraFriday",
+  "file": "mallow-cat.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.5",
+  "tags": [
+    "Cat",
+    "Animal",
+    "Streamer"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

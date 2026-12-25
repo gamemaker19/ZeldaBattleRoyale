@@ -1,0 +1,16 @@
+{
+  "name": "Hero of Awakening",
+  "shortName": "LA Link",
+  "author": "Vonyee",
+  "file": "hero-of-awakening.2.zspr",
+  "version": 2,
+  "vtversion": "31.0.8",
+  "tags": [
+    "Link",
+    "Male"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

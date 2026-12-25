@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>f805b22e-98f8-46e5-bf3d-b7b6300a7a21</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>SkinConversion</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)RgbaImage.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)RomData.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SkinCache.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SkinConverter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SkinData.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)SkinVoicesFile.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ZSprite.cs" />
+  </ItemGroup>
+  <!-- The link frame data skins are converted with, and the base link skin, from the skin workspace. Embedded so neither the game nor the editor reads them from disk -->
+  <ItemGroup>
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)..\..\asset_workspaces\skin_workspace\data\rom_animation_data.json" LogicalName="skin_data/rom_animation_data.json" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)..\..\asset_workspaces\skin_workspace\data\sprite_trim_data.json" LogicalName="skin_data/sprite_trim_data.json" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)..\..\asset_workspaces\skin_workspace\data\base_link_skin.png" LogicalName="skin_data/base_link_skin.png" />
+  </ItemGroup>
+</Project>

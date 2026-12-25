@@ -1,0 +1,75 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <WarningsAsErrors>$(WarningsAsErrors);nullable</WarningsAsErrors>
+    <!-- CSFML ships distro specific runtime ids (fedora-x64) we can't change -->
+    <NoWarn>$(NoWarn);NETSDK1206</NoWarn>
+    <RootNamespace>Royale2D</RootNamespace>
+    <!-- The exe is named after ExeName in Versions.cs -->
+    <AssemblyName>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\..\Shared\Versions.cs')), 'ExeName = "([^"]+)"').Groups[1].Value)</AssemblyName>
+    <AssemblyName Condition="$(DefineConstants.Contains('LINUX'))">$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\..\Shared\Versions.cs')), 'ShortGameName = "([^"]+)"').Groups[1].Value)</AssemblyName>
+  </PropertyGroup>
+
+  <!-- The target platform is picked by the WINDOWS, LINUX or MAC define (passed in by build.ps1). IDE builds default to WINDOWS -->
+  <PropertyGroup Condition="!$(DefineConstants.Contains('LINUX')) And !$(DefineConstants.Contains('MAC'))">
+    <DefineConstants>TRACE;WINDOWS;ENGINE</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$(DefineConstants.Contains('WINDOWS'))">
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows7.0</TargetFramework>
+    <ApplicationIcon>..\..\..\asset_workspaces\icon_workspace\icon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <!-- Conditional OutputType for Release mode -->
+  <PropertyGroup Condition="$(DefineConstants.Contains('WINDOWS')) And '$(Configuration)' == 'Release'">
+    <OutputType>WinExe</OutputType>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$(DefineConstants.Contains('LINUX'))">
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$(DefineConstants.Contains('MAC'))">
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SFML.Net" Version="2.6.1" />
+  </ItemGroup>
+
+  <!-- CSFML's macOS audio/font dependencies are .framework folders that the SDK would flatten (and collide on). Keep only
+       Versions/A of each, at its original relative path, which is where the SFML dylibs look for them (@loader_path) -->
+  <Target Name="PreserveMacFrameworkLayout" AfterTargets="ResolvePackageAssets" Condition="$(RuntimeIdentifier.StartsWith('osx'))">
+    <ItemGroup>
+      <_MacFrameworkFile Include="@(NativeCopyLocalItems)" Condition="$([System.String]::Copy('%(NativeCopyLocalItems.PathInPackage)').Contains('.framework/'))" />
+      <NativeCopyLocalItems Remove="@(_MacFrameworkFile)" />
+      <NativeCopyLocalItems Include="@(_MacFrameworkFile)" Condition="$([System.String]::Copy('%(_MacFrameworkFile.PathInPackage)').Contains('/Versions/A/'))" DestinationSubDirectory="$([System.IO.Path]::GetDirectoryName($([System.String]::Copy('%(_MacFrameworkFile.PathInPackage)').Replace('runtimes/$(RuntimeIdentifier)/native/', ''))))/" />
+    </ItemGroup>
+  </Target>
+
+  <!-- CSFML 2.6's libsfml-audio links vorbisenc.framework/Versions/A/vorbisen (a typo, SFML/SFML.Net#280), so without a copy under that
+       name the audio library fails to load. Remove once CSFML links the right name -->
+  <PropertyGroup>
+    <_VorbisencSubPath>vorbisenc.framework/Versions/A/</_VorbisencSubPath>
+  </PropertyGroup>
+  <Target Name="AddMacVorbisencTypoCopyToBuild" AfterTargets="Build" Condition="$(RuntimeIdentifier.StartsWith('osx')) And Exists('$(OutDir)$(_VorbisencSubPath)vorbisenc')">
+    <Copy SourceFiles="$(OutDir)$(_VorbisencSubPath)vorbisenc" DestinationFiles="$(OutDir)$(_VorbisencSubPath)vorbisen" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="AddMacVorbisencTypoCopyToPublish" AfterTargets="Publish" Condition="$(RuntimeIdentifier.StartsWith('osx')) And Exists('$(PublishDir)$(_VorbisencSubPath)vorbisenc')">
+    <Copy SourceFiles="$(PublishDir)$(_VorbisencSubPath)vorbisenc" DestinationFiles="$(PublishDir)$(_VorbisencSubPath)vorbisen" SkipUnchangedFiles="true" />
+  </Target>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Netcode\Netcode.csproj" />
+    <ProjectReference Include="..\..\Shared\Shared.csproj" />
+  </ItemGroup>
+
+  <Import Project="..\..\Pathfinding\Pathfinding.projitems" Label="Shared" />
+  <Import Project="..\..\SkinConversion\SkinConversion.projitems" Label="Shared" />
+
+</Project>

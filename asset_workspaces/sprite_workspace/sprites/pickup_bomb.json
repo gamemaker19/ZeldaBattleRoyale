@@ -1,0 +1,34 @@
+{
+  "spritesheetName": "items.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 37,
+        "y1": 78,
+        "x2": 53,
+        "y2": 94
+      },
+      "duration": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [
+    {
+      "rect": {
+        "x1": -8,
+        "y1": -8,
+        "x2": 8,
+        "y2": 8
+      }
+    }
+  ],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "once"
+}

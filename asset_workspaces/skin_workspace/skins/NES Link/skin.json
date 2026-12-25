@@ -1,0 +1,16 @@
+{
+  "name": "NES Link",
+  "author": "Minnie Trethewey/kan",
+  "file": "neslink.3.zspr",
+  "version": 3,
+  "vtversion": "29",
+  "tags": [
+    "Link",
+    "Male",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

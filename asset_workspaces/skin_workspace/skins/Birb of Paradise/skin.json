@@ -1,0 +1,17 @@
+{
+  "name": "Birb of Paradise",
+  "shortName": "Birb",
+  "author": "Dr. Deadrewski",
+  "file": "birb-of-paradise.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.11",
+  "tags": [
+    "Personality",
+    "Animal",
+    "Bird"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

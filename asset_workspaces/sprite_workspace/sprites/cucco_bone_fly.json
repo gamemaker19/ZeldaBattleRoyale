@@ -1,0 +1,50 @@
+{
+  "spritesheetName": "objects.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 483,
+        "y1": 57,
+        "x2": 498,
+        "y2": 73
+      },
+      "duration": 3,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 499,
+        "y1": 59,
+        "x2": 514,
+        "y2": 73
+      },
+      "duration": 3,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [
+    {
+      "rect": {
+        "x1": -6,
+        "y1": -6,
+        "x2": 6,
+        "y2": 6
+      }
+    }
+  ],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "loop"
+}

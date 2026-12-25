@@ -1,0 +1,14 @@
+{
+  "name": "QuadBanger",
+  "author": "Kai Gomez",
+  "file": "quadbanger.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.8",
+  "tags": [
+    "Personality",
+    "Male"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Stick Man",
+  "author": "skovacs1",
+  "file": "stick_man.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "Personality"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

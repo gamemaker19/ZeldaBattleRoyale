@@ -1,0 +1,14 @@
+{
+  "name": "Bandit",
+  "author": "Fenrika",
+  "file": "bandit.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "Mario"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

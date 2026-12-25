@@ -1,0 +1,13 @@
+{
+  "name": "Kite",
+  "author": "scoutjd",
+  "file": "kite.2.zspr",
+  "version": 2,
+  "vtversion": "31.1",
+  "tags": [
+    ".hack"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

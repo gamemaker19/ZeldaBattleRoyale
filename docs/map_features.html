@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+<link rel="shortcut icon" href="icon.png" />
+<title>Map Features - The Legend of Zelda: Battle Royale</title>
+</head>
+<body>
+
+<header id="hero"></header>
+
+<main id="content">
+
+  <nav class="toc panel">
+    <a href="#terrain-features">Terrain Features</a>
+    <a href="#businesses">Establishments</a>
+    <a href="#creatures">Creatures</a>
+    <a href="#bushes">Hiding in a Bush</a>
+    <a href="#beds">Bed Resting</a>
+    <a href="#hazards">Map Hazards</a>
+    <a href="#whirlpools">Whirlpools</a>
+    <a href="#fairy-fountains">Fairy Fountains</a>
+  </nav>
+
+  <section class="panel prose" id="terrain-features">
+    <h2><span class="gem"></span>Terrain Features<span class="gem"></span></h2>
+    <p>Each Battle Royale match isn't just combat: it's an adventure in a vast, interactable land. Hyrule's scenery, like grass, pots and trees, hold useful supplies, and its terrain can help or hinder you in a fight.</p>
+
+    <h3 id="pickups">Pickups</h3>
+    <p>
+      Cut or lift bushes and tall grass, smash or lift pots, and lift rocks, and there's a chance something pops out. Each spot rolls once:
+    </p>
+    <ul>
+      <li><strong>Pots, rocks and trees:</strong> 3 in 4 drop something.</li>
+      <li><strong>Bushes:</strong> about 1 in 3.</li>
+      <li><strong>Tall grass:</strong> 1 in 5.</li>
+    </ul>
+    <p>What drops, from most to least likely:</p>
+    <ul>
+      <li><span class="rarity-very-common">Very common:</span> green rupees (1 rupee).</li>
+      <li><span class="rarity-common">Common:</span> hearts (1 heart), arrows (1, 4 or 8) and small magic jars.</li>
+      <li><span class="rarity-uncommon">Uncommon:</span> blue rupees (5 rupees).</li>
+      <li><span class="rarity-very-rare">Very rare:</span> red rupees (20 rupees), large magic jars (a full refill), <a href="#creatures">fairies and bees</a>. Bees only come out of bushes, grass and trees.</li>
+    </ul>
+    <p>
+      Walk over a pickup to collect it. Pickups flash after 10 seconds and vanish 3 seconds later, so don't dawdle. Rupees and arrows dropped by players stay put.
+      The Pickup Switch in <a href="how_to_play.html#custom-settings">Custom Settings</a> changes how often each one drops.
+    </p>
+    <p>
+      Pots and signs can be lifted by anyone and thrown for 1 heart of damage, and break on whatever they hit. See the <a href="items/gloves.html">Gloves</a> page for what thrown bushes and rocks do.
+    </p>
+
+    <h3 id="high-ground">Ledges, slopes and high ground</h3>
+    <p>
+      Hyrule is full of cliffs and raised ground, and whoever holds the heights has the upper hand.
+    </p>
+    <ul>
+      <li>Keep walking into a ledge for half a second to hop down. You can also hop down while dashing, rolling, carrying something, holding up a <a href="items/shields.html">shield</a>, or charging a bow shot or spin attack. Ledges are one-way, so you can't climb back up the same way.</li>
+      <li>Items that land below ledges, will slide down the slope beneath. Loot dropped on a hillside may end up at the bottom.</li>
+      <li>
+        <strong>Shooting down:</strong> arrows, rod shots, boomerangs, sword beams and thrown objects fired off a ledge sail over the drop and can hit foes below.
+        The <a href="items/hookshot.html">Hookshot</a> is the exception: it flies over everything below, so it can't grab anyone down there. (This is to let you cross gaps by hooking onto things on the other side.)
+      </li>
+      <li><strong>Shooting up:</strong> the same shots fired up at a ledge just hit the cliff face, so a foe below can't return fire.</li>
+    </ul>
+
+    <p>Overall, getting high ground is a strong position: you can rain down shots on those below while staying out of their reach, and make them take the long way around, or up narrow stairs, to get to you. If you're the one below, get out of the line of fire or find a way up safely. Or use a weapon that can reach high ground users, such as medallion spells, bottled bees, or even Cucco swarms.</p>
+    <p>Do watch out when dropping down a ledge. Your landing is predictable, so an opponent can hit you with a well-timed move, such as a Spin Attack. (There's no <a href="advanced.html#invulnerability">invuln frames</a> on landing unless the ledge is high enough such that the bottom is out of view on your screen.)</p>
+
+    <h3 id="stairs">Stairs and steps</h3>
+    <p>
+      Climbing up or down stairs and steps is slow: you move at half speed vertically, including diagonally, and so do dashes and rolls. Walking sideways across them isn't slowed.
+      That makes stairs dangerous to climb when an enemy is hot on your tail. If they're far away enough though, you can lure them into a dangerously narrow corridor and pick them off.
+    </p>
+    
+    <h3 id="trees">Shaking trees</h3>
+    <p>
+      Dash into a tree with the <a href="items/pegasus_boots.html">Pegasus Boots</a> or <a href="how_to_play.html#gameplay-basics">roll</a> into it, and you might shake something loose. Casting <a href="items/medallions.html#quake">Quake</a> shakes every tree within its reach.
+    </p>
+    <ul>
+      <li>Each tree rolls for a pickup only once, ever. Trees drop apples instead of hearts, which heal the same 1 heart.</li>
+      <li>Sometimes the apples or bees come out as a swarm of 8 at once.</li>
+      <li>Trees packed tightly against other trees or walls never drop anything.</li>
+      <li>
+        <strong>Sparkling trees</strong> hide a random chest item instead. Only a dash or Quake knocks it out, as a roll isn't forceful enough. Once its item is taken,
+        a sparkling tree has nothing else to give. Each map has up to 24 of them, about 1 for every 10 trees, and Gladiator arenas have none.
+      </li>
+    </ul>
+
+    <h3 id="soft-earth">Soft earth</h3>
+    <p>
+      Patches of soft, loose earth are scattered across Hyrule's fields, and what lies beneath them is yours for the digging. These are typically plain green or yellow covered grass tiles or with flowers or leaves.
+    </p>
+    <ul>
+      <li>Dig soft earth with the <a href="items/shovel.html">Shovel</a>. Each patch can only be dug once, leaving a hole behind, and 1 in 5 holes turns up a pickup. Bees never come out of the ground.</li>
+      <li><strong>Sparkling spots</strong> on soft earth hide a buried random chest item, for whoever digs there first. Each map has up to 32 of them, and fewer on maps with little soft earth. Outdoors, they're only in places the battle bus or <a href="items/flute.html">Flute</a> can drop you.</li>
+      <li>Hit a <a href="items/bombs.html">bomb</a> lying on soft earth with the <a href="items/hammer.html">Hammer</a> to bury it as a <strong>land mine</strong>, which any foe who steps on it sets off. The blast spares your allies, but not you. A dug hole is no longer soft, so you can't bury one there.</li>
+    </ul>
+
+    <h3 id="grass-and-water">Tall grass and shallow water</h3>
+    <ul>
+      <li>You can walk through both freely, but they rustle and splash as you move, so others may hear you coming.</li>
+      <li>Thrown <a href="items/bombs.html">Bombs</a> and falling <a href="items/moon_pearl.html">Moon Pearls</a> land dead in their tracks instead of bouncing, so time your bomb throws accordingly.</li>
+      <li><strong>Tall grass</strong> can be cut with a <a href="items/swords.html">sword</a>, and burns. Lighting it with the <a href="items/lamp.html">Lamp</a> or a burning character sets it ablaze, and the fire spreads to the grass and bushes right next to it (but no further) before burning out after 3 seconds. Burning grass hurts anyone who walks into it, including whoever lit it.</li>
+      <li><strong>Shallow water</strong> puts out the fire if you're <a href="advanced.html#status-effects">burning</a>, just like deep water, without needing the <a href="items/flippers.html">Flippers</a>.</li>
+    </ul>
+
+  </section>
+
+  <section class="panel prose" id="businesses">
+    <h2><span class="gem"></span>Establishments<span class="gem"></span></h2>
+    <p>
+      Hyrule's shopkeepers, fortune tellers and game hosts will happily take your rupees to profit their business from the chaotic fighting. Find them inside houses around the map. (They won't stop their customers from fighting to the death on their premises, so don't count on being safe when using their services.)
+    </p>
+
+    <h3 id="shops">Shops</h3>
+    <p>
+      Shops are scattered around the map, and sell items for rupees. Walk up to an item on the counter and press Action to buy it.
+    </p>
+    <ul>
+      <li>Most shops sell a random selection of items, priced by how rare they are: 20 rupees for <span class="rarity-very-common">very common</span> items, then 40, 60, 100, and 200 for <span class="rarity-very-rare">very rare</span> ones. A shop never sells two items of the same rarity.</li>
+      <li>Potion shops sell <a href="items/potions.html#green_potion">Green Potions</a> (60), <a href="items/potions.html#red_potion">Red Potions</a> (120) and <a href="items/potions.html#blue_potion">Blue Potions</a> (160). You need an <a href="items/empty_bottle.html">Empty Bottle</a> to carry one.</li>
+      <li>A bottle salesman sells Empty Bottles for 30 rupees.</li>
+    </ul>
+
+    <h3 id="smithy">Smithy</h3>
+    <p>
+      The Light World's smithy tempers your <a href="items/swords.html#master_sword">Master Sword</a> into the <a href="items/swords.html#tempered_sword">Tempered Sword</a>
+      for 100 rupees. You need to be carrying a Master Sword that hasn't been upgraded yet. Tempering the pedestal's Master Sword
+      counts as its first growth, so enough kills with it after that turn it into the <a href="items/swords.html#golden_sword">Golden Sword</a>.
+      The smiths won't temper it if <a href="how_to_play.html#custom-settings">Master Sword Growth</a> is "Disabled", or, with a randomized Master Sword, if the Tempered Sword is set to "Off" in the Item Switch.
+    </p>
+
+    <h3 id="fortune-tellers">Fortune Tellers</h3>
+    <p>
+      For 100 rupees, a fortune teller marks your map with where the Twilight will close in, so you can head to the safe area early. Once that spot shows on everyone's map as the next safe area, there's no fortune left to sell. In Moon Pearl Mode, they mark where the
+      next 3 Moon Pearls will fall instead. Each player can only buy one fortune, and fortune tellers stay open even when the Twilight covers them. Fortune tellers will also fully heal you as a bonus if you pay the 100 rupees.
+    </p>
+
+    <h3 id="shooting-gallery">Shooting Gallery</h3>
+    <p>
+      Pay 20 rupees to start a round. 10 targets cross the gallery, one every 2 seconds, and every target you hit with an arrow pays out a blue rupee (5 rupees).
+      Only arrows count, so you'll need a <a href="items/bows.html#bow">Bow</a> in your inventory to play. Starting a round tops your arrows up to 10 if you have fewer, so it can be a way to fill up on arrows if you're low (you can leave without playing or finishing). Only one round runs at a time.
+    </p>
+
+    <h3 id="gambling">Chest Gambling Game</h3>
+    <p>
+      Pay 20 rupees to open a chest, and win 1, 20 or 50 rupees, each equally likely. Feeling lucky? The high-stakes room charges 100 rupees per chest,
+      and pays out 1, 100 or 300 rupees.
+    </p>
+  </section>
+
+  <section class="panel prose" id="creatures">
+    <h2><span class="gem"></span>Creatures<span class="gem"></span></h2>
+    <p>Throughout the map, you'll find various creatures that can come to your aid, or alternatively be a nuisance. You'd be wise to take heed of some of their special powers.</p>
+    <h3>Fairies</h3>
+    <p>
+      Touch a fairy to heal 3&frac12; hearts. If you have an <a href="items/empty_bottle.html">Empty Bottle</a>, you can catch one with the <a href="items/net.html">Net</a> instead,
+      and save it for later as a <a href="items/bottled_fairy.html">Bottled Fairy</a>.
+    </p>
+
+    <h3>Bees</h3>
+    <p>
+      Bees chase anyone who comes close, and sting for half a heart. They can even find players hiding in bushes. They fly off after 30 seconds. Catch one with the
+      <a href="items/net.html">Net</a> and an <a href="items/empty_bottle.html">Empty Bottle</a>, and when you release a <a href="items/bottled_bee.html">Bottled Bee</a>, it only attacks your enemies.
+    </p>
+
+    <h3>Fish</h3>
+    <p>
+      Throw something into deep water, and sometimes a fish leaps out before splashing back in. Tossing in a rarer item makes one more likely. Swing a <a href="items/net.html">Net</a> at it while it's close to the water, with an
+      <a href="items/empty_bottle.html">Empty Bottle</a> on hand, to catch it as a <a href="items/bottled_fish.html">Bottled Fish</a>. In the Twilight, fish turn to bones and can't be caught.
+    </p>
+
+    <h3>Cuccos</h3>
+    <p>
+      Cuccos, the nigh-indestructible chickens of the Zelda universe, can be lifted and thrown, doing half a heart of damage, or even setting the target on fire if the Cucco itself is on fire. You can attack Cuccos too. Hit a Cucco too many times though,
+      and it calls in a swarm of its angry bretheren for 8 seconds, seeking revenge. It only calls them while you're close by, so a hit from afar (like a burn after you've run off) won't summon them, but the next one up close will. The swarm attacks whoever hit it, but can also damage enemies in their path (but not allies), for half a heart per hit.
+    </p>
+  </section>
+
+  <section class="panel prose" id="bushes">
+    <h2><span class="gem"></span>Hiding in a Bush<span class="gem"></span></h2>
+    <p>
+      Keep walking into a bush for a second, and you'll hide inside it. While hidden, other players can't see you. Only attacks that break or burn bushes will hit you, like sword, lamp, or bomb blasts. Press a direction to step back out, or you can also move into other adjacent bushes, but doing so will visibly cause leaves to rustle for others briefly.
+      You're briefly invulnerable as you come out, but can't attack for that moment either.
+    </p>
+    <p>
+      You're forced out if someone lifts, cuts or burns your bush, and bees can still sniff you out. So a bush is a good place to wait out a fight, but not always a safe one. If you choose to "camp" in a bush for the whole match, you may not be noticed, but remember, you'll also be severely underequipped for the final Twilight circle. Keep this in mind before eschewing any semblence of courage and determination fitting of a proper hero.
+    </p>
+  </section>
+
+  <section class="panel prose" id="hazards">
+    <h2><span class="gem"></span>Map Hazards<span class="gem"></span></h2>
+    <p>Avoid these dangers when traversing maps:</p>
+    <ul>
+      <li><strong>Pits:</strong> get too close to a pit and it pulls you in. Falling in costs you 1 heart, and you climb back out at the last solid ground you stood on. Some holes drop you into an area below instead, like a cave. Those pits are safe and won't damage you.</li>
+      <li><strong>Deep water:</strong> without the <a href="items/flippers.html">Flippers</a>, wading into deep water makes you sink, costing half a heart, and puts you back on the last dry land you stood on. With them, you can swim freely.</li>
+      <li><strong>Spiked floors:</strong> standing on spikes hurts, costing half a heart every second until you get off them.</li>
+      <li><strong>Cacti:</strong> running into a cactus hurts, costing half a heart.</li>
+    </ul>
+    <p>
+      These can all finish you off if you're low on health, and the kill feed will say so. They can also work in your favor, i.e. knocking an opponent into a pit or
+      onto spikes.
+    </p>
+  </section>
+
+  <section class="panel prose" id="whirlpools">
+    <h2><span class="gem"></span>Whirlpools<span class="gem"></span></h2>
+    <p>
+      Whirlpools come in linked pairs out in deep water. Swim into one, and it spins you around and spits you out of its partner, somewhere else on the map.
+      You'll need the <a href="items/flippers.html">Flippers</a> to swim out to them.
+    </p>
+    <p>
+      Nothing but the Twilight can hurt you while you're spinning through, which makes a whirlpool a handy escape route. After coming out, you can't ride another whirlpool for 1 second,
+      and if you're still on the exit whirlpool when that's up, it pulls you back in.
+    </p>
+  </section>
+
+  <section class="panel prose" id="beds">
+    <h2><span class="gem"></span>Bed Resting<span class="gem"></span></h2>
+    <p>
+      Some houses have beds. Walk up to an empty bed and press Action to hop in and go to sleep. While asleep, you slowly heal half a heart every second,
+      up to full health. Press left or right to hop back out. Note that magic is not healed when sleeping.
+    </p>
+    <p>
+      Sleeping leaves you wide open, since other players can still hit you, so only nap if no enemies are nearby. Each bed can only be used once, as it's left unmade after you get out,
+      and only one player can use a bed at a time. You can't sleep while you're transformed into your helpless form (from the Twilight or otherwise).
+    </p>
+  </section>
+
+  <section class="panel prose" id="fairy-fountains">
+    <h2><span class="gem"></span>Fairy Fountains<span class="gem"></span></h2>
+
+    <p>
+      These enchanted interiors are found scattered in various caves around Hyrule. You'd do best to track down and memorize their locations, as they provide invaluable aid to a hero seeking victory. When battle has made you weary, it's a good bet to make a trip to a nearby healing fountain to soothe your wounds. Just be aware that the fairy fountain you're trekking to may already have been used by someone else (or worse, occupied by an armed and freshly healed threat).
+    </p>
+
+    <h3>Small fairy fountain</h3>
+    <p>
+      Fairies fly around these fountains. Touch one to heal a few hearts, or catch it in a bottle for later. See <a href="#creatures">Fairies</a>.
+    </p>
+
+    <h3>Big fairy fountain</h3>
+    <p>
+      Touch the big fairy to fully refill your health and magic. She then disappears, so only one player gets the refill.
+    </p>
+
+    <h3 id="upgrade-fountain">Item upgrade fairy fountain</h3>
+    <p>
+      You may stumble across some well-hidden fairy fountains with a Great Fairy that can upgrade some of your items. Toss an item into the fountain while facing it, and it comes back upgraded a second later:
+    </p>
+    <ul>
+      <li><a href="items/swords.html#tempered_sword">Tempered Sword</a> &rarr; <a href="items/swords.html#golden_sword">Golden Sword</a></li>
+      <li><a href="items/shields.html#fighters_shield">Fighter's Shield</a> &rarr; <a href="items/shields.html#magic_shield">Magic Shield</a></li>
+      <li><a href="items/mails.html#blue_mail">Blue Mail</a> &rarr; <a href="items/mails.html#red_mail">Red Mail</a></li>
+      <li><a href="items/gloves.html#power_glove">Power Glove</a> &rarr; <a href="items/gloves.html#titans_mitt">Titan's Mitt</a></li>
+      <li><a href="items/bows.html#bow">Bow</a> &rarr; <a href="items/bows.html#silver_bow">Silver Bow</a></li>
+      <li><a href="items/boomerangs.html#boomerang">Boomerang</a> &rarr; <a href="items/boomerangs.html#magic_boomerang">Magic Boomerang</a></li>
+      <li><a href="items/empty_bottle.html">Empty Bottle</a> &rarr; <a href="items/potions.html#green_potion">Green Potion</a></li>
+    </ul>
+    <p>Any other item comes back unchanged, and so does one whose upgrade is set to "Off" in the <a href="how_to_play.html#custom-settings">Item Switch</a> (for the Golden Sword, only with a randomized <a href="items/swords.html#master_sword">Master Sword</a>; with the pedestal's, it's Master Sword Growth that has to allow it).</p>
+
+    <h3>Item slot fairy fountain</h3>
+    <p>
+      For 100 rupees, this Great Fairy, which can be found exclusively in the island cave of Lake Hylia in the Light World map, unlocks a 6th unscrollable item slot for the rest of the match. It can hold any item, but since it can't be selected, it's meant for passive items, i.e. items that aren't used directly (which includes swords, boots, gloves, flippers, and similar), freeing up your regular slots for items you use. Passive items you pick up go there first. Anything else kept there has to be moved back to a regular slot before you can use it. You can move or toss its item from the "Inventory" screen in the in-game menu.
+    </p>
+  </section>
+
+</main>
+
+<footer></footer>
+
+</body>
+</html>

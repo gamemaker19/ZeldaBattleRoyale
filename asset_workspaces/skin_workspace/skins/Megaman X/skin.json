@@ -1,0 +1,14 @@
+{
+  "name": "Megaman X",
+  "author": "PlaguedOne",
+  "file": "megaman-x.2.zspr",
+  "version": 2,
+  "vtversion": "28",
+  "tags": [
+    "Male",
+    "Megaman"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

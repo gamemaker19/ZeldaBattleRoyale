@@ -1,0 +1,16 @@
+{
+  "name": "Robo-Link 9000",
+  "shortName": "Robo-Link",
+  "author": "kan",
+  "file": "robotlink.2.zspr",
+  "version": 2,
+  "vtversion": "28",
+  "tags": [
+    "Link",
+    "Male",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

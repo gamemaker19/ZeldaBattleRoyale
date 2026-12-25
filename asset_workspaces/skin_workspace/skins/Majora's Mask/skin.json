@@ -1,0 +1,16 @@
+{
+  "name": "Majora's Mask",
+  "shortName": "Majora",
+  "author": "Dawn",
+  "file": "majora.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.9",
+  "tags": [
+    "Legend of Zelda",
+    "Majora's Mask",
+    "villain"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

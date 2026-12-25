@@ -1,0 +1,14 @@
+{
+  "name": "LuckwurstJoe",
+  "shortName": "Luckwurst",
+  "author": "LuckwurstJoe/Nekoni_Hoozuki",
+  "file": "luckwurst-joe.1.zspr",
+  "version": 1,
+  "vtversion": "31.1",
+  "tags": [
+    "Personality"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

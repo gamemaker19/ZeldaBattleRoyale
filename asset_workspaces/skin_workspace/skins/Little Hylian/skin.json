@@ -1,0 +1,16 @@
+{
+  "name": "Little Hylian",
+  "shortName": "Hylian",
+  "author": "MM102",
+  "file": "little-hylian.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.7",
+  "tags": [
+    "Male",
+    "Personality",
+    "Pokemon"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

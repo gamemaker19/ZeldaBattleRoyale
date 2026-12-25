@@ -1,0 +1,1368 @@
+@font-face {
+  font-family: zelda_font;
+  src: url(font.ttf);
+}
+
+:root {
+  --gold: #d9a83a;
+  --gold-light: #f8d878;
+  --gold-dark: #8a6410;
+  --panel: rgba(8, 16, 40, 0.88);
+  --text: #f0ead6;
+  --muted: #b8b09a;
+  --green: #3a8a3a;
+  /* rem rather than ch, since ch depends on each element's font and headings use a different one */
+  --prose-width: 64rem;
+  --bar-height: 81px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: black;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  line-height: 1.6;
+  background: black;
+}
+
+h2, h3, .button, #tagline {
+  font-family: zelda_font, Georgia, serif;
+  font-weight: normal;
+  letter-spacing: 1px;
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 0 0 24px;
+  font-size: 34px;
+  color: var(--gold-light);
+  text-shadow: 2px 2px 0 var(--gold-dark), 0 0 12px rgba(248, 216, 120, 0.4);
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  color: var(--gold-light);
+  text-shadow: 2px 2px 0 var(--gold-dark);
+}
+
+a {
+  color: var(--gold-light);
+}
+
+a:hover {
+  color: white;
+}
+
+code {
+  font-family: Consolas, Menlo, monospace;
+  font-size: 0.85em;
+  padding: 1px 6px;
+  color: var(--gold-light);
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--gold-dark);
+  border-radius: 3px;
+  word-break: break-word;
+}
+
+/* Triforce ornament: an outer triangle with the inner inverted triangle cut out (opposite winding) */
+.gem {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 22px;
+  height: 19px;
+  background: linear-gradient(to bottom, var(--gold-light), var(--gold) 60%, var(--gold-dark));
+  clip-path: polygon(0 100%, 50% 0, 100% 100%, 50% 100%, 75% 50%, 25% 50%, 50% 100%);
+}
+
+#hero {
+  padding: 28px 16px 32px;
+  text-align: center;
+}
+
+/* Room for the logo and nav that site.js adds, so the page doesn't jump down when they arrive. Roughly one row of nav.
+   Not with JavaScript off, where nothing would fill it */
+@media (scripting: enabled) {
+  #hero:not(.rendered) {
+    padding-top: calc(28px + min(766px, 100vw - 32px) * 192 / 762 + 105px);
+  }
+}
+
+.offline-notice {
+  margin: 0;
+  padding: 10px 16px;
+  text-align: center;
+  background: var(--panel);
+  border-bottom: 3px solid var(--gold);
+  box-shadow: 0 2px 0 #000;
+}
+
+#logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 766px;
+  margin: 0 auto;
+  filter: drop-shadow(3px 3px 0 #000) drop-shadow(0 0 24px rgba(217, 168, 58, 0.35));
+}
+
+#nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  max-width: 1168px;
+  margin: 28px auto 0;
+  padding: 8px;
+  background: var(--panel);
+  border: 6px solid var(--gold);
+  border-image: url(border.png) 6 stretch;
+  box-shadow: 0 0 0 2px #000, 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+#nav a {
+  padding: 6px 14px;
+  font-family: zelda_font, Georgia, serif;
+  font-size: 22px;
+  letter-spacing: 1px;
+  color: var(--text);
+  text-decoration: none;
+  text-shadow: 2px 2px 0 #000;
+  border: 2px solid transparent;
+}
+
+#nav a:hover {
+  color: var(--gold-light);
+  border-color: var(--gold-dark);
+}
+
+#nav a.active {
+  color: white;
+  background: linear-gradient(to bottom, #e8bc4a, #a87c14);
+  border-color: #000;
+  text-shadow: 2px 2px 0 var(--gold-dark);
+}
+
+/* Same gap above as the header padding below, so it sits evenly between the nav and the content */
+#tagline {
+  max-width: 720px;
+  margin: 32px auto 0;
+  font-size: 26px;
+  line-height: 1.4;
+  text-align: center;
+  color: white;
+  text-shadow: 2px 2px 0 #000;
+}
+
+#content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.panel {
+  margin: 0 0 40px;
+  padding: 28px 32px;
+  background: var(--panel);
+  border: 6px solid var(--gold);
+  border-image: url(border.png) 6 stretch;
+  box-shadow: 0 0 0 2px #000, 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+/* Long lines of prose are hard to read, so paragraphs stay narrower than the panels */
+.panel p {
+  max-width: var(--prose-width);
+  margin: 0 auto;
+}
+
+.panel p.note {
+  margin-top: 1em;
+  font-style: italic;
+}
+
+/* A side note box with a "!" badge, i.e. a caveat under a list of settings */
+.tip {
+  position: relative;
+  max-width: var(--prose-width);
+  margin: 0 auto 16px;
+  padding: 10px 14px 10px 48px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 2px solid var(--gold-dark);
+  border-left: 6px solid var(--gold);
+  border-radius: 4px;
+}
+
+.tip::before {
+  content: "!";
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  font-weight: bold;
+  color: #000;
+  background: var(--gold);
+  border-radius: 50%;
+}
+
+.tip strong {
+  color: var(--gold-light);
+}
+
+/* Longer text pages: headings, paragraphs and lists share the same readable column */
+.prose p,
+.prose ul,
+.prose ol,
+.prose h3 {
+  max-width: var(--prose-width);
+  margin: 0 auto 16px;
+}
+
+.prose h3 {
+  margin-top: 32px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--gold-dark);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 24px;
+  box-sizing: border-box;
+}
+
+.prose li {
+  margin-bottom: 8px;
+}
+
+.prose li::marker {
+  color: var(--gold-light);
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 6px;
+  font-family: Consolas, Menlo, monospace;
+  font-size: 0.8em;
+  line-height: 1.6;
+  text-align: center;
+  color: #000;
+  background: linear-gradient(to bottom, var(--gold-light), var(--gold));
+  border: 1px solid #000;
+  border-radius: 3px;
+  box-shadow: 0 2px 0 var(--gold-dark);
+}
+
+table.keys {
+  margin: 8px auto 16px;
+  border-collapse: collapse;
+  font-size: 17px;
+}
+
+table.keys caption {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+table.keys th,
+table.keys td {
+  padding: 5px 14px;
+  border-bottom: 1px solid rgba(138, 100, 16, 0.5);
+}
+
+table.keys th {
+  font-weight: normal;
+  text-align: left;
+}
+
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  padding: 14px 24px;
+}
+
+.toc a {
+  font-family: zelda_font, Georgia, serif;
+  font-size: 22px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.toc a:hover {
+  color: white;
+}
+
+/* The FAQ's questions, each expanding to its answer when clicked */
+.faq details {
+  max-width: var(--prose-width);
+  margin: 0 auto 10px;
+}
+
+.faq summary {
+  cursor: pointer;
+  user-select: none;
+  color: var(--gold-light);
+}
+
+.faq details[open] {
+  padding-bottom: 8px;
+}
+
+.faq details[open] > summary {
+  margin-bottom: 12px;
+}
+
+.faq details > :not(summary) {
+  margin-left: 20px;
+}
+
+/* Any section link target, so the sticky bar doesn't cover it */
+[id] {
+  scroll-margin-top: calc(var(--bar-height) + 16px);
+}
+
+/* Sticky bar (see site.js), slid in once the header's nav scrolls away */
+#stickybar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: rgb(8, 16, 40);
+  border-bottom: 3px solid var(--gold);
+  box-shadow: 0 1px 0 #000, 0 4px 16px rgba(0, 0, 0, 0.6);
+  transform: translateY(calc(-100% - 24px));
+  visibility: hidden;
+  transition: transform 0.15s ease-out, visibility 0.15s;
+}
+
+#stickybar.visible {
+  transform: none;
+  visibility: visible;
+}
+
+/* Full width rows, with their contents kept to the content's 1200px column */
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 40px;
+  padding: 0 max(16px, calc((100% - 1200px) / 2 + 16px));
+}
+
+/* Scrolls sideways when the pages don't fit, i.e. on phones */
+.bar-pages {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.bar-pages a:not(.bar-home) {
+  flex-shrink: 0;
+  font-family: zelda_font, Georgia, serif;
+  font-size: 17px;
+  letter-spacing: 1px;
+  color: var(--text);
+  text-decoration: none;
+  text-shadow: 2px 2px 0 #000;
+  white-space: nowrap;
+}
+
+.bar-pages a:hover {
+  color: var(--gold-light);
+}
+
+.bar-pages a.active {
+  color: white;
+  text-shadow: 2px 2px 0 var(--gold-dark), 0 0 8px rgba(248, 216, 120, 0.6);
+}
+
+.bar-page {
+  height: 38px;
+  border-top: 1px solid var(--gold-dark);
+}
+
+.bar-home {
+  flex-shrink: 0;
+}
+
+.bar-home img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  image-rendering: pixelated;
+}
+
+.bar-title, .bar-sections a, .bar-menu button, .bar-menu-list a {
+  font-family: zelda_font, Georgia, serif;
+  font-size: 17px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  text-shadow: 2px 2px 0 #000;
+  white-space: nowrap;
+}
+
+.bar-title {
+  flex-shrink: 0;
+  color: white;
+}
+
+.bar-sections {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 20px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.bar-sections a {
+  padding: 2px 0;
+  color: var(--text);
+  border-bottom: 2px solid transparent;
+}
+
+.bar-sections a:hover {
+  color: var(--gold-light);
+}
+
+.bar-sections a.active {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold);
+}
+
+.bar-menu {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.bar-menu.sections {
+  display: none;
+}
+
+.bar-page.collapsed .bar-sections {
+  display: none;
+}
+
+.bar-page.collapsed .bar-menu.sections {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.bar-menu button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 3px 10px;
+  color: var(--text);
+  background: none;
+  border: 2px solid var(--gold-dark);
+  cursor: pointer;
+}
+
+.bar-menu button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bar-menu button:hover, .bar-menu.open button {
+  color: var(--gold-light);
+  border-color: var(--gold);
+}
+
+.bar-menu-list {
+  display: none;
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 220px;
+  max-height: calc(100vh - var(--bar-height) - 24px);
+  overflow-y: auto;
+  padding: 8px 0;
+  background: rgb(8, 16, 40);
+  border: 3px solid var(--gold);
+  box-shadow: 0 0 0 1px #000, 0 8px 24px rgba(0, 0, 0, 0.7);
+}
+
+.bar-menu.sections .bar-menu-list {
+  left: 0;
+  right: auto;
+}
+
+.bar-menu.open .bar-menu-list {
+  display: block;
+}
+
+.bar-menu-list a {
+  display: block;
+  padding: 6px 16px;
+  color: var(--text);
+}
+
+.bar-menu-list a:hover {
+  color: var(--gold-light);
+  background: rgba(217, 168, 58, 0.12);
+}
+
+.bar-menu-list a.active {
+  color: var(--gold-light);
+}
+
+/* The Misc dropdown, at the end of the header nav and the sticky bar. Highlighted like a nav link while on one of its pages */
+.bar-menu.misc.active button {
+  color: white;
+  border-color: var(--gold);
+  text-shadow: 2px 2px 0 var(--gold-dark), 0 0 8px rgba(248, 216, 120, 0.6);
+}
+
+#nav .bar-menu {
+  display: flex;
+  z-index: 60;
+}
+
+#nav .bar-menu button {
+  padding: 6px 14px;
+  font-size: 22px;
+  border-color: transparent;
+}
+
+#nav .bar-menu button:hover,
+#nav .bar-menu.open button {
+  border-color: var(--gold-dark);
+}
+
+#nav .bar-menu.active button {
+  color: white;
+  background: linear-gradient(to bottom, #e8bc4a, #a87c14);
+  border-color: #000;
+  text-shadow: 2px 2px 0 var(--gold-dark);
+}
+
+#nav .bar-menu-list {
+  text-align: left;
+}
+
+/* Undo the nav link look, which the dropdown's links would otherwise pick up */
+#nav .bar-menu-list a {
+  padding: 6px 16px;
+  font-size: 17px;
+  border: none;
+}
+
+#nav .bar-menu-list a.active {
+  color: var(--gold-light);
+  background: none;
+  text-shadow: 2px 2px 0 #000;
+}
+
+#nav .bar-menu-list a:hover {
+  background: rgba(217, 168, 58, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #stickybar { transition: none; }
+}
+
+.video {
+  position: relative;
+  max-width: 960px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  border: 3px solid var(--gold-dark);
+  background: black;
+}
+
+/* The trailer fills its whole panel, inside the gold frame */
+#trailer {
+  padding: 0;
+}
+
+#trailer .video {
+  max-width: none;
+  border: 0;
+}
+
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 28px;
+  font-size: 28px;
+  line-height: 1.2;
+  color: white;
+  text-decoration: none;
+  text-shadow: 2px 2px 0 var(--gold-dark);
+  background: linear-gradient(to bottom, #e8bc4a, #a87c14);
+  border: 3px solid #000;
+  box-shadow: inset 2px 2px 0 var(--gold-light), inset -2px -2px 0 var(--gold-dark), 4px 4px 0 #000;
+  transition: transform 0.1s, filter 0.1s;
+}
+
+.button:hover {
+  color: white;
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: translate(2px, 2px);
+  box-shadow: inset 2px 2px 0 var(--gold-light), inset -2px -2px 0 var(--gold-dark), 2px 2px 0 #000;
+}
+
+.button-big {
+  font-size: 34px;
+  padding: 14px 48px;
+}
+
+.version {
+  font-family: Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 0;
+  text-shadow: 1px 1px 0 var(--gold-dark);
+}
+
+.downloads {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.os-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Fills with the text color; drop-shadow stands in for text-shadow, which SVGs ignore */
+.os-icon {
+  flex: none;
+  width: 0.85em;
+  height: 0.85em;
+  fill: currentColor;
+  filter: drop-shadow(2px 2px 0 var(--gold-dark));
+  position: relative;
+  top: -3px;
+}
+
+/* Holds the <symbol>s that .os-icon <use>s point to */
+.icon-sprite {
+  display: none;
+}
+
+.download-group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.download-more {
+  position: relative;
+  align-self: center;
+  font-size: 15px;
+}
+
+.download-more summary {
+  cursor: pointer;
+  color: var(--muted);
+  list-style: none;
+}
+
+.download-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.download-more summary::after {
+  content: " \25BE";
+}
+
+.download-more summary:hover {
+  color: var(--gold-light);
+}
+
+.download-more-list {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  min-width: 100%;
+  padding: 4px 0;
+  white-space: nowrap;
+  background: var(--panel);
+  border: 2px solid var(--gold-dark);
+  box-shadow: 4px 4px 0 #000;
+}
+
+.download-more-list a {
+  padding: 4px 16px;
+  text-align: center;
+}
+
+.download-more-list a:hover {
+  background: rgba(217, 168, 58, 0.15);
+}
+
+.downloads-offline {
+  text-align: center;
+}
+
+footer {
+  padding: 8px 16px 48px;
+  text-align: center;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+footer p {
+  margin: 6px 0;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 1168px;
+  margin: 0 auto 24px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 3px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  h2 { font-size: 26px; }
+  .panel { padding: 20px 18px; }
+  #tagline { font-size: 21px; }
+  .bar-title { display: none; }
+  .bar-row { gap: 12px; }
+  #nav { gap: 2px; margin-top: 20px; }
+  #nav a, #nav .bar-menu button { font-size: 19px; padding: 4px 10px; }
+  .button-big { font-size: 28px; padding: 12px 32px; }
+}
+
+/* Item icons: one 16px strip in item_icons.png, picked with --i (the icon's index) and scaled up with --scale */
+.item-icon {
+  --scale: 3;
+  display: inline-block;
+  flex-shrink: 0;
+  width: calc(16px * var(--scale));
+  height: calc(16px * var(--scale));
+  background-image: url(item_icons.png);
+  background-size: auto 100%;
+  background-position: calc(var(--i) * -16px * var(--scale)) 0;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 2px 0 #000);
+}
+
+.item-list {
+  display: grid;
+  margin-top: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+  gap: 12px;
+}
+
+.item-list h3 {
+  grid-column: 1 / -1;
+  margin: 20px 0 0;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--gold-dark);
+}
+
+.item-list h3:first-child {
+  margin-top: 0;
+}
+
+.item-list .item-group-desc {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--text);
+}
+
+.item-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  color: var(--text);
+  text-decoration: none;
+  background: rgba(0, 0, 0, 0.35);
+  border: 2px solid var(--gold-dark);
+  transition: border-color 0.1s, background 0.1s;
+}
+
+.item-card:hover {
+  color: var(--text);
+  border-color: var(--gold-light);
+  background: rgba(217, 168, 58, 0.12);
+}
+
+.item-card strong {
+  display: block;
+  font-family: zelda_font, Georgia, serif;
+  font-weight: normal;
+  font-size: 22px;
+  letter-spacing: 1px;
+  color: var(--gold-light);
+  text-shadow: 2px 2px 0 #000;
+}
+
+.item-card span:not(.item-icon) {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.item-variant {
+  scroll-margin-top: calc(var(--bar-height) + 16px);
+}
+
+/* Single item pages: icon and name, with the stats table below */
+.item-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: var(--prose-width);
+  margin: 0 auto 24px;
+}
+
+.item-header-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.item-header-title h2 {
+  margin: 0;
+}
+
+.item-header-title .item-icon {
+  --scale: 4;
+}
+
+/* Label | value rows, like a small table */
+.item-stats {
+  display: grid;
+  grid-template-columns: max-content minmax(0, max-content);
+  justify-content: start;
+  max-width: var(--prose-width);
+  margin: 0 auto 16px;
+}
+
+.item-header .item-stats {
+  margin: 0;
+}
+
+.item-stats div {
+  display: contents;
+}
+
+.item-stats dt,
+.item-stats dd {
+  padding: 5px 14px;
+  border-bottom: 1px solid rgba(138, 100, 16, 0.5);
+}
+
+/* On the cells rather than the grid, which can span the full column, so the top line is only as wide as the rows */
+.item-stats div:first-child dt,
+.item-stats div:first-child dd {
+  border-top: 1px solid rgba(138, 100, 16, 0.5);
+}
+
+.item-stats dt {
+  display: flex;
+  align-items: center;
+  padding-left: 0;
+  color: var(--gold-light);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.item-stats dd {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 0.03em;
+}
+
+/* Rarity tiers, wherever they're mentioned. All at least 6.7:1 contrast on the panel background */
+.rarity-very-common { color: #6fd96f; }
+.rarity-common { color: #6cb4ff; }
+.rarity-uncommon { color: #ff7070; }
+.rarity-rare { color: #c792ff; }
+.rarity-very-rare { color: #ffa64d; }
+
+/* A rupee (tall hexagon), filled with the tier's color above. Drawn by ::before, since its clip-path would cut off a shadow on the same element */
+.rarity-dot {
+  flex-shrink: 0;
+  margin-left: 10px;
+  /* Optical nudge: the title font's glyphs sit a little above its line box's center */
+  margin-bottom: 2px;
+  filter: drop-shadow(1px 1px 0 #000);
+  cursor: help;
+}
+
+.rarity-dot::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 16px;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+/* Hovering a tier shows the rarity tooltip (see site.js), so tagged text hints it can be hovered */
+:is(.rarity-very-common, .rarity-common, .rarity-uncommon, .rarity-rare, .rarity-very-rare):not(.rarity-dot) {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.rarity-tooltip {
+  position: fixed;
+  z-index: 100;
+  display: none;
+  max-width: 280px;
+  padding: 10px 14px;
+  background: rgb(8, 16, 40);
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 2px #000, 0 6px 16px rgba(0, 0, 0, 0.7);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+  /* Never in the way of the page, and never itself counted as hovering a tier */
+  pointer-events: none;
+}
+
+.rarity-tooltip.visible {
+  display: block;
+}
+
+.rarity-tooltip p {
+  max-width: none;
+  margin: 0 0 8px;
+}
+
+.rarity-tooltip ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rarity-tooltip li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 6px;
+}
+
+/* The hovered tier */
+.rarity-tooltip li.current {
+  background: rgba(248, 216, 120, 0.15);
+  outline: 1px solid rgba(248, 216, 120, 0.4);
+}
+
+.rarity-tooltip .rarity-dot {
+  margin: 0;
+}
+
+.rarity-tooltip :is(.rarity-very-common, .rarity-common, .rarity-uncommon, .rarity-rare, .rarity-very-rare) {
+  text-decoration: none;
+  cursor: inherit;
+}
+
+/* Centers the piece on the name, which inline alignment left too low for the title font */
+.item-card strong:has(.rarity-dot) {
+  display: flex;
+  align-items: center;
+}
+
+/* Damage amounts drawn as the game's HUD hearts, see site.js */
+.hearts {
+  display: inline-flex;
+  gap: 2px;
+  /* Centers on the text's lowercase letters. Without it the empty heart spans sit on the baseline and rise above the text */
+  vertical-align: middle;
+}
+
+.heart {
+  width: 16px;
+  height: 16px;
+  background: url(hearts.png) 0 0 / 32px 16px;
+  image-rendering: pixelated;
+}
+
+.heart.half {
+  background-position: -16px 0;
+}
+
+.variant-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: var(--prose-width);
+  margin: 32px auto 16px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--gold-dark);
+}
+
+.prose .variant-title h3 {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.screenshot {
+  max-width: 640px;
+  margin: 8px auto 20px;
+}
+
+.screenshot img,
+.screenshot-placeholder {
+  display: block;
+  width: 100%;
+  border: 3px solid var(--gold-dark);
+  image-rendering: pixelated;
+}
+
+.screenshot-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 256 / 224;
+  color: var(--muted);
+  font-style: italic;
+  background: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.5) 0 10px, rgba(0, 0, 0, 0.3) 10px 20px);
+}
+
+.screenshot figcaption {
+  margin-top: 6px;
+  font-size: 15px;
+  font-style: italic;
+  text-align: center;
+  color: var(--muted);
+}
+
+pre {
+  margin: 8px 0;
+  padding: 10px 14px;
+  overflow-x: auto;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--gold-dark);
+}
+
+/* For long code like full config files, which would otherwise take over the page */
+pre.scrollable {
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+.code-block {
+  position: relative;
+}
+
+.prose .code-block {
+  max-width: var(--prose-width);
+  margin: 0 auto;
+}
+
+/* Room on the right for the copy button, so it doesn't cover a short line's end */
+.code-block pre {
+  padding-right: 48px;
+}
+
+.copy-button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  padding: 5px;
+  color: var(--gold-light);
+  background: rgb(8, 16, 40);
+  border: 1px solid var(--gold-dark);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  color: white;
+  border-color: var(--gold);
+}
+
+.copy-button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.copy-button .check-icon,
+.copy-button.copied .copy-icon {
+  display: none;
+}
+
+.copy-button.copied .check-icon {
+  display: block;
+}
+
+.copy-button.copied {
+  color: #6c6;
+  border-color: #6c6;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.downloads + p,
+.downloads-offline + p {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.panel p.latest-version {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.prose .downloads {
+  max-width: var(--prose-width);
+  margin: 0 auto 16px;
+}
+
+.prose pre {
+  max-width: var(--prose-width);
+  margin: 8px auto 16px;
+  box-sizing: border-box;
+}
+
+/* Preset viewer (presets.html, see preset_viewer.js) */
+.preset-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: var(--prose-width);
+  margin: 24px auto 0;
+  padding: 24px;
+  cursor: pointer;
+  border: 2px dashed var(--gold-dark);
+  transition: border-color 0.1s, background 0.1s;
+}
+
+.preset-drop:hover,
+.preset-drop.dragging {
+  border-color: var(--gold-light);
+  background: rgba(217, 168, 58, 0.12);
+}
+
+.preset-drop input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.preset-drop:focus-within {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}
+
+.preset-drop-hint {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.panel p.preset-status:not(:empty) {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.preset-status.error {
+  color: #ff7070;
+}
+
+.preset-actions {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 20px;
+}
+
+.preset-actions .button {
+  padding: 8px 22px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.preset-header {
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.preset-header h2 {
+  margin: 4px 0 0;
+}
+
+.preset-kind {
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.preset-card {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 0 40px;
+  align-items: start;
+}
+
+.preset-card.narrow {
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.preset-card.narrow .preset-slots {
+  grid-template-columns: 1fr;
+}
+
+.preset-header,
+.preset-section.wide {
+  grid-column: 1 / -1;
+}
+
+.preset-section h3 {
+  margin: 24px 0 12px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--gold-dark);
+}
+
+.preset-rows {
+  margin: 0 0 12px;
+}
+
+.preset-items,
+.preset-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+  gap: 4px 24px;
+}
+
+.preset-slots {
+  grid-template-columns: max-content;
+}
+
+/* Spawn item slots sit inside .item-stats rows, whose divs are display: contents */
+.preset-rows .preset-slots {
+  display: grid;
+}
+
+.preset-item,
+.preset-rows .preset-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 15px;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(138, 100, 16, 0.3);
+}
+
+.preset-slots .preset-item:last-child {
+  border-bottom: none;
+}
+
+/* In the narrow settings columns, long names wrap rather than spill into the next column */
+.preset-rows .preset-slots {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.preset-rows .preset-slots .preset-item {
+  white-space: normal;
+}
+
+.preset-item .item-icon,
+.preset-icon-blank {
+  --scale: 2;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.preset-item-name {
+  flex: 1;
+}
+
+.preset-slot-number {
+  width: 1.2em;
+  color: var(--gold-light);
+  font-family: zelda_font, Georgia, serif;
+}
+
+.preset-value {
+  text-align: right;
+}
+
+/* The values sit in a long list, so they skip the dotted hint other rarity text gets. Hovering still shows the rarity tooltip */
+.preset-value:is(.rarity-very-common, .rarity-common, .rarity-uncommon, .rarity-rare, .rarity-very-rare) {
+  text-decoration: none;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.panel p.preset-footnote {
+  margin: 12px 0 0;
+  max-width: none;
+  color: var(--muted);
+  font-size: 15px;
+  font-style: italic;
+}

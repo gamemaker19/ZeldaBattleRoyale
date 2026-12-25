@@ -1,0 +1,42 @@
+{
+  "spritesheetName": "arrow.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 17,
+        "y1": 6,
+        "x2": 32,
+        "y2": 11
+      },
+      "duration": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [
+    {
+      "rect": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 7,
+        "y2": 1
+      }
+    },
+    {
+      "rect": {
+        "x1": 0,
+        "y1": -2,
+        "x2": 7,
+        "y2": 3
+      }
+    }
+  ],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "once"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Samus",
+  "author": "Fish_waffle64",
+  "file": "samus.2.zspr",
+  "version": 2,
+  "vtversion": "30",
+  "tags": [
+    "Metroid",
+    "Female"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

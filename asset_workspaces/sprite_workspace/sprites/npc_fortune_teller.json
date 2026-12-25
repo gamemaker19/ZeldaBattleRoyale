@@ -1,0 +1,50 @@
+{
+  "spritesheetName": "npcs.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 178,
+        "y1": 128,
+        "x2": 194,
+        "y2": 151
+      },
+      "duration": 20,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 198,
+        "y1": 129,
+        "x2": 214,
+        "y2": 151
+      },
+      "duration": 20,
+      "offset": {
+        "x": 0,
+        "y": 1
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [
+    {
+      "rect": {
+        "x1": -9,
+        "y1": 8,
+        "x2": 9,
+        "y2": 44
+      }
+    }
+  ],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "loop"
+}

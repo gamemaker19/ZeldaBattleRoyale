@@ -1,0 +1,13 @@
+{
+  "name": "Adventure 2600",
+  "author": "Purple Peak",
+  "file": "adventure-2600.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.9",
+  "tags": [
+    "Atari"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

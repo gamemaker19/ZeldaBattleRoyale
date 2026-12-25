@@ -1,0 +1,14 @@
+{
+  "name": "Cousin Knol",
+  "shortName": "Knol",
+  "author": "Tryford",
+  "file": "cousin-knol.1.zspr",
+  "version": 1,
+  "vtversion": "31.1",
+  "tags": [
+    "Link"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

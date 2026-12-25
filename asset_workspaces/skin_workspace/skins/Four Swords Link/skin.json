@@ -1,0 +1,17 @@
+{
+  "name": "Four Swords Link",
+  "shortName": "4S Link",
+  "author": "Minnie Trethewey",
+  "file": "fourswordslink.3.zspr",
+  "version": 3,
+  "vtversion": "26",
+  "tags": [
+    "Link",
+    "Male",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

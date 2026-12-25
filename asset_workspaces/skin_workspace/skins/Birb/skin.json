@@ -1,0 +1,16 @@
+{
+  "name": "Birb",
+  "author": "Dr. Deadrewski",
+  "file": "birb.2.zspr",
+  "version": 2,
+  "vtversion": "30.5",
+  "tags": [
+    "Bird",
+    "Animal",
+    "Streamer"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

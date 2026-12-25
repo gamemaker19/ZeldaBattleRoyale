@@ -1,0 +1,51 @@
+<Window x:Class="MapEditor.MapPropertiesDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Map Properties"
+        Width="760"
+        WindowStartupLocation="CenterScreen"
+        SizeToContent="Height"
+        WindowStyle="SingleBorderWindow"
+        ResizeMode="NoResize">
+    <StackPanel Margin="10">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="15" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Display Name" Margin="0,0,0,5"
+                           ToolTip="Shown in the map picker. Blank uses the workspace folder name" />
+                <TextBox x:Name="displayNameTextBox" Margin="0,0,0,10" />
+                <TextBlock Text="Game Mode" Margin="0,0,0,5" />
+                <ComboBox x:Name="gameModeComboBox" Margin="0,0,0,10" />
+                <CheckBox x:Name="hideStormInMoonPearlModeCheckBox" Content="Hide storm in moon pearl mode" Margin="0,0,0,15"
+                          ToolTip="In moon pearl mode the storm covers the whole map. If checked it isn't drawn at all" />
+
+                <CheckBox x:Name="moonPearlModeCheckBox" Content="Moon pearl mode by default" Margin="0,0,0,15"
+                          ToolTip="Whether a new match on this map starts in moon pearl mode. The match creator can change it. Other default match settings can be hand-edited in map.json's defaultGameModeSettings" />
+                <TextBlock Text="Storm Presets (name, then wait/shrink/radius lines)" Margin="0,0,0,5"
+                           ToolTip="Blank line between presets. One must be named Default, which matches start with. wait/shrink: seconds before and during each phase&apos;s shrink, one value per phase. Each phase halves the safe zone, starting from a circle covering the whole map, and the last shrinks it to nothing. radius (optional): the safe zone&apos;s radius after each phase, as a percentage of the starting circle&apos;s, i.e. 35 for just the first phase or 40, , 10 to skip one. A blank or missing value uses the default. Presets without a radius line use Default&apos;s, and radius: none opts out of that" />
+                <TextBox x:Name="stormConfigsTextBox" Height="260" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                         FontFamily="Consolas" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Tips (blank line between pages, --- line between tips)" Margin="0,0,0,5"
+                           ToolTip="Map specific sign tips. Signs also pick from the general tips hardcoded in game" />
+                <TextBox x:Name="tipsTextBox" Height="280" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" />
+                <TextBlock Text="Spawn Configs (team setup: spawn points, one per line)" Margin="0,10,0,5"
+                           ToolTip="Gladiator spawn point names per team setup, i.e. 1v1: e,b" />
+                <TextBox x:Name="spawnConfigsTextBox" Height="80" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" />
+            </StackPanel>
+        </Grid>
+
+        <TextBlock Text="Saves map.json immediately on OK. Not undoable" Foreground="Gray" Margin="0,10,0,10" />
+        <StackPanel Orientation="Horizontal">
+            <Button Content="OK" Width="75" IsDefault="True" Click="OnOkClick" />
+            <Button Content="Cancel" Width="75" Margin="5,0,0,0" IsCancel="True" />
+        </StackPanel>
+    </StackPanel>
+</Window>

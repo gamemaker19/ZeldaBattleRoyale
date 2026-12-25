@@ -1,0 +1,14 @@
+{
+  "name": "Wolf O' Donnell",
+  "shortName": "Wolf",
+  "author": "Lougaroc",
+  "file": "wolf.1.zspr",
+  "version": 1,
+  "vtversion": "31.1",
+  "tags": [
+    "StarFox"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

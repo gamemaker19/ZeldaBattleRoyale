@@ -1,0 +1,16 @@
+{
+  "name": "Chef Pepper",
+  "shortName": "Pepper",
+  "author": "MiraPoix",
+  "file": "chef-pepper.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.10",
+  "tags": [
+    "BurgerTime",
+    "Male"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

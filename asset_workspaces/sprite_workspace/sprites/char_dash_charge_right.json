@@ -1,0 +1,1899 @@
+{
+  "spritesheetName": "char.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 993,
+        "y1": 83,
+        "x2": 1010,
+        "y2": 107
+      },
+      "duration": 1,
+      "offset": {
+        "x": -1,
+        "y": 0
+      },
+      "hitboxes": [
+        {
+          "tags": "shield1",
+          "rect": {
+            "x1": 6,
+            "y1": -4,
+            "x2": 10,
+            "y2": 6
+          }
+        },
+        {
+          "tags": "shield2",
+          "rect": {
+            "x1": 6,
+            "y1": -5,
+            "x2": 10,
+            "y2": 7
+          }
+        },
+        {
+          "tags": "shield3",
+          "rect": {
+            "x1": 6,
+            "y1": -7,
+            "x2": 10,
+            "y2": 7
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 6,
+            "y": -4
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 37,
+            "y1": 239,
+            "x2": 41,
+            "y2": 249
+          },
+          "tags": "shield1",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -5
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 20,
+            "y1": 251,
+            "x2": 24,
+            "y2": 263
+          },
+          "tags": "shield2",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -7
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 22,
+            "y1": 265,
+            "x2": 26,
+            "y2": 279
+          },
+          "tags": "shield3",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 271,
+        "y1": 28,
+        "x2": 288,
+        "y2": 53
+      },
+      "duration": 2,
+      "offset": {
+        "x": -1,
+        "y": -1
+      },
+      "hitboxes": [
+        {
+          "tags": "shield1",
+          "rect": {
+            "x1": 6,
+            "y1": -5,
+            "x2": 10,
+            "y2": 5
+          }
+        },
+        {
+          "tags": "shield2",
+          "rect": {
+            "x1": 6,
+            "y1": -6,
+            "x2": 10,
+            "y2": 6
+          }
+        },
+        {
+          "tags": "shield3",
+          "rect": {
+            "x1": 6,
+            "y1": -8,
+            "x2": 10,
+            "y2": 6
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 6,
+            "y": -5
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 37,
+            "y1": 239,
+            "x2": 41,
+            "y2": 249
+          },
+          "tags": "shield1",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -6
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 20,
+            "y1": 251,
+            "x2": 24,
+            "y2": 263
+          },
+          "tags": "shield2",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -8
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 22,
+            "y1": 265,
+            "x2": 26,
+            "y2": 279
+          },
+          "tags": "shield3",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 290,
+        "y1": 28,
+        "x2": 306,
+        "y2": 53
+      },
+      "duration": 2,
+      "offset": {
+        "x": 0,
+        "y": -1
+      },
+      "hitboxes": [
+        {
+          "tags": "shield1",
+          "rect": {
+            "x1": 6,
+            "y1": -6,
+            "x2": 10,
+            "y2": 4
+          }
+        },
+        {
+          "tags": "shield2",
+          "rect": {
+            "x1": 6,
+            "y1": -7,
+            "x2": 10,
+            "y2": 5
+          }
+        },
+        {
+          "tags": "shield3",
+          "rect": {
+            "x1": 6,
+            "y1": -9,
+            "x2": 10,
+            "y2": 5
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 6,
+            "y": -6
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 37,
+            "y1": 239,
+            "x2": 41,
+            "y2": 249
+          },
+          "tags": "shield1",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -7
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 20,
+            "y1": 251,
+            "x2": 24,
+            "y2": 263
+          },
+          "tags": "shield2",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -9
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 22,
+            "y1": 265,
+            "x2": 26,
+            "y2": 279
+          },
+          "tags": "shield3",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 308,
+        "y1": 28,
+        "x2": 325,
+        "y2": 52
+      },
+      "duration": 2,
+      "offset": {
+        "x": -1,
+        "y": 0
+      },
+      "hitboxes": [
+        {
+          "tags": "shield1",
+          "rect": {
+            "x1": 6,
+            "y1": -5,
+            "x2": 10,
+            "y2": 5
+          }
+        },
+        {
+          "tags": "shield2",
+          "rect": {
+            "x1": 6,
+            "y1": -6,
+            "x2": 10,
+            "y2": 6
+          }
+        },
+        {
+          "tags": "shield3",
+          "rect": {
+            "x1": 6,
+            "y1": -8,
+            "x2": 10,
+            "y2": 6
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 6,
+            "y": -5
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 37,
+            "y1": 239,
+            "x2": 41,
+            "y2": 249
+          },
+          "tags": "shield1",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -6
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 20,
+            "y1": 251,
+            "x2": 24,
+            "y2": 263
+          },
+          "tags": "shield2",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -8
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 22,
+            "y1": 265,
+            "x2": 26,
+            "y2": 279
+          },
+          "tags": "shield3",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 327,
+        "y1": 28,
+        "x2": 344,
+        "y2": 52
+      },
+      "duration": 2,
+      "offset": {
+        "x": -1,
+        "y": 0
+      },
+      "hitboxes": [
+        {
+          "tags": "shield1",
+          "rect": {
+            "x1": 6,
+            "y1": -4,
+            "x2": 10,
+            "y2": 6
+          }
+        },
+        {
+          "tags": "shield2",
+          "rect": {
+            "x1": 6,
+            "y1": -5,
+            "x2": 10,
+            "y2": 7
+          }
+        },
+        {
+          "tags": "shield3",
+          "rect": {
+            "x1": 6,
+            "y1": -7,
+            "x2": 10,
+            "y2": 7
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 6,
+            "y": -4
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 37,
+            "y1": 239,
+            "x2": 41,
+            "y2": 249
+          },
+          "tags": "shield1",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -5
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 20,
+            "y1": 251,
+            "x2": 24,
+            "y2": 263
+          },
+          "tags": "shield2",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -7
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 22,
+            "y1": 265,
+            "x2": 26,
+            "y2": 279
+          },
+          "tags": "shield3",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 346,
+        "y1": 28,
+        "x2": 363,
+        "y2": 53
+      },
+      "duration": 2,
+      "offset": {
+        "x": -1,
+        "y": -1
+      },
+      "hitboxes": [
+        {
+          "tags": "shield1",
+          "rect": {
+            "x1": 6,
+            "y1": -5,
+            "x2": 10,
+            "y2": 5
+          }
+        },
+        {
+          "tags": "shield2",
+          "rect": {
+            "x1": 6,
+            "y1": -6,
+            "x2": 10,
+            "y2": 6
+          }
+        },
+        {
+          "tags": "shield3",
+          "rect": {
+            "x1": 6,
+            "y1": -8,
+            "x2": 10,
+            "y2": 6
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 6,
+            "y": -5
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 37,
+            "y1": 239,
+            "x2": 41,
+            "y2": 249
+          },
+          "tags": "shield1",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -6
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 20,
+            "y1": 251,
+            "x2": 24,
+            "y2": 263
+          },
+          "tags": "shield2",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -8
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 22,
+            "y1": 265,
+            "x2": 26,
+            "y2": 279
+          },
+          "tags": "shield3",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 365,
+        "y1": 28,
+        "x2": 381,
+        "y2": 53
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": -1
+      },
+      "hitboxes": [
+        {
+          "tags": "shield1",
+          "rect": {
+            "x1": 6,
+            "y1": -6,
+            "x2": 10,
+            "y2": 4
+          }
+        },
+        {
+          "tags": "shield2",
+          "rect": {
+            "x1": 6,
+            "y1": -7,
+            "x2": 10,
+            "y2": 5
+          }
+        },
+        {
+          "tags": "shield3",
+          "rect": {
+            "x1": 6,
+            "y1": -9,
+            "x2": 10,
+            "y2": 5
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 6,
+            "y": -6
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 37,
+            "y1": 239,
+            "x2": 41,
+            "y2": 249
+          },
+          "tags": "shield1",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -7
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 20,
+            "y1": 251,
+            "x2": 24,
+            "y2": 263
+          },
+          "tags": "shield2",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -9
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 22,
+            "y1": 265,
+            "x2": 26,
+            "y2": 279
+          },
+          "tags": "shield3",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 383,
+        "y1": 28,
+        "x2": 399,
+        "y2": 52
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [
+        {
+          "tags": "shield1",
+          "rect": {
+            "x1": 6,
+            "y1": -5,
+            "x2": 10,
+            "y2": 5
+          }
+        },
+        {
+          "tags": "shield2",
+          "rect": {
+            "x1": 6,
+            "y1": -6,
+            "x2": 10,
+            "y2": 6
+          }
+        },
+        {
+          "tags": "shield3",
+          "rect": {
+            "x1": 6,
+            "y1": -8,
+            "x2": 10,
+            "y2": 6
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 6,
+            "y": -5
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 37,
+            "y1": 239,
+            "x2": 41,
+            "y2": 249
+          },
+          "tags": "shield1",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -6
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 20,
+            "y1": 251,
+            "x2": 24,
+            "y2": 263
+          },
+          "tags": "shield2",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -8
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 22,
+            "y1": 265,
+            "x2": 26,
+            "y2": 279
+          },
+          "tags": "shield3",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 993,
+        "y1": 83,
+        "x2": 1010,
+        "y2": 107
+      },
+      "duration": 1,
+      "offset": {
+        "x": -1,
+        "y": 0
+      },
+      "hitboxes": [
+        {
+          "tags": "shield1",
+          "rect": {
+            "x1": 6,
+            "y1": -4,
+            "x2": 10,
+            "y2": 6
+          }
+        },
+        {
+          "tags": "shield2",
+          "rect": {
+            "x1": 6,
+            "y1": -5,
+            "x2": 10,
+            "y2": 7
+          }
+        },
+        {
+          "tags": "shield3",
+          "rect": {
+            "x1": 6,
+            "y1": -7,
+            "x2": 10,
+            "y2": 7
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 6,
+            "y": -4
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 37,
+            "y1": 239,
+            "x2": 41,
+            "y2": 249
+          },
+          "tags": "shield1",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -5
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 20,
+            "y1": 251,
+            "x2": 24,
+            "y2": 263
+          },
+          "tags": "shield2",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -7
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 22,
+            "y1": 265,
+            "x2": 26,
+            "y2": 279
+          },
+          "tags": "shield3",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 271,
+        "y1": 28,
+        "x2": 288,
+        "y2": 53
+      },
+      "duration": 1,
+      "offset": {
+        "x": -1,
+        "y": -1
+      },
+      "hitboxes": [
+        {
+          "tags": "shield1",
+          "rect": {
+            "x1": 6,
+            "y1": -5,
+            "x2": 10,
+            "y2": 5
+          }
+        },
+        {
+          "tags": "shield2",
+          "rect": {
+            "x1": 6,
+            "y1": -6,
+            "x2": 10,
+            "y2": 6
+          }
+        },
+        {
+          "tags": "shield3",
+          "rect": {
+            "x1": 6,
+            "y1": -8,
+            "x2": 10,
+            "y2": 6
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 6,
+            "y": -5
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 37,
+            "y1": 239,
+            "x2": 41,
+            "y2": 249
+          },
+          "tags": "shield1",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -6
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 20,
+            "y1": 251,
+            "x2": 24,
+            "y2": 263
+          },
+          "tags": "shield2",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -8
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 22,
+            "y1": 265,
+            "x2": 26,
+            "y2": 279
+          },
+          "tags": "shield3",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 290,
+        "y1": 28,
+        "x2": 306,
+        "y2": 53
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": -1
+      },
+      "hitboxes": [
+        {
+          "tags": "shield1",
+          "rect": {
+            "x1": 6,
+            "y1": -6,
+            "x2": 10,
+            "y2": 4
+          }
+        },
+        {
+          "tags": "shield2",
+          "rect": {
+            "x1": 6,
+            "y1": -7,
+            "x2": 10,
+            "y2": 5
+          }
+        },
+        {
+          "tags": "shield3",
+          "rect": {
+            "x1": 6,
+            "y1": -9,
+            "x2": 10,
+            "y2": 5
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 6,
+            "y": -6
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 37,
+            "y1": 239,
+            "x2": 41,
+            "y2": 249
+          },
+          "tags": "shield1",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -7
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 20,
+            "y1": 251,
+            "x2": 24,
+            "y2": 263
+          },
+          "tags": "shield2",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -9
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 22,
+            "y1": 265,
+            "x2": 26,
+            "y2": 279
+          },
+          "tags": "shield3",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 308,
+        "y1": 28,
+        "x2": 325,
+        "y2": 52
+      },
+      "duration": 1,
+      "offset": {
+        "x": -1,
+        "y": 0
+      },
+      "hitboxes": [
+        {
+          "tags": "shield1",
+          "rect": {
+            "x1": 6,
+            "y1": -5,
+            "x2": 10,
+            "y2": 5
+          }
+        },
+        {
+          "tags": "shield2",
+          "rect": {
+            "x1": 6,
+            "y1": -6,
+            "x2": 10,
+            "y2": 6
+          }
+        },
+        {
+          "tags": "shield3",
+          "rect": {
+            "x1": 6,
+            "y1": -8,
+            "x2": 10,
+            "y2": 6
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 6,
+            "y": -5
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 37,
+            "y1": 239,
+            "x2": 41,
+            "y2": 249
+          },
+          "tags": "shield1",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -6
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 20,
+            "y1": 251,
+            "x2": 24,
+            "y2": 263
+          },
+          "tags": "shield2",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -8
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 22,
+            "y1": 265,
+            "x2": 26,
+            "y2": 279
+          },
+          "tags": "shield3",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 327,
+        "y1": 28,
+        "x2": 344,
+        "y2": 52
+      },
+      "duration": 1,
+      "offset": {
+        "x": -1,
+        "y": 0
+      },
+      "hitboxes": [
+        {
+          "tags": "shield1",
+          "rect": {
+            "x1": 6,
+            "y1": -4,
+            "x2": 10,
+            "y2": 6
+          }
+        },
+        {
+          "tags": "shield2",
+          "rect": {
+            "x1": 6,
+            "y1": -5,
+            "x2": 10,
+            "y2": 7
+          }
+        },
+        {
+          "tags": "shield3",
+          "rect": {
+            "x1": 6,
+            "y1": -7,
+            "x2": 10,
+            "y2": 7
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 6,
+            "y": -4
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 37,
+            "y1": 239,
+            "x2": 41,
+            "y2": 249
+          },
+          "tags": "shield1",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -5
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 20,
+            "y1": 251,
+            "x2": 24,
+            "y2": 263
+          },
+          "tags": "shield2",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -7
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 22,
+            "y1": 265,
+            "x2": 26,
+            "y2": 279
+          },
+          "tags": "shield3",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 346,
+        "y1": 28,
+        "x2": 363,
+        "y2": 53
+      },
+      "duration": 1,
+      "offset": {
+        "x": -1,
+        "y": -1
+      },
+      "hitboxes": [
+        {
+          "tags": "shield1",
+          "rect": {
+            "x1": 6,
+            "y1": -5,
+            "x2": 10,
+            "y2": 5
+          }
+        },
+        {
+          "tags": "shield2",
+          "rect": {
+            "x1": 6,
+            "y1": -6,
+            "x2": 10,
+            "y2": 6
+          }
+        },
+        {
+          "tags": "shield3",
+          "rect": {
+            "x1": 6,
+            "y1": -8,
+            "x2": 10,
+            "y2": 6
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 6,
+            "y": -5
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 37,
+            "y1": 239,
+            "x2": 41,
+            "y2": 249
+          },
+          "tags": "shield1",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -6
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 20,
+            "y1": 251,
+            "x2": 24,
+            "y2": 263
+          },
+          "tags": "shield2",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -8
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 22,
+            "y1": 265,
+            "x2": 26,
+            "y2": 279
+          },
+          "tags": "shield3",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 365,
+        "y1": 28,
+        "x2": 381,
+        "y2": 53
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": -1
+      },
+      "hitboxes": [
+        {
+          "tags": "shield1",
+          "rect": {
+            "x1": 6,
+            "y1": -6,
+            "x2": 10,
+            "y2": 4
+          }
+        },
+        {
+          "tags": "shield2",
+          "rect": {
+            "x1": 6,
+            "y1": -7,
+            "x2": 10,
+            "y2": 5
+          }
+        },
+        {
+          "tags": "shield3",
+          "rect": {
+            "x1": 6,
+            "y1": -9,
+            "x2": 10,
+            "y2": 5
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 6,
+            "y": -6
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 37,
+            "y1": 239,
+            "x2": 41,
+            "y2": 249
+          },
+          "tags": "shield1",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -7
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 20,
+            "y1": 251,
+            "x2": 24,
+            "y2": 263
+          },
+          "tags": "shield2",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -9
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 22,
+            "y1": 265,
+            "x2": 26,
+            "y2": 279
+          },
+          "tags": "shield3",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 383,
+        "y1": 28,
+        "x2": 399,
+        "y2": 52
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [
+        {
+          "tags": "shield1",
+          "rect": {
+            "x1": 6,
+            "y1": -4,
+            "x2": 10,
+            "y2": 6
+          }
+        },
+        {
+          "tags": "shield2",
+          "rect": {
+            "x1": 6,
+            "y1": -5,
+            "x2": 10,
+            "y2": 7
+          }
+        },
+        {
+          "tags": "shield3",
+          "rect": {
+            "x1": 6,
+            "y1": -7,
+            "x2": 10,
+            "y2": 7
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 6,
+            "y": -4
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 37,
+            "y1": 239,
+            "x2": 41,
+            "y2": 249
+          },
+          "tags": "shield1",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -5
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 20,
+            "y1": 251,
+            "x2": 24,
+            "y2": 263
+          },
+          "tags": "shield2",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -7
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 22,
+            "y1": 265,
+            "x2": 26,
+            "y2": 279
+          },
+          "tags": "shield3",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 993,
+        "y1": 83,
+        "x2": 1010,
+        "y2": 107
+      },
+      "duration": 1,
+      "offset": {
+        "x": -1,
+        "y": 0
+      },
+      "hitboxes": [
+        {
+          "tags": "shield1",
+          "rect": {
+            "x1": 6,
+            "y1": -4,
+            "x2": 10,
+            "y2": 6
+          }
+        },
+        {
+          "tags": "shield2",
+          "rect": {
+            "x1": 6,
+            "y1": -5,
+            "x2": 10,
+            "y2": 7
+          }
+        },
+        {
+          "tags": "shield3",
+          "rect": {
+            "x1": 6,
+            "y1": -7,
+            "x2": 10,
+            "y2": 7
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 6,
+            "y": -4
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 37,
+            "y1": 239,
+            "x2": 41,
+            "y2": 249
+          },
+          "tags": "shield1",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -5
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 20,
+            "y1": 251,
+            "x2": 24,
+            "y2": 263
+          },
+          "tags": "shield2",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -7
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 22,
+            "y1": 265,
+            "x2": 26,
+            "y2": 279
+          },
+          "tags": "shield3",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 271,
+        "y1": 28,
+        "x2": 288,
+        "y2": 53
+      },
+      "duration": 1,
+      "offset": {
+        "x": -1,
+        "y": -1
+      },
+      "hitboxes": [
+        {
+          "tags": "shield1",
+          "rect": {
+            "x1": 6,
+            "y1": -5,
+            "x2": 10,
+            "y2": 5
+          }
+        },
+        {
+          "tags": "shield2",
+          "rect": {
+            "x1": 6,
+            "y1": -6,
+            "x2": 10,
+            "y2": 6
+          }
+        },
+        {
+          "tags": "shield3",
+          "rect": {
+            "x1": 6,
+            "y1": -8,
+            "x2": 10,
+            "y2": 6
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 6,
+            "y": -5
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 37,
+            "y1": 239,
+            "x2": 41,
+            "y2": 249
+          },
+          "tags": "shield1",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -6
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 20,
+            "y1": 251,
+            "x2": 24,
+            "y2": 263
+          },
+          "tags": "shield2",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -8
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 22,
+            "y1": 265,
+            "x2": 26,
+            "y2": 279
+          },
+          "tags": "shield3",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 290,
+        "y1": 28,
+        "x2": 306,
+        "y2": 53
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": -1
+      },
+      "hitboxes": [
+        {
+          "tags": "shield1",
+          "rect": {
+            "x1": 6,
+            "y1": -6,
+            "x2": 10,
+            "y2": 4
+          }
+        },
+        {
+          "tags": "shield2",
+          "rect": {
+            "x1": 6,
+            "y1": -7,
+            "x2": 10,
+            "y2": 5
+          }
+        },
+        {
+          "tags": "shield3",
+          "rect": {
+            "x1": 6,
+            "y1": -9,
+            "x2": 10,
+            "y2": 5
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 6,
+            "y": -6
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 37,
+            "y1": 239,
+            "x2": 41,
+            "y2": 249
+          },
+          "tags": "shield1",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -7
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 20,
+            "y1": 251,
+            "x2": 24,
+            "y2": 263
+          },
+          "tags": "shield2",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -9
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 22,
+            "y1": 265,
+            "x2": 26,
+            "y2": 279
+          },
+          "tags": "shield3",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 308,
+        "y1": 28,
+        "x2": 325,
+        "y2": 52
+      },
+      "duration": 1,
+      "offset": {
+        "x": -1,
+        "y": 0
+      },
+      "hitboxes": [
+        {
+          "tags": "shield1",
+          "rect": {
+            "x1": 6,
+            "y1": -5,
+            "x2": 10,
+            "y2": 5
+          }
+        },
+        {
+          "tags": "shield2",
+          "rect": {
+            "x1": 6,
+            "y1": -6,
+            "x2": 10,
+            "y2": 6
+          }
+        },
+        {
+          "tags": "shield3",
+          "rect": {
+            "x1": 6,
+            "y1": -8,
+            "x2": 10,
+            "y2": 6
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 6,
+            "y": -5
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 37,
+            "y1": 239,
+            "x2": 41,
+            "y2": 249
+          },
+          "tags": "shield1",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -6
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 20,
+            "y1": 251,
+            "x2": 24,
+            "y2": 263
+          },
+          "tags": "shield2",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -8
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 22,
+            "y1": 265,
+            "x2": 26,
+            "y2": 279
+          },
+          "tags": "shield3",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 327,
+        "y1": 28,
+        "x2": 344,
+        "y2": 52
+      },
+      "duration": 1,
+      "offset": {
+        "x": -1,
+        "y": 0
+      },
+      "hitboxes": [
+        {
+          "tags": "shield1",
+          "rect": {
+            "x1": 6,
+            "y1": -4,
+            "x2": 10,
+            "y2": 6
+          }
+        },
+        {
+          "tags": "shield2",
+          "rect": {
+            "x1": 6,
+            "y1": -5,
+            "x2": 10,
+            "y2": 7
+          }
+        },
+        {
+          "tags": "shield3",
+          "rect": {
+            "x1": 6,
+            "y1": -7,
+            "x2": 10,
+            "y2": 7
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 6,
+            "y": -4
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 37,
+            "y1": 239,
+            "x2": 41,
+            "y2": 249
+          },
+          "tags": "shield1",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -5
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 20,
+            "y1": 251,
+            "x2": 24,
+            "y2": 263
+          },
+          "tags": "shield2",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 6,
+            "y": -7
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 22,
+            "y1": 265,
+            "x2": 26,
+            "y2": 279
+          },
+          "tags": "shield3",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "loop"
+}

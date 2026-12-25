@@ -1,0 +1,17 @@
+{
+  "name": "Paper Mario",
+  "shortName": "PaperMario",
+  "author": "Fire-Luigi",
+  "file": "paper-mario.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.10",
+  "tags": [
+    "Mario",
+    "Male",
+    "Super Mario"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

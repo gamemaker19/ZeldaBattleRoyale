@@ -1,0 +1,13 @@
+{
+  "name": "UFO Kirby",
+  "author": "PlaguedOne",
+  "file": "ufo-kirby.1.zspr",
+  "version": 1,
+  "vtversion": "31.1",
+  "tags": [
+    "Kirby"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

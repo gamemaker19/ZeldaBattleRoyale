@@ -1,0 +1,15 @@
+{
+  "name": "Steamed Hams",
+  "shortName": "SteamHams",
+  "author": "AFewGoodTaters",
+  "file": "steamedhams.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.7",
+  "tags": [
+    "Link",
+    "Cartoon"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

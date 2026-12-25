@@ -1,0 +1,25 @@
+{
+  "spritesheetName": "tile_clump_sprites/bush_yellow.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 16,
+        "y2": 16
+      },
+      "duration": 10,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "loop"
+}

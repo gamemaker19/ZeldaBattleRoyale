@@ -1,0 +1,15 @@
+{
+  "name": "Figaro Merchant",
+  "shortName": "Merchant",
+  "author": "Artheau",
+  "file": "locke_merchant.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "Final Fantasy",
+    "Male"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

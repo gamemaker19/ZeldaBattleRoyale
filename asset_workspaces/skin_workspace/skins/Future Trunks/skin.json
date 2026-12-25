@@ -1,0 +1,15 @@
+{
+  "name": "Future Trunks",
+  "shortName": "Trunks",
+  "author": "Merciter",
+  "file": "future_trunks.1.zspr",
+  "version": 1,
+  "vtversion": "31",
+  "tags": [
+    "Dragonball",
+    "Male"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

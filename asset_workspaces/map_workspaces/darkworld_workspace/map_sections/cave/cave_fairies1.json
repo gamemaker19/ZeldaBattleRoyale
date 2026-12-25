@@ -1,0 +1,117 @@
+{
+  "layers": [
+    {
+      "tileGrid": "IAAdAHALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ELPCBzCzwgcws8IHMLPCBzCzwgcws8IHMLPCBzCzwgcws8IHMLPCBzCzwgcws8IHMLPCBzC3QLcAtwC3ALcAs9IHYLdwt4C3cLeAt3C3gLdwt4C3cLeAt3C3gLdwt4C3cLeAt3C3gLdwt4C3cLeAt3C3gLeQs+IHALcAtwC3ALewt8C30Lfgt/C34Lfwt+C38Lfgt/C34Lfwt+C38Lfgt/C34Lfwt+C38Lfgt/C34LfwuAC4ELggtwC3ALcAtwCz0ggwuEC4ULhguHC4YLhwuGC4cLhguHC4YLhwuGC4cLhguHC4YLhwuGC4cLhguHC40LjguPCz4gcAtwC3ALcAt7C3wLkAuRC5kLmguZC5oLmQsRDRINEg0SDRINEg0SDRINEg0VDZoLmQuaC5kLmguWC5cLgQuCC3ALcAtwC3ALPSCDC4QLmAuSC5MLkguTC5ILGg3kG+Ub5BvlG+Qb5RvkG+UbIQ2TC5ILkwuSC5MLnQuOC48LPiBwC3ALcAtwC3sLfAuQC5ELPyBAIEEgQiCZCxoN6hvrG+ob6xvqG+sb6hvrGyENmgs/IEAgQSBCIJYLlwuBC4ILcAtwC3ALcAs9IIMLhAuYC0MgRCBFIEYgkgsaDeQb5RvkG+Ub5BvlG+Qb5RshDZMLQyBEIEUgRiCdC44Ljws+IHALcAtwC3ALewt8C5ALkQtHIEggSSBKIJkLGg3qG+sb6hvrG+ob6xvqG+sbIQ2aC0cgSCBJIEoglguXC4ELggtwC3ALcAtwCz0ggwuEC5gLSyBMIE0gTiCSCxoN5BvlG+Qb5RvkG+Ub5BvlGyENkwtLIEwgTSBOIJ0LjguPCz4gcAtwC3ALcAt7C3wLkAuRC5kLHx0gHZoLmQsaDeob6xvqG+sb6hvrG+ob6xshDZoLmQsfHSAdmguWC5cLgQuCC3ALcAtwC3ALPSCDC4QLmAuSCyUdJh2TC5ILGg3kG+Ub5BvlG+Qb5RvkG+UbIQ2TC5ILJR0mHZMLnQuOC48LPiBwC3ALcAtwC3sLfAuQC5ELmQuaC5kLmguZC0ENQg1CDUINQg1CDUINQg1CDUMNmguZC5oLmQuaC5YLlwuBC4ILcAtwC3ALcAs9IIMLhAuYC5ILkwuSC5MLkguTC5ILkwuSC5MLkguTC5ILkwuSC5MLkguTC5ILkwudC44Ljws+IHALcAtwC3ALewt8C5ALsAuxC7ILsQuyC7ELsguxC7MLmQuaC5kLmgu0C7ILsQuyC7ELsguxC7ILtQuXC4ELggtwC3ALcAtwCz0ggwu2C7cLuAu3C7gLtwu4C7cLuQuYC5ILkwuSC5MLnQu6C7gLtwu4C7cLuAu3C7gLuwuPCz4gcAtwC3ALcAt7C7wLvQu+C70Lvgu9C74LvQu/C5ALkQuZC5oLmQuaC5YLlwvAC74LvQu+C70Lvgu9C74LwQuCC3ALcAtwC3ALTyBQIMQLUCDEC1AgxAtQIMULgwuEC5ELkguTC5ILkwudC44LjwvGC8QLUCDEC1AgxAtQIMQLxwtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAt7C3wLkAuRC5kLmguZC5oLlguXC4ELggtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALPSCDC4QLmAuSC5MLkguTC50LjguPCz4gcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3sLfAuQC5ELmQuaC5kLmguWC5cLgQuCC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAs9IIMLhAuYC5ILkwuSC5MLnQuOC48LPiBwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALewt8C5ALsAvIC8kLygvLC7ULlwuBC4ILcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwCz0ggwu2C7cLzAvNC84Lzwu4C7sLjws+IHALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAt7C7wLvQu+C9AL0QvSC9MLvQu+C8ELggtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALTyBQIMQLUCBRINUL1gtSIMQLUCDEC8cLcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3AL"
+    }
+  ],
+  "instances": [
+    {
+      "name": "2",
+      "pos": {
+        "x": 128,
+        "y": 228
+      },
+      "instanceType": "Entrance",
+      "entranceData": {
+        "direction": "up"
+      }
+    },
+    {
+      "name": "Fairy",
+      "pos": {
+        "x": 112,
+        "y": 72
+      },
+      "instanceType": "Fairy"
+    },
+    {
+      "name": "Fairy",
+      "pos": {
+        "x": 144,
+        "y": 72
+      },
+      "instanceType": "Fairy"
+    },
+    {
+      "name": "Fairy",
+      "pos": {
+        "x": 112,
+        "y": 96
+      },
+      "instanceType": "Fairy"
+    },
+    {
+      "name": "Fairy",
+      "pos": {
+        "x": 144,
+        "y": 96
+      },
+      "instanceType": "Fairy"
+    }
+  ],
+  "zones": [],
+  "defaultMusicName": "fairy_fountain",
+  "navMesh": {
+    "nodes": [
+      {
+        "id": 0,
+        "type": 1,
+        "coords": {
+          "i": 25,
+          "j": 15
+        },
+        "neighbors": [
+          1,
+          2,
+          3
+        ],
+        "entranceName": "2"
+      },
+      {
+        "id": 1,
+        "type": 2,
+        "coords": {
+          "i": 14,
+          "j": 7
+        },
+        "neighbors": [
+          0
+        ],
+        "chestCoords": {
+          "i": 12,
+          "j": 7
+        }
+      },
+      {
+        "id": 2,
+        "type": 2,
+        "coords": {
+          "i": 14,
+          "j": 23
+        },
+        "neighbors": [
+          0
+        ],
+        "chestCoords": {
+          "i": 12,
+          "j": 23
+        }
+      },
+      {
+        "id": 3,
+        "type": 3,
+        "coords": {
+          "i": 10,
+          "j": 16
+        },
+        "neighbors": [
+          0
+        ]
+      }
+    ]
+  },
+  "dropData": {
+    "dropTileCoordHashes": [],
+    "fluteDropTileCoordHashes": []
+  }
+}

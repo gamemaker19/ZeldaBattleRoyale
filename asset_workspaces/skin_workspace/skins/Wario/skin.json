@@ -1,0 +1,16 @@
+{
+  "name": "Wario",
+  "author": "Deagans",
+  "file": "wario.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "Male",
+    "Mario",
+    "Villain"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

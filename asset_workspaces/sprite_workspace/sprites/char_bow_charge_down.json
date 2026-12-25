@@ -1,0 +1,71 @@
+{
+  "spritesheetName": "char.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 428,
+        "y1": 83,
+        "x2": 444,
+        "y2": 107
+      },
+      "duration": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": -6,
+            "y": 1
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 1,
+            "y1": 57,
+            "x2": 17,
+            "y2": 64
+          },
+          "tags": "bow",
+          "zIndex": 0
+        },
+        {
+          "pos": {
+            "x": 0,
+            "y": -2
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 117,
+            "y1": 56,
+            "x2": 122,
+            "y2": 71
+          },
+          "tags": "arrow",
+          "zIndex": 0
+        },
+        {
+          "pos": {
+            "x": 0,
+            "y": -2
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 170,
+            "y1": 55,
+            "x2": 175,
+            "y2": 70
+          },
+          "tags": "arrow2",
+          "zIndex": 0
+        }
+      ],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "once"
+}

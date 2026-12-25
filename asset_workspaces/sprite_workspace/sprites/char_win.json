@@ -1,0 +1,105 @@
+{
+  "spritesheetName": "char.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 308,
+        "y1": 56,
+        "x2": 324,
+        "y2": 80
+      },
+      "duration": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [
+        {
+          "tags": "sword1",
+          "rect": {
+            "x1": 5,
+            "y1": -14,
+            "x2": 11,
+            "y2": -2
+          }
+        },
+        {
+          "tags": "sword2",
+          "rect": {
+            "x1": 4,
+            "y1": -17,
+            "x2": 11,
+            "y2": -2
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 5,
+            "y": -14
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 210,
+            "y1": 309,
+            "x2": 216,
+            "y2": 321
+          },
+          "tags": "sword1",
+          "zIndex": 1
+        },
+        {
+          "pos": {
+            "x": 4,
+            "y": -17
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 298,
+            "y1": 323,
+            "x2": 305,
+            "y2": 338
+          },
+          "tags": "sword2",
+          "zIndex": 1
+        },
+        {
+          "pos": {
+            "x": 4,
+            "y": -17
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 298,
+            "y1": 346,
+            "x2": 305,
+            "y2": 361
+          },
+          "tags": "sword3",
+          "zIndex": 1
+        },
+        {
+          "pos": {
+            "x": 4,
+            "y": -17
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 298,
+            "y1": 369,
+            "x2": 305,
+            "y2": 384
+          },
+          "tags": "sword4",
+          "zIndex": 1
+        }
+      ],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "once"
+}

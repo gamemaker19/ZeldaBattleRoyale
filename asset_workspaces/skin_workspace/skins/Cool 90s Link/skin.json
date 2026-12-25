@@ -1,0 +1,14 @@
+{
+  "name": "Cool 90s Link",
+  "shortName": "90s Link",
+  "author": "Gwenegade",
+  "file": "cool-90s-link.1.zspr",
+  "version": 1,
+  "vtversion": "31.1",
+  "tags": [
+    "Link"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

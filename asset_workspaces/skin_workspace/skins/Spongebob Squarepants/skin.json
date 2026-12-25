@@ -1,0 +1,16 @@
+{
+  "name": "Spongebob Squarepants",
+  "shortName": "SpongeBob",
+  "author": "JJ0033LL",
+  "file": "spongebob.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.7",
+  "tags": [
+    "Male",
+    "Spongebob Squarepants"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

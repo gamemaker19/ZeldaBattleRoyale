@@ -1,0 +1,16 @@
+{
+  "name": "Lynel (BotW)",
+  "shortName": "Lynel",
+  "author": "Lougaroc",
+  "file": "lynel-botw.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.8",
+  "tags": [
+    "Legend of Zelda",
+    "Villain"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

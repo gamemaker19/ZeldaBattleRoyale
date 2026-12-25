@@ -1,0 +1,16 @@
+{
+  "name": "Santa Hat Link",
+  "shortName": "Santa Link",
+  "author": "Lexitik",
+  "file": "santahat-link.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.8",
+  "tags": [
+    "Link",
+    "Male"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

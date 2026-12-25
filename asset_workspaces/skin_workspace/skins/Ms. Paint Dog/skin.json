@@ -1,0 +1,14 @@
+{
+  "name": "Ms. Paint Dog",
+  "shortName": "Paint Dog",
+  "author": "TehRealSalt",
+  "file": "ms-paintdog.2.zspr",
+  "version": 2,
+  "vtversion": "31.0.5",
+  "tags": [
+    "Animal"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "spritesheetName": "char.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 574,
+        "y1": 84,
+        "x2": 590,
+        "y2": 104
+      },
+      "duration": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": [],
+      "tags": "flipY"
+    },
+    {
+      "rect": {
+        "x1": 520,
+        "y1": 86,
+        "x2": 536,
+        "y2": 104
+      },
+      "duration": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": [],
+      "tags": "flipY"
+    },
+    {
+      "rect": {
+        "x1": 538,
+        "y1": 86,
+        "x2": 554,
+        "y2": 105
+      },
+      "duration": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": [],
+      "tags": "flipY"
+    },
+    {
+      "rect": {
+        "x1": 592,
+        "y1": 84,
+        "x2": 608,
+        "y2": 102
+      },
+      "duration": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 556,
+        "y1": 83,
+        "x2": 572,
+        "y2": 102
+      },
+      "duration": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": [],
+      "tags": "flipY"
+    },
+    {
+      "rect": {
+        "x1": 574,
+        "y1": 84,
+        "x2": 590,
+        "y2": 104
+      },
+      "duration": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": [],
+      "tags": "flipY"
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "loop"
+}

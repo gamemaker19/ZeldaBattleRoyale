@@ -1,0 +1,13 @@
+{
+  "name": "Dig Dug",
+  "author": "kan",
+  "file": "digdug.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.9",
+  "tags": [
+    "Dig Dug"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

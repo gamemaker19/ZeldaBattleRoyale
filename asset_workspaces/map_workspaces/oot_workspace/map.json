@@ -1,0 +1,16 @@
+{
+  "mapDisplayName": "Ocarina of Time",
+  "defaultGameModeSettings": {
+    "cameraZoom": 1.5,
+    "allowCustomAspect": true
+  },
+  "tips": [
+    ["Unless randomized, the Master Sword rests in the Temple of Time."],
+    ["The Castle Courtyard and Sacred Forest Meadow hide plenty of chests."]
+  ],
+  "stormConfigs": [
+    { "name": "Default", "waitSecondsByCircle": [120, 80, 60, 40, 20, 10, 10, 10, 10], "shrinkSecondsByCircle": [120, 80, 60, 40, 20, 10, 10, 10, 10] },
+    { "name": "Fast", "waitSecondsByCircle": [60, 40, 30, 20, 10, 5, 5, 5, 5], "shrinkSecondsByCircle": [60, 40, 30, 20, 10, 5, 5, 5, 5] },
+    { "name": "Slow", "waitSecondsByCircle": [180, 120, 90, 60, 30, 15, 15, 15, 15], "shrinkSecondsByCircle": [180, 120, 90, 60, 30, 15, 15, 15, 15] }
+  ]
+}

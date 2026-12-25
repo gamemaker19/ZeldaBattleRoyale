@@ -1,0 +1,13 @@
+{
+  "name": "Yoshi",
+  "author": "Yotohan",
+  "file": "yoshi.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "Mario"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

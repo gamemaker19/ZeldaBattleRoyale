@@ -1,0 +1,14 @@
+{
+  "name": "SighnWaive",
+  "author": "GenoCL",
+  "file": "sighn_waive.1.zspr",
+  "version": 1,
+  "vtversion": "31",
+  "tags": [
+    "Personality"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

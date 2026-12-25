@@ -1,0 +1,15 @@
+{
+  "name": "Saria",
+  "author": "JaidynReiman",
+  "file": "saria.1.zspr",
+  "version": 1,
+  "vtversion": "31.1",
+  "tags": [
+    "The Legend of Zelda",
+    "Female",
+    "NPC"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

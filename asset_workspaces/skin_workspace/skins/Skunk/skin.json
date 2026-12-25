@@ -1,0 +1,14 @@
+{
+  "name": "Skunk",
+  "author": "Hiveul",
+  "file": "skunk.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.8",
+  "tags": [
+    "Personality"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

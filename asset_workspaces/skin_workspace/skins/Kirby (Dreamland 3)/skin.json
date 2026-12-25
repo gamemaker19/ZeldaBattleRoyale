@@ -1,0 +1,15 @@
+{
+  "name": "Kirby (Dreamland 3)",
+  "shortName": "Kirby",
+  "author": "Plouni",
+  "file": "kirby-d3.2.zspr",
+  "version": 2,
+  "vtversion": "31.0.8",
+  "tags": [
+    "Kirby"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

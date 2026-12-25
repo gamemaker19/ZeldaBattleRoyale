@@ -1,0 +1,15 @@
+{
+  "name": "Manga Link",
+  "author": "kan",
+  "file": "mangalink.3.zspr",
+  "version": 3,
+  "vtversion": "29",
+  "tags": [
+    "Link",
+    "Male",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

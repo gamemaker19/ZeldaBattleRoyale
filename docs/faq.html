@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+<link rel="shortcut icon" href="icon.png" />
+<title>FAQ - The Legend of Zelda: Battle Royale</title>
+</head>
+<body>
+
+<header id="hero"></header>
+
+<main id="content">
+
+  <section class="panel prose faq">
+    <h2><span class="gem"></span>Frequently Asked Questions<span class="gem"></span></h2>
+
+    <p>NOTE: This FAQ should NOT be a starting point for getting into the actual game, but a place to consult if you have unanswered questions about the project (or are just curious on its design philosophy). Please visit the <a href="index.html#quick-start">home page</a> for steps on how to get started.</p>
+
+    <h3>Policies</h3>
+    <details id="updates">
+      <summary>Will the game get updates or is it 100% done at this point?</summary>
+      <p>Zelda Battle Royale's release can best be described as "complete on launch". This is similar to the state of my previous fan project, MMXOD, when I shut down the official servers. There will be no official Discord or official servers. You and your community will be required to <a href="internet_server.html">self host your own servers</a> or <a href="netplay.html#vpn">play on VPN</a>, much like with how MMXOD's development "ended". I am also providing the full source code as well right now, which can be found on <a data-github="">GitHub</a>.</p>
+      <p>The one difference is that I am slightly more open to fixes at this point, as I recognize this is a new release that hasn't been battle-tested by a large number of users. But the bar is high on what goes in and I will be picky. Only critical and/or simple bug fixes will be prioritized. Generally, no new features, content or reworks will be done or accepted.</p>
+      <p>Why is it "complete on launch" and not run like a "live service" with continual updates, like MMXOD? Several reasons:</p>
+      <ul>
+        <li>1. DMCA risk. A project like this is at very high risk of DMCA, far more so than MMXOD. There's a good chance it will be taken down by Nintendo (and that's reasonable - they have every right to protect their IP as they see fit). What that means for this project, however, is that any centralized live service run could get abruptly interrupted. A codebase in the midst of heavy changes could leave off in a bad state after a sudden takedown, which also isn't ideal, so any updates that do happen, will be for simple/urgent issues only.</li>
+        <li>2. Personal and financial reasons. I don't have the time or resources anymore to run a community or expensive servers. I came back to this project to tie up some unfinished business, as I practically made a promise to many at one point that I would. Now that it's finally done, this may very well be the last "Gamemaker19" product you'll see from me and my channel/GitHub, as I have other matters to catch up to in a rapidly changing world.</li>
+      </ul>
+      <p>You can <a href="modding_and_tools.html#forking">fork/clone the repo</a> if you're not happy with the game in its current state, much like MMXOD. (Keep in mind that a public fork carries the same DMCA risk as this project.)</p>
+      <p>Any updates that do happen, will not be directly announced anywhere, nor will the game client tell you. You'll have to come to the website and check the latest version. Any updates that do happen, will become increasingly rare as time goes on as I transition away from the project (and will obviously halt abruptly if the project is shut down).</p>
+    </details>
+    <details id="contact">
+      <summary>How can I contact you? Will you reply?</summary>
+      <p>There are three ways to contact me:
+      </p>
+      <p>
+        <ul>
+          <li>Open a ticket in the <a data-github="issues">GitHub repo</a> if you find a bug or issue. (Please do not submit pull requests to me. I am not accepting them directly.)</li>
+          <li>YouTube comments (can be used to file bug reports if you don't have a GitHub account)</li>
+          <li>Email my YouTube account (<a href="mailto:cyberspidergames@gmail.com">cyberspidergames@gmail.com</a>)</li>
+        </ul>
+      </p>
+      <p>I won't generally respond to unsolicited requests, nor will I have time to answer every question, especially if already answered here or if not related to ZBR. Obviously, any takedown request from an official Nintendo legal authority will be complied with as soon as possible.</p>
+    </details>
+    <details id="bugs">
+      <summary>I found a bug/issue. Can you fix it?</summary>
+      <p>As mentioned <a href="#updates">above</a>, the bar is high on what gets fixed. You can report something anyway though if you'd like, just accept there's no guarantee I will fix it if I don't deem it important or simple / low risk. If you do report a bug, try to include as much information as possible. Logs/errors, replays, screenshots, computer specs, etc. would all help.</p>
+      <p>
+        Examples of what I could consider "urgent" issues that may be fixed:
+        <ul>
+          <li>Desyncs or crashes that are common and come from built-in assets (as opposed to custom ones)</li>
+          <li>An easy to trigger, game-breaking exploit, i.e. a way to become invulnerable for the whole match permanently</li>
+          <li>A certain advertised behavior not working at all as intended</li>
+        </ul>
+      </p>
+      <p>
+        Examples of stuff that could be considered low risk and simple (and high impact) that may be fixed:
+        <ul>
+          <li>Map collision issues, especially if they let you go out-of-bounds</li>
+          <li>Incorrect wording/help text in-game or in docs</li>
+          <li>If a shader isn't compiling on many instances of common hardware, I may take a look.</li>
+        </ul>
+      </p>
+      <p>
+        Examples of stuff that probably won't be addressed include, but are not limited to:
+        <ul>
+          <li>Graphics/CPU optimizations on very old machines (see <a href="system_requirements.html">System Requirements</a>) especially if it would require large risky code changes</li>
+          <li><a href="netplay.html#bandwidth">Bandwidth</a> optimizations (that aren't simple one or few line changes)</li>
+          <li>Additional Editor validation, as you could go down a rabbit hole forever improving this</li>
+          <li>Bugs that happen in unusual and rare circumstances, especially if related to <a href="modding_and_tools.html">custom content</a></li>
+          <li>Any "bug" that is more like a feature request, as opposed to being clear incorrect behavior</li>
+          <li>Any additional hardening against cheaters, hackers or hacked clients. Play with a private circle of trusted friends, or fork the repo to use a more secure netcode architecture if you have the know-how.</li>
+        </ul>
+      </p>
+    </details>
+    <details id="suggestions">
+      <summary>I have a suggestion or a piece of work. Can you add it to the game?</summary>
+      <p>Generally, no. Only bug fixes and the occasional small tweak may go in, so new content, features, artwork, etc. will not be accepted. If you want more than that, you can <a href="modding_and_tools.html#forking">fork and mod</a> a new version of the game itself.</p>
+      <p>Even a simple addition that doesn't seem too complex can easily lead to an ongoing maintenance cycle of unexpected bugs or problems introduced, each of which fixing can introduce their own bugs, spiraling out of control for a game that aims to be complete and stable on launch.</p>
+      <p>Simple (key word, simple) QoL improvements or balance changes may be considered. Think one line of code or value tweak. I will only take them if I agree with them and they fit my vision of the game. Complex reworks are out of the question. Keep in mind that in general, the game's rules were designed to be simple for new players and casuals, and they can be custom-tweaked for balance (see <a href="#balance">Q. The game is imbalanced and uncompetitive!</a>), so bug fixes will be prioritized over addressing any perceived imbalance.</p>
+    </details>
+    <details id="usage">
+      <summary>Can I use this game or its code/assets?</summary>
+      <p>Code? Absolutely. It's MIT, a very permissive license.</p>
+      <p>Assets? Anything Nintendo related, you're taking a risk (like with me) if you distribute publicly. Remember to credit them though and show a disclaimer like "not affiliated with Nintendo" (more for courtesy's sake and consumer awareness - it won't put you on any more legal grounds to avoid a DMCA.) If not Nintendo-related, check out the <a href="credits.html">credits</a> to see where it came from, and as courtesy give credit to them where due.</p>
+      <p>Crediting myself (Gamemaker19) is appreciated, but I won't hunt you down if you don't XD</p>
+    </details>
+    <details id="ai">
+      <summary>Was the game/project made with AI, and to what degree?</summary>
+      <p>Yes. Coding agents such as Claude Code were extensively used for the game, though mostly later on in development on top of originally hand-written code. They were also used to help create the website, tools and trailer.</p>
+      <p>See the <a href="ai_disclaimer.html">AI Disclaimer</a> page for more info.</p>
+    </details>
+
+    <h3>Platforms and Tech</h3>
+    <details id="old-os">
+      <summary>Will you support old operating systems? (Windows 8 and before, 32-bit Linux, etc)</summary>
+      <p>
+        No. These systems no longer get security updates (Windows 7 ended in 2020, and Windows 8.1 in 2023), so they're risky to use 
+        anyway. The platform the game runs on, .NET, doesn't support them either. (Even Windows 10 nowadays is mostly no longer supported by Microsoft at this point and a security risk, albeit a smaller risk than even older Windows versions.) See <a href="system_requirements.html">System Requirements</a> for what's
+        supported. 32-bit Windows 10 is supported, through its own download.
+      </p>
+    </details>
+    <details id="android">
+      <summary>Will you support Android?</summary>
+      <p>
+        No. The system the game was built in, SFML.NET, doesn't really support Android. And even if it did, the
+        controls would be awkward on a touch screen without a gamepad, since the game uses many buttons at once.
+      </p>
+    </details>
+    <details id="unsupported-graphics">
+      <summary>I get an "Unsupported graphics card" error on startup. What can I do?</summary>
+      <p>
+        The game needs a graphics card that can handle textures of at least 1024x1024, and closes at startup if yours can't. Nearly every graphics card and
+        integrated graphics from the last 20 years can, so if you see this on a newer computer, try updating your graphics drivers. See
+        <a href="system_requirements.html#hardware">System Requirements</a>.
+      </p>
+      <p>
+        Shader problems don't stop the game, see <a href="#shaders">the next question</a>.
+      </p>
+    </details>
+    <details id="shaders">
+      <summary>I get a "Shaders not supported" or "Shaders failed to load" message on startup. What can I do?</summary>
+      <p>
+        Either way, the game keeps running without <a href="system_requirements.html#shaders">shaders</a>, so a few effects like mail colors look different or are missing.
+        Everything else plays the same.
+      </p>
+      <ul>
+        <li>
+          <strong>"Shaders not supported"</strong> means your graphics card can't run them at all. There's nothing to fix, other than trying updated graphics drivers,
+          and the message only shows the first time.
+        </li>
+        <li>
+          <strong>"Shaders failed to load"</strong> means your graphics card supports shaders, but they didn't work on it. Try updating your graphics drivers. If it keeps
+          happening, or shaders cause glitches, crashes or slowdown, turn on Disable Shaders in Options > Graphics to run without them and stop the message.
+        </li>
+      </ul>
+      <p>
+        Shaders failing to load may be worth <a href="#contact">reporting</a> if you have a reasonably modern machine/GPU, since it may be a bug that affects other players with the same graphics card. Include the log file
+        from the <code>logs</code> folder of your <a href="how_to_play.html#first-time-setup">save folder</a>, which has the details of what failed, along with your graphics card,
+        graphics driver version and operating system.
+      </p>
+    </details>
+    <details id="encoded-assets">
+      <summary>Why are the game's maps and sprites locked into <code>.bin</code> files I can't open?</summary>
+      <p>
+        The maps, sprites and spritesheets in the game's <code>assets</code> folder are exported by the editors, then scrambled so they can't be opened or edited by hand.
+        It isn't real security, just a deterrent. These files decide how the game plays, like collision and hitboxes, so hand-editing them would break online
+        play and replays with anyone who doesn't have the exact same files, and the files' layout can change between updates anyway, so this prevents players from modding an image that would be completely re-shuffled in an update that fixes a sprite bug.
+      </p>
+      <p>
+        Nothing is actually hidden, though. The plain originals they're exported from are in the source code's <code>asset_workspaces</code> folder, so you can open them
+        in the editors, make your changes there and export your own. See <a href="modding_and_tools.html">Modding and Tools</a>. This is encouragement for modders to try the tools to learn more "proper" ways to mod without breaking the game or updates inadvertently.
+      </p>
+      <p>
+        If the game is "complete on launch", why be concerned over updates and stop quick and dirty sprite hacks? Underground forks/mods of the game may stay updating for a long time so this provides a long term, solid foundation. Visual sprite fixes are also a relatively easy and low risk fix that may happen as a follow-up fix even for the "vanilla" game.
+      </p>
+    </details>
+    <details id="modding-complexity">
+      <summary>Why is modding so dang complicated?</summary>
+      <p>Part of it is the absurd requirements (make ALTTP a Fortnite-style battle royale! Don't change too much from ALTTP!) which naturally cause awkward requirements, and part of it is because this is obviously not a full-time commercial project. Compounding the issue is that this is a highly customizable fan game. Respecting the ALTTP Randomizer format also added a lot of complexity in <a href="modding_and_tools.html#custom-skins">skin modding</a> (though it was necessary to leverage all the great skins the community of that project made). That being said, mashup projects like this get their goofy value precisely from the chaos. It just takes some time and patience to grasp.</p>
+      <p>If the documentation is obtuse or not enough (and if you're ok with using AI and have access to it), pointing an AI at the repo and asking how something confusing works is a huge help, particularly with coding agents. It can demystify anything quickly, and often even explain the why. The repo was designed to document as much as possible and avoid hidden information.</p>
+      <p>Do note, this is a relatively simple fan project compared to a lot of AAA games. For example, many Valve or Blizzard games let you make whole sub-games within the game with complex scripting engines. So it's not too terrible compared to what's already out there XD</p>
+    </details>
+
+    <h3>Netplay and Replays</h3>
+    <details id="netcode-lag">
+      <summary>The game's netcode is laggy and disappointing. Why is the input lag and stuttering so bad?</summary>
+      <p>
+        The game's netcode architecture doesn't allow instantaneous inputs or local game prediction ahead of time. It is the same architecture as delay-based netcode in a fighting game, or real time strategy games like Starcraft, meaning everyone needs to wait for everyone else. This means two players far apart, or really anyone in the match with a slow connection, can wreck input lag for everyone. If with the same group of players, you'd see the same bad input lag with games like Smash Ultimate, StarCraft: Brood War, or the like, then Zelda Battle Royale will be no different (and in fact would be worse for high bot/player counts due to increased upload bandwidth requirements).
+      </p>
+      <p>To remedy this, play with people close to you and with good connections, keep direct connections on, and see
+        <a href="netplay.html#lag">Lag, Disconnects and Desyncs</a> for more information. See <a href="netplay.html#reducing-lag">Reducing lag</a> for a quick list of things to do to reduce lag.
+      </p>
+      <p>
+        Why was it designed like this? Were the game to make inputs apply instantaneously no matter what the lag, there'd be a major problem where you could hit someone, or get hit, from absurdly far distances away, and on a regular basis. In a slower-paced, top-down game centered around precise positioning and melee combat where you only have one life, that'd be very frustrating.
+      </p>
+      <p>Rollback netcode might seem like it would help with this, but see <a href="#rollback">Why delay-based? Why not rollback?</a> on why it was scrapped for this project.</p>
+    </details>
+    <details id="rollback">
+      <summary>Why delay-based? Why not rollback to avoid input lag?</summary>
+      <p>
+        With rollback netcode, your game doesn't wait for other players' inputs. It guesses them and plays on, and when the real inputs arrive and the guess was
+        wrong, it rewinds and replays the frames since then. Rollback was considered, but it's a poor fit for this game:
+      </p>
+      <ul>
+        <li>
+          <strong>It's not an actual fighting game.</strong> Rollback shines with 2 to 4 players on one small stage. This game has a huge map full of persistent state,
+          up to 16 human players and many more bots. Rewinding and replaying all of that is very complex, error-prone and demanding on your computer.
+        </li>
+        <li>
+          <strong>More players means more rollbacks.</strong> Any of 16 players' inputs can be guessed wrong, so corrections would happen constantly. All that
+          rewinding could end up feeling worse than a steady input delay.
+        </li>
+        <li>
+          <strong>What you see is what happened.</strong> With delay-based netcode, everyone sees exactly the same thing. Rollback can show you dodging a
+          projectile, then rewind once it learns the attack started earlier than you saw, and hit you with it anyway. In a game where you only get one life, that kind of death would be especially frustrating. (It wouldn't be as bad as a sword hitting from a screen away, but still, it wouldn't necessarily be the panacea it seems like it might be.)
+        </li>
+      </ul>
+      <p>
+        The game also plays more like a strategy game than a twitch shooter, with item management and positioning mattering more than split-second reactions,
+        so a small, consistent delay is easier to live with. To keep it as low as possible, play with people close to you and keep direct connections on. See
+        <a href="netplay.html#lag">Lag, Disconnects and Desyncs</a> for more tips.
+      </p>
+      <p>I recognize the input lag from lack of rollback may be disliked by some, so a fork of the repo that adds rollback only for Gladiator matches might work well, though this would be a big re-architecture of the codebase. Rollback might even work in regular Battle Royale if the player count limit is kept low, though this would be really complicated and error-prone to implement.</p>
+    </details>
+    <details id="player-limit">
+      <summary>Why is the limit 16 human players? I want 100 player PvP, like Fortnite!</summary>
+      <p>
+        It comes down to how the netcode works. Fortnite uses an authoritative server: the server runs the match, and only sends each player what's happening
+        near them. This game instead syncs inputs: every player's game runs the entire match, so each one needs every other player's inputs, every frame.
+        This architecture has benefits, but it doesn't scale to 100 humans. Bandwidth and lag would spiral out of control if 100 human players were allowed.
+      </p>
+      <p>
+        You can still play 100 player matches, though: bots fill every slot the humans don't. See <a href="netplay.html">Netplay</a>
+        for more on how online play works.
+      </p>
+      <p>
+        If you're technical-minded and want an explanation on why the specific netcode architecture was chosen, see the source code's <a data-github="blob/master/src/Engine/documentation/netcode/netcode_rationale.md">netcode rationale</a> readme. Keep in mind that changing the architecture at this point will be a ton of work.
+      </p>
+    </details>
+    <details id="desyncs">
+      <summary>I got "DESYNC DETECTED!" in a match. What happened?</summary>
+      <p>
+        Since every player's game runs the entire match from everyone's inputs, all of them have to come up with exactly the same result, every frame. Each
+        game regularly checks that it still matches everyone else's, and if one ever differs, everyone sees the desync message. From then on, players can see
+        different things happen, so the match is likely unplayable.
+      </p>
+      <p>
+        A desync should only come from a bug in the game, or someone tampering with their game, i.e. with a cheat program. Mismatched maps or sprites should be 
+        caught before that, since you can't join a match unless yours exactly match the host's. If you hit a desync that happens often with the game's own
+        assets, it's worth <a href="#bugs">reporting</a>. Just make sure there isn't a hacker messing around with your games. See <a href="netplay.html#lag">Lag, Disconnects and Desyncs</a> for more.
+      </p>
+    </details>
+    <details id="cheaters">
+      <summary>What about cheaters and hacked clients?</summary>
+      <p>
+        There's no protection against them beyond the basics. The game is open source, so anyone can modify their copy, and the netcode trusts every player's
+        game to run the match honestly. Other players can't pretend to be you, but a modified game can still cheat with its own inputs, i.e. with an input
+        script, and every player's game knows the whole match, including where everyone is, even when they're off screen.
+      </p>
+      <p>
+        Cheats that change the match itself, like giving yourself extra health, don't get far: the other players' games don't agree, so the match
+        <a href="#desyncs">desyncs</a>. But that still ruins the match for everyone.
+      </p>
+      <p>
+        The real remedy is who you play with. Play with a private circle of trusted friends, and if some uninvited guest does misbehave, the host can kick or mute them. As
+        mentioned <a href="#bugs">above</a>, further hardening against cheaters isn't planned. If you're on a VPN, you can remove and block certain troublesome IP's from the network. Internet servers can also have security rules that block troublesome IP's. These measures can deter most hackers (but won't stop the most determined of them).
+      </p>
+    </details>
+    <details id="replay-rewind">
+      <summary>Why can't I rewind replays?</summary>
+      <p>
+        A <a href="how_to_play.html#replays">replay</a> isn't a recording of the screen. It only stores every player's inputs, and watching one replays the match
+        from the start, frame by frame, just like the game ran it live. That's why replays are so small. Going forward is easy, since the game just keeps playing,
+        but there's no way to step backward:
+      </p>
+      <ul>
+        <li>
+          <strong>The match can't be saved mid-way.</strong> Rewinding means jumping back to how the match looked at an earlier moment, which needs a saved copy of the
+          entire game state from then: every player, bot, item, projectile, bush and chest on the map. The game has no way to save and restore all of that, so the
+          only way back to an earlier moment would be replaying from the very start up to it.
+        </li>
+        <li>
+          <strong>Adding it is a huge job.</strong> Saving and restoring the whole match would have to cover every part of the game, and stay correct as new
+          items and features are added. One missed detail and the rewound replay would quietly drift from what really happened. It's the same complexity that
+          makes <a href="#rollback">rollback</a> a poor fit, and it isn't worth it for a replay feature.
+        </li>
+      </ul>
+      <p>
+        You can still speed playback up to 16x to skip ahead, and pause to take a closer look at a moment. Alternatively, save a replay, then record it with a video capture tool later.
+      </p>
+    </details>
+
+    <h3>Balance and Design</h3>
+    <details id="balance">
+      <summary>The game is imbalanced and uncompetitive!</summary>
+      <p>
+        First, understand that this is a free, open source project you can easily fork and mod yourself to tweak the balance to your own
+        liking. Balance can be subjective, and views and tastes differ across people, communities and skill levels. The game was designed to be
+        "self-balanceable" at three levels:
+      </p>
+      <ol>
+        <li>
+          <strong>The <a href="how_to_play.html#custom-settings">Item Switch</a>, Pickup Switch and other custom match settings.</strong> The easiest
+          approach, since it doesn't need a modded or forked game, but also the most limited. Games such as <em>Super Smash Bros</em> switch up the default rules for "Tournament Legal".
+        </li>
+        <li>
+          <strong><a href="modding_and_tools.html#custom-maps">Custom maps</a>.</strong> Maps are another way to rework the game's balance, since a lot of
+          problems are map-specific. They're more complex than the Item Switch, but there's a built-in, supported mapmaking system, so they don't need a
+          modded game either. Indeed, maps are a powerful and overlooked aspect in determining game balance: very old games such as <em>StarCraft: Brood War</em> are still being balanced pretty much entirely by new maps from an active mapmaking community.
+        </li>
+        <li>
+          <strong><a href="modding_and_tools.html#other-modding">Modding or forking the game's code</a>.</strong> The most complex option, and it can split
+          players across different mods, but it gives you the most freedom to take the game in your own direction.
+        </li>
+      </ol>
+      <p>
+        Second, the game was designed as a fun experiment: what if Zelda ALTTP became a Fortnite-like battle royale? It wasn't likely to be
+        super-balanced or competitive at its core, but it at least attempts to give you options (see above), and tries to avoid blatant balance issues and exploits,
+        like stunlocks, or cheap shots you can't react to (see <a href="advanced.html#invulnerability">invulnerability frames</a>).
+      </p>
+      <p>
+        At its core it's meant to be a casual party game, drawing on Fortnite for the battle royale, Smash Bros for the configurable settings (and a few other
+        things, like the <a href="how_to_play.html#training">training</a> menu), and Pokemon for the item presets, which work a lot like Pokemon teams,
+        especially in <a href="how_to_play.html#first-match">Gladiator</a>. All of these games are designed to be fun and simple to understand for casual
+        players and they lean heavily on luck (at least with items on, for Smash). That's
+        important to remember: any battle royale relies on luck, and quite heavily so. Battle royales like Fortnite also tend to favor defensive, campy play,
+        especially when the stakes are high. If you can't accept that, this may not be the genre for you, though you may like Gladiator mode more, since it
+        plays more like Smash Bros or a fighting game.
+      </p>
+      <p>Third, the game deliberately eschews competitive balance for game accuracy at times for a more authentic Zelda feel. For example, starting with 3 hearts gives that exquisite Zelda "beginning of adventure" flavor, though such a small start pool may be harder to balance. Many item's damage values and controls tried to be close to the game so players coming from ALTTP can jump right in.</p>
+      <p>
+        Finally, keep in mind that the <a href="items/swords.html#master_sword">Master Sword</a> and especially the <a href="items/triforce.html">Triforce</a>
+        were meant to be pseudo-unbalanced, fun and chaotic. The Master Sword is not unlike Fortnite's Infinity Blade, and ganging up on whoever wields a
+        legendary item is often the best counterplay. If you don't like them, turn them off in the Item Switch.
+      </p>
+    </details>
+    <details id="too-many-players">
+      <summary>I added 100 bots "cuz Battle Royale". But it's too much! I can't find a weapon and there are bots everywhere!</summary>
+      <p>
+        In high player count matches, there may not be enough chests for everyone to quickly find a weapon. You'd have to play like an opportunistic vulture: roam around, scavenge loot piles, and see if you can dive in on an existing fight and take valuable loot. If you don't like this playstyle, reduce the number of bots or players in a match, or set spawn items in <a href="how_to_play.html#custom-settings">Custom Settings</a>. The maps generally are too small for 100 player action without such strategy or changes. Indeed, a typical Fortnite map would be many, many times the size of an ALTTP overworld if converted to a pixel tileset. The balance doesn't exactly match up, so the 100 player option is mostly to live up to the 100-player battle royale fantasy/meme. 30-50 players should be enough for plenty of action for the included Battle Royale maps, without getting too chaotic (or wrecking perf on weaker machines).
+      </p>
+    </details>
+    <details id="passive-slot">
+      <summary>Why is the passive slot system so weird? Why can't I just get 6 regular inventory slots?</summary>
+      <p>
+        Primarily because 5 slots is already a lot to work through and manage, and having a 6th one you have to scroll through in your inventory hotbar will make it even more cumbersome. 5 is the amount Fortnite uses so I used it as a rule of thumb and didn't go over. There is also some strategy involved in what you put in your passive slot, which can hold any item but can't be selected. It also makes the code a little simpler from a technical perspective, which previously assumed 5 fixed slots.
+      </p>
+      <p>However, the passive slot system is a bit confusing to new players because of this. So it's not on-by-default and requires a special upgrade path or custom setting to enable.</p>
+    </details>
+    <details id="monsters">
+      <summary>Why aren't monsters in the game?</summary>
+      <p>
+        This game is focused on PvP (player vs player) combat, not PvE. When Fortnite first introduced zombies, there was significant community backlash
+        that they detracted from PvP. Bots fill that gap without adding complex new mechanics that are hard to build, maintain and understand. Monsters
+        could also be confused for skins, and vice versa.
+      </p>
+    </details>
+
+    <h3>Bots</h3>
+    <details id="idle-bots">
+      <summary>Why do many bots stand still in replays?</summary>
+      <p>
+        Not every bot is active at once, for two reasons:
+      </p>
+      <ul>
+        <li>
+          <strong>Performance.</strong> Running every bot at once would take a very powerful CPU with many cores, and even then large bot counts could
+          lag the match heavily.
+        </li>
+        <li>
+          <strong>Match pacing.</strong> If every bot moved and fought intelligently all the time, especially with high bot counts, they'd kill each other
+          extremely quickly. In playtesting, only 10 or so players would be left before the first Twilight circle even finished shrinking.
+        </li>
+      </ul>
+      <p>
+        Bots out of view are hidden, so the illusion only breaks when you watch <a href="how_to_play.html#replays">replays</a> or spectate them.
+      </p>
+    </details>
+    <details id="bot-pause-icon">
+      <summary>Why do bots sometimes get a pause icon on top of them?</summary>
+      <p>
+        It means the computer running the bots couldn't keep up. Each frame, bots only get so much time to think. When they run out, the rest skip
+        their turn and keep doing whatever they were already doing, like walking in the same direction, until a later frame. That keeps the match running
+        smoothly instead of lagging everyone, at the cost of those bots reacting a bit slower.
+      </p>
+      <p>
+        A blinking pause icon shows over a bot that's been skipped for much of the last second. Only the computer that runs the bots shows it: yours offline, or
+        the host's online. It's recorded in <a href="how_to_play.html#replays">replays</a> too. If you see it a lot, the bots are too much for that computer, so lowering the bot count and/or performance settings
+        helps (see <a href="system_requirements.html#improving-performance">Improving performance</a>).
+      </p>
+    </details>
+    <details id="bot-stuck">
+      <summary>I saw bots get stuck. Can you fix it?</summary>
+      <p>
+        First, make sure the bot is actually stuck. A bot standing still in a <a href="how_to_play.html#replays">replay</a> is usually just
+        <a href="#idle-bots">inactive</a>, and one with a <a href="#bot-pause-icon">pause icon</a> is being skipped because your computer is too slow and can't keep up.
+      </p>
+      <p>
+        Bots getting truly stuck, like walking into a wall over and over, does happen now and then. Bots play with the same controls as players, on huge maps
+        full of ledges, water, holes and other players and bots getting in the way, so some spots and situations will always trip them up. A lot of work went into
+        cutting this down, but it is a best effort and will never be perfect, given the nearly endless combinations of situations a bot can get into.
+      </p>
+      <p>
+        As with any <a href="#bugs">bug</a>, the bar for a fix is high. A spot on the game's own maps where bots get stuck often, especially one that comes from a
+        map collision issue, may be fixed. Rare one-offs, and bots on <a href="modding_and_tools.html#custom-maps">custom maps</a>, which depend on how the map was
+        built, probably won't be. If you report one, include the replay, the time in it, and where on the map it happened.
+      </p>
+    </details>
+
+    <h3>Game Accuracy</h3>
+    <details id="map-changes">
+      <summary>Why were some of the map layouts changed?</summary>
+      <p>
+        <em>A Link to the Past</em> was built around assumptions that don't hold in a battle royale:
+      </p>
+      <ul>
+        <li>
+          <strong>Only one area ran at a time.</strong> On the original SNES hardware, the world was split into sections that loaded one at a time, which is why they
+          didn't transition seamlessly. Step inside a house and the overworld outside simply stopped existing until you came back out. In a match here, the
+          whole world runs at once, with every player and bot in it.
+        </li>
+        <li>
+          <strong>Interiors didn't have to fit the world.</strong> Since the original never tracked where an interior sat within the overworld, caves and houses
+          didn't need to line up with what was outside them. Here they do, for Twilight coverage and minimap location indication, so some interiors were rearranged to fit.
+        </li>
+        <li>
+          <strong>Indoor layers were dropped.</strong> The original stacked some indoor areas into layers you could move between, supporting overhead bridges and such. At one point in dev there was support for that, but it added enormous
+          complexity everywhere for little gain (I can count on my fingers the number of ZBR indoor areas that would have actually made use of this feature, and indoor areas generally aren't the focus in ZBR), especially for bot pathfinding, and would have made <a href="modding_and_tools.html#custom-maps">custom maps</a> much harder to build, so this game leaves it out and some
+          indoor areas were reworked without it.
+        </li>
+        <li>
+          <strong>Balance.</strong> The original world was made for one hero exploring alone, not dozens of players fighting over it. Some areas were changed to play
+          better in a battle royale, like removing rocks or opening new paths, so there are fewer chokepoints and players can move around the map more freely.
+        </li>
+      </ul>
+      <p>However, I avoided changing the maps drastically, so ALTTP players still feel right at home.</p>
+    </details>
+    <details id="dungeons">
+      <summary>Why aren't full dungeons in the game? That's lame!</summary>
+      <p>
+        I understand the desire for authenticity. This is a fan game, and many players want a faithful homage to the original <em>A Link to the Past</em>,
+        for the feels and for its own sake. But from a design and balance perspective, large sprawling indoor areas cause several problems in a top-down
+        2D battle royale:
+      </p>
+      <ul>
+        <li>
+          <strong>They confuse and split up players.</strong> Especially in final circles, you'd see more players inside spots that look empty on the minimap.
+          This is already a problem with some of the bigger indoor areas, like Hyrule Castle. Indoor areas can be made smaller, but a huge dungeon squeezed into
+          a small spot on the overworld would feel very off.
+        </li>
+        <li>
+          <strong>They hurt movement.</strong> Halls, doors and stairs are all chokepoints, which makes moving around risky and favors defensive, campy play.
+        </li>
+        <li>
+          <strong>They're a lot of work.</strong> Dungeons are very complex and time consuming to build, and make the map bigger and more complex.
+        </li>
+        <li>
+          <strong>Multi-floor indoor areas aren't supported.</strong> As covered in <a href="#map-changes">map layout changes</a>, indoor layers were left out
+          for complexity and maintenance reasons, so game-accurate dungeons couldn't be built without them anyway.
+        </li>
+      </ul>
+      <p>
+        Overall, a battle royale plays better with a large outdoor overworld, and indoor areas of limited size and scope.
+      </p>
+    </details>
+    <details id="rolling">
+      <summary>Why is rolling in the game? This isn't accurate to <em>A Link to the Past</em>. It's <em>Ocarina of Time</em> onward!</summary>
+      <p>
+        True, and it was weighed against game accuracy. But rolling adds so much to a battle royale that accuracy to the original SNES title lost the debate, and it wasn't close:
+      </p>
+      <ul>
+        <li>
+          <strong>Getting around.</strong> The maps are big, and walking everywhere at Link's pace gets slow. Rolling gives everyone a quick burst of speed
+          from the start, without needing the <a href="items/pegasus_boots.html">Pegasus Boots</a>, which was envisioned as a powerful, later-game item upgrade.
+        </li>
+        <li>
+          <strong>Combat.</strong> It adds depth and more skill expression to engagements. A well timed roll makes attacks miss you, and a quick roll into a swipe can make you prevail.
+        </li>
+        <li>
+          <strong>Escaping frustrating deaths.</strong> If you get cornered, or funneled into a chokepoint with no way to dodge, it gives you an option to survive instead of just dying.
+        </li>
+        <li>
+          <strong>Many little things that add up: </strong>Knocking pickups out of trees. Hitting frozen enemies without needing a certain weapon. Jostling items stuck in walls. A way to cure burn. The many little details roll adds to the game really add up.
+        </li>
+        <li>
+          <strong>It has real risks.</strong> Hitting a wall or object knocks you back and leaves you vulnerable, and there's a
+          cooldown between them, so it can't be spammed for free.
+        </li>
+      </ul>
+      <p>
+        Many players also come from later Zeldas, like Ocarina of Time and Minish Cap, where constant rolling is pretty much second nature. See <a href="how_to_play.html#gameplay-basics">Gameplay Basics</a> for how it works.
+      </p>
+      <p>
+        If you're a purist who wants a more authentic, limited ALTTP experience (or just think rolling breaks the game), you can turn it off in Custom Settings. Rolling is much like building in Fortnite. There is a "no-build" mode in Fortnite for those that want a slower paced game that's more "authentic" to prior Battle Royales. Likewise, rolling in ZBR is a key gameplay mechanic that some may prefer on or off, so it's asked the first time you create a match.
+      </p>
+    </details>
+  </section>
+
+</main>
+
+<footer></footer>
+
+</body>
+</html>

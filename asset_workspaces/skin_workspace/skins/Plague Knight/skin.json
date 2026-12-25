@@ -1,0 +1,15 @@
+{
+  "name": "Plague Knight",
+  "shortName": "Plague",
+  "author": "Gwenegade",
+  "file": "plagueknight.2.zspr",
+  "version": 2,
+  "vtversion": "30",
+  "tags": [
+    "Shovel Knight",
+    "Male"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

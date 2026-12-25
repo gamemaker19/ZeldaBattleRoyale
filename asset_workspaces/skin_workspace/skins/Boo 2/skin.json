@@ -1,0 +1,15 @@
+{
+  "name": "Boo 2",
+  "author": "Achy",
+  "file": "boo-two.1.zspr",
+  "version": 1,
+  "vtversion": "29",
+  "tags": [
+    "Mario",
+    "Ghost"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

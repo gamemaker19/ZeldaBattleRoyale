@@ -1,0 +1,15 @@
+{
+  "name": "Super Bomb",
+  "author": "Ninjakauz",
+  "file": "superbomb.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "ALTTP NPC",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

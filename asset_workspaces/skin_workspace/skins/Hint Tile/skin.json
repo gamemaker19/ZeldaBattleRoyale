@@ -1,0 +1,13 @@
+{
+  "name": "Hint Tile",
+  "author": "PlaguedOne",
+  "file": "hint_tile.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "ALTTP NPC"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

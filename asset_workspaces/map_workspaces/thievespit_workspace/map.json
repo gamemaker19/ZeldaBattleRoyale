@@ -1,0 +1,50 @@
+{
+  "mapDisplayName": "Thieves' Pit",
+  "gameMode": "Gladiator",
+  "stormConfigs": [
+    {
+      "name": "Default",
+      "waitSecondsByCircle": [
+        30,
+        30
+      ],
+      "shrinkSecondsByCircle": [
+        30,
+        30
+      ],
+      "radiusPercentByCircle": [
+        35
+      ]
+    },
+    {
+      "name": "Fast",
+      "waitSecondsByCircle": [
+        15,
+        15
+      ],
+      "shrinkSecondsByCircle": [
+        15,
+        15
+      ]
+    },
+    {
+      "name": "Slow",
+      "waitSecondsByCircle": [
+        45,
+        45
+      ],
+      "shrinkSecondsByCircle": [
+        45,
+        45
+      ]
+    }
+  ],
+  "spawnConfigs": {
+    "1v1": "b,e",
+    "2v2": "a,c,d,f",
+    "1v2": "b,d,f",
+    "1v3": "b,d,e,f",
+    "1v1v1": "b,d,f",
+    "1v1v1v1": "a,c,d,f"
+  }
+}

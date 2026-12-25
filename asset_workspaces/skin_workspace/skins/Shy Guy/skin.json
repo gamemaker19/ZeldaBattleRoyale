@@ -1,0 +1,13 @@
+{
+  "name": "Shy Guy",
+  "author": "skovacs1",
+  "file": "shy-guy.1.zspr",
+  "version": 1,
+  "vtversion": "30",
+  "tags": [
+    "Mario"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

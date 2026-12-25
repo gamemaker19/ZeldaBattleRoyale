@@ -1,0 +1,89 @@
+{
+  "spritesheetName": "tile_clump_sprites/splash_swim.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 2,
+        "y1": 2,
+        "x2": 40,
+        "y2": 18
+      },
+      "duration": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 42,
+        "y1": 2,
+        "x2": 82,
+        "y2": 17
+      },
+      "duration": 2,
+      "offset": {
+        "x": 0,
+        "y": -1
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 84,
+        "y1": 2,
+        "x2": 126,
+        "y2": 17
+      },
+      "duration": 2,
+      "offset": {
+        "x": 0,
+        "y": -3
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 128,
+        "y1": 2,
+        "x2": 173,
+        "y2": 17
+      },
+      "duration": 2,
+      "offset": {
+        "x": 0,
+        "y": -6
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 175,
+        "y1": 2,
+        "x2": 225,
+        "y2": 17
+      },
+      "duration": 2,
+      "offset": {
+        "x": 0,
+        "y": -8
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "once"
+}

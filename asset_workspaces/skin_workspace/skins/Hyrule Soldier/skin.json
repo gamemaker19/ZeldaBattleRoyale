@@ -1,0 +1,16 @@
+{
+  "name": "Hyrule Soldier",
+  "shortName": "Soldier",
+  "author": "InTheBeef",
+  "file": "soldiersprite.1.zspr",
+  "version": 1,
+  "vtversion": "29",
+  "tags": [
+    "Legend of Zelda",
+    "ALTTP NPC"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

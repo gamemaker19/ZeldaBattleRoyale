@@ -1,0 +1,13 @@
+{
+  "name": "Go Mode",
+  "author": "Zero Meaning",
+  "file": "go-mode.1.zspr",
+  "version": 1,
+  "vtversion": "31.1",
+  "tags": [
+    "ALTTP"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

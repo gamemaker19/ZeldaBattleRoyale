@@ -1,0 +1,121 @@
+{
+  "spritesheetName": "objects.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 63,
+        "y1": 140,
+        "x2": 71,
+        "y2": 156
+      },
+      "duration": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 49,
+        "y1": 140,
+        "x2": 57,
+        "y2": 156
+      },
+      "duration": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 63,
+        "y1": 140,
+        "x2": 71,
+        "y2": 156
+      },
+      "duration": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 46,
+        "y1": 175,
+        "x2": 62,
+        "y2": 183
+      },
+      "duration": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 67,
+        "y1": 176,
+        "x2": 83,
+        "y2": 184
+      },
+      "duration": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 63,
+        "y1": 189,
+        "x2": 71,
+        "y2": 205
+      },
+      "duration": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 49,
+        "y1": 189,
+        "x2": 57,
+        "y2": 205
+      },
+      "duration": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "loop"
+}

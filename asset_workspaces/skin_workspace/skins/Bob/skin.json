@@ -1,0 +1,15 @@
+{
+  "name": "Bob",
+  "author": "kan",
+  "file": "bob.2.zspr",
+  "version": 2,
+  "vtversion": "29",
+  "tags": [
+    "Randomizer",
+    "ALTTP NPC",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

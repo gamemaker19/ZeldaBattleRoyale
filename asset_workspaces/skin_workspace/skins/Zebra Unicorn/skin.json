@@ -1,0 +1,16 @@
+{
+  "name": "Zebra Unicorn",
+  "shortName": "Zebracorn",
+  "author": "Brass Man",
+  "file": "zebraunicorn.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "Animal",
+    "Personlity",
+    "Streamer"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

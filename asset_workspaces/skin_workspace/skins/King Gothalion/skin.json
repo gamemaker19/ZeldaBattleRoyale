@@ -1,0 +1,16 @@
+{
+  "name": "King Gothalion",
+  "shortName": "Gothalion",
+  "author": "kickpixel",
+  "file": "king_gothalion.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "Streamer",
+    "Personality",
+    "Male"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

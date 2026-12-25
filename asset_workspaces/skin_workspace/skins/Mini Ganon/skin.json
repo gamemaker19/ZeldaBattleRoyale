@@ -1,0 +1,18 @@
+{
+  "name": "Mini Ganon",
+  "author": "atth3h3art0fwinter",
+  "file": "ganon.2.zspr",
+  "version": 2,
+  "vtversion": "31.0.5",
+  "tags": [
+    "Villain",
+    "ALTTP NPC",
+    "Male",
+    "Legend of Zelda",
+    "Boss"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

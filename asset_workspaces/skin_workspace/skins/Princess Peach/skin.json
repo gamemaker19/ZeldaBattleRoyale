@@ -1,0 +1,16 @@
+{
+  "name": "Princess Peach",
+  "shortName": "Peach",
+  "author": "RoPan",
+  "file": "peach.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "Mario",
+    "Princess",
+    "Female"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

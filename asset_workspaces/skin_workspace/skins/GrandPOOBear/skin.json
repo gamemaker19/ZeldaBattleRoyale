@@ -1,0 +1,17 @@
+{
+  "name": "GrandPOOBear",
+  "shortName": "Poobear",
+  "author": "proximitysound",
+  "file": "grandpoobear.2.zspr",
+  "version": 2,
+  "vtversion": "30",
+  "tags": [
+    "Personality",
+    "Streamer",
+    "Animal",
+    "Male"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

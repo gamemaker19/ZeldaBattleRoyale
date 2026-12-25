@@ -1,0 +1,14 @@
+{
+  "name": "Pokey",
+  "author": "kan",
+  "file": "pokey.3.zspr",
+  "version": 3,
+  "vtversion": "30",
+  "tags": [
+    "ALTTP NPC",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Cactuar",
+  "author": "RyuTech",
+  "file": "cactuar.1.zspr",
+  "version": 1,
+  "vtversion": "27",
+  "tags": [
+    "Final Fantasy"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Psyduck",
+  "author": "skovacs1",
+  "file": "psyduck.2.zspr",
+  "version": 2,
+  "vtversion": "30",
+  "tags": [
+    "Pokemon"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

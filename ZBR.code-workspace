@@ -1,0 +1,200 @@
+{
+  "folders": [
+    { "name": "ZBR", "path": "." }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/bin": true,
+      "**/obj": true
+    }
+  },
+  "extensions": {
+    "recommendations": ["ms-dotnettools.csharp"]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Build Engine",
+        "type": "process",
+        "command": "dotnet",
+        "args": ["build", "${workspaceFolder:ZBR}/src/Engine/Royale2D/Royale2D.csproj", "-c", "Debug", "/property:GenerateFullPaths=true", "/consoleloggerparameters:NoSummary"],
+        "problemMatcher": "$msCompile",
+        "group": "build"
+      },
+      {
+        "label": "Build Map Editor",
+        "type": "process",
+        "command": "dotnet",
+        "args": ["build", "${workspaceFolder:ZBR}/src/Editor/MapEditor/MapEditor.csproj", "-c", "Debug", "/property:GenerateFullPaths=true", "/consoleloggerparameters:NoSummary"],
+        "problemMatcher": "$msCompile",
+        "group": "build"
+      },
+      {
+        "label": "Build Sprite Editor",
+        "type": "process",
+        "command": "dotnet",
+        "args": ["build", "${workspaceFolder:ZBR}/src/Editor/SpriteEditor/SpriteEditor.csproj", "-c", "Debug", "/property:GenerateFullPaths=true", "/consoleloggerparameters:NoSummary"],
+        "problemMatcher": "$msCompile",
+        "group": "build"
+      },
+      {
+        "label": "Build Perf Tools",
+        "type": "process",
+        "command": "dotnet",
+        "args": ["build", "${workspaceFolder:ZBR}/src/PerfTools/PerfTools.sln", "-c", "Debug", "/property:GenerateFullPaths=true", "/consoleloggerparameters:NoSummary"],
+        "problemMatcher": "$msCompile",
+        "group": "build"
+      },
+      {
+        "label": "Build Export Decoder",
+        "type": "process",
+        "command": "dotnet",
+        "args": ["build", "${workspaceFolder:ZBR}/src/ExportDecoder/ExportDecoder.csproj", "-c", "Debug", "/property:GenerateFullPaths=true", "/consoleloggerparameters:NoSummary"],
+        "problemMatcher": "$msCompile",
+        "group": "build"
+      },
+      {
+        "label": "Build Audio File Adjuster",
+        "type": "process",
+        "command": "dotnet",
+        "args": ["build", "${workspaceFolder:ZBR}/src/AudioFileAdjuster/AudioFileAdjuster.csproj", "-c", "Debug", "/property:GenerateFullPaths=true", "/consoleloggerparameters:NoSummary"],
+        "problemMatcher": "$msCompile",
+        "group": "build"
+      },
+      {
+        "label": "Build Skin Exporter",
+        "type": "process",
+        "command": "dotnet",
+        "args": ["build", "${workspaceFolder:ZBR}/src/SkinConversion/SkinExporter/SkinExporter.csproj", "-c", "Debug", "/property:GenerateFullPaths=true", "/consoleloggerparameters:NoSummary"],
+        "problemMatcher": "$msCompile",
+        "group": "build"
+      },
+      {
+        "label": "Build All",
+        "dependsOn": ["Build Engine", "Build Map Editor", "Build Sprite Editor", "Build Perf Tools", "Build Export Decoder", "Build Audio File Adjuster", "Build Skin Exporter"],
+        "dependsOrder": "sequence",
+        "problemMatcher": [],
+        "group": { "kind": "build", "isDefault": true }
+      }
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Engine",
+        "type": "coreclr",
+        "request": "launch",
+        "preLaunchTask": "Build Engine",
+        "program": "${workspaceFolder:ZBR}/src/Engine/Royale2D/bin/Debug/net10.0-windows7.0/Zelda Battle Royale.dll",
+        "cwd": "${workspaceFolder:ZBR}/src/Engine/Royale2D/bin/Debug/net10.0-windows7.0",
+        "console": "internalConsole",
+        "stopAtEntry": false
+      },
+      {
+        "name": "Map Editor",
+        "type": "coreclr",
+        "request": "launch",
+        "preLaunchTask": "Build Map Editor",
+        "program": "${workspaceFolder:ZBR}/src/Editor/MapEditor/bin/Debug/net10.0-windows/MapEditor.dll",
+        "cwd": "${workspaceFolder:ZBR}/src/Editor/MapEditor/bin/Debug/net10.0-windows",
+        "console": "internalConsole",
+        "stopAtEntry": false
+      },
+      {
+        "name": "Sprite Editor",
+        "type": "coreclr",
+        "request": "launch",
+        "preLaunchTask": "Build Sprite Editor",
+        "program": "${workspaceFolder:ZBR}/src/Editor/SpriteEditor/bin/Debug/net10.0-windows/SpriteEditor.dll",
+        "cwd": "${workspaceFolder:ZBR}/src/Editor/SpriteEditor/bin/Debug/net10.0-windows",
+        "console": "internalConsole",
+        "stopAtEntry": false
+      },
+      {
+        "name": "Alloc Diagsession Analyzer",
+        "type": "coreclr",
+        "request": "launch",
+        "preLaunchTask": "Build Perf Tools",
+        "program": "${workspaceFolder:ZBR}/src/PerfTools/AllocDiagsessionAnalyzer/bin/Debug/net10.0/AllocDiagsessionAnalyzer.dll",
+        "args": "${input:diagsessionArgs}",
+        "cwd": "${workspaceFolder:ZBR}/src/PerfTools/AllocDiagsessionAnalyzer/bin/Debug/net10.0",
+        "console": "internalConsole",
+        "stopAtEntry": false
+      },
+      {
+        "name": "CPU Diagsession Analyzer",
+        "type": "coreclr",
+        "request": "launch",
+        "preLaunchTask": "Build Perf Tools",
+        "program": "${workspaceFolder:ZBR}/src/PerfTools/CpuDiagsessionAnalyzer/bin/Debug/net10.0/CpuDiagsessionAnalyzer.dll",
+        "args": "${input:diagsessionArgs}",
+        "cwd": "${workspaceFolder:ZBR}/src/PerfTools/CpuDiagsessionAnalyzer/bin/Debug/net10.0",
+        "console": "internalConsole",
+        "stopAtEntry": false
+      },
+      {
+        "name": "Export Decoder",
+        "type": "coreclr",
+        "request": "launch",
+        "preLaunchTask": "Build Export Decoder",
+        "program": "${workspaceFolder:ZBR}/src/ExportDecoder/bin/Debug/net10.0/ExportDecoder.dll",
+        "args": "${input:exportDecoderArgs}",
+        "cwd": "${workspaceFolder:ZBR}/src/ExportDecoder/bin/Debug/net10.0",
+        "console": "internalConsole",
+        "stopAtEntry": false
+      },
+      {
+        "name": "Audio File Adjuster",
+        "type": "coreclr",
+        "request": "launch",
+        "preLaunchTask": "Build Audio File Adjuster",
+        "program": "${workspaceFolder:ZBR}/src/AudioFileAdjuster/bin/Debug/net10.0/AudioFileAdjuster.dll",
+        "cwd": "${workspaceFolder:ZBR}/src/AudioFileAdjuster/bin/Debug/net10.0",
+        "console": "internalConsole",
+        "stopAtEntry": false
+      },
+      {
+        "name": "Export Music",
+        "type": "coreclr",
+        "request": "launch",
+        "preLaunchTask": "Build Audio File Adjuster",
+        "program": "${workspaceFolder:ZBR}/src/AudioFileAdjuster/bin/Debug/net10.0/AudioFileAdjuster.dll",
+        "args": "--export-music ${input:musicExportArgs}",
+        "cwd": "${workspaceFolder:ZBR}/src/AudioFileAdjuster/bin/Debug/net10.0",
+        "console": "internalConsole",
+        "stopAtEntry": false
+      },
+      {
+        "name": "Export Skins",
+        "type": "coreclr",
+        "request": "launch",
+        "preLaunchTask": "Build Skin Exporter",
+        "program": "${workspaceFolder:ZBR}/src/SkinConversion/SkinExporter/bin/Debug/net10.0/SkinExporter.dll",
+        "cwd": "${workspaceFolder:ZBR}/src/SkinConversion/SkinExporter/bin/Debug/net10.0",
+        "console": "internalConsole",
+        "stopAtEntry": false
+      }
+    ],
+    "inputs": [
+      {
+        "id": "diagsessionArgs",
+        "type": "promptString",
+        "description": "Optional: \"<.diagsession path>\" --include <text> --exclude <text> (blank analyzes the latest capture)",
+        "default": ""
+      },
+      {
+        "id": "exportDecoderArgs",
+        "type": "promptString",
+        "description": "\"<full path to .json.bin>\" or \"<full path to export folder>\" \"<full path to new folder>\""
+      },
+      {
+        "id": "musicExportArgs",
+        "type": "promptString",
+        "description": "Optional: --quality <-0.1 to 1> (blank uses the default qualities)",
+        "default": ""
+      }
+    ]
+  }
+}

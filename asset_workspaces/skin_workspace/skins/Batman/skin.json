@@ -1,0 +1,16 @@
+{
+  "name": "Batman",
+  "author": "Ninjakauz",
+  "file": "batman.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "Superhero",
+    "Male",
+    "DC Comics"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

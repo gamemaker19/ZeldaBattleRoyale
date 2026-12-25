@@ -1,0 +1,15 @@
+{
+  "name": "Graalian Noob",
+  "shortName": "Graal Noob",
+  "author": "EGamer2",
+  "file": "graalian-noob.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.9",
+  "tags": [
+    "Graal",
+    "Male"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

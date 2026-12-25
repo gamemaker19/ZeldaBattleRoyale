@@ -1,0 +1,16 @@
+{
+  "name": "Mario (Classic)",
+  "shortName": "Mario",
+  "author": "Damon",
+  "file": "mario-classic.2.zspr",
+  "version": 2,
+  "vtversion": "29",
+  "tags": [
+    "Mario",
+    "Male"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Zelda",
+  "author": "Myriachan",
+  "file": "zelda.1.zspr",
+  "version": 1,
+  "vtversion": "25",
+  "tags": [
+    "ALTTP NPC",
+    "Female",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

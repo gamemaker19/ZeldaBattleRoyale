@@ -1,0 +1,15 @@
+{
+  "name": "Magus",
+  "author": "PlaguedOne",
+  "file": "magus.1.zspr",
+  "version": 1,
+  "vtversion": "30",
+  "tags": [
+    "Chrono Trigger",
+    "Villain",
+    "Male"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

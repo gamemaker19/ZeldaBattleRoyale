@@ -1,0 +1,16 @@
+{
+  "name": "Korok",
+  "author": "atth3h3art0fwinter",
+  "file": "korok.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.7",
+  "tags": [
+    "The Legend of Zelda",
+    "Wind Waker",
+    "NPC"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

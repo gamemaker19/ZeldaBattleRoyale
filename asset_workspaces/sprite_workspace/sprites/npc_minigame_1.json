@@ -1,0 +1,34 @@
+{
+  "spritesheetName": "npcs.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 97,
+        "y1": 229,
+        "x2": 113,
+        "y2": 255
+      },
+      "duration": 10,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [
+    {
+      "rect": {
+        "x1": -5,
+        "y1": -5,
+        "x2": 5,
+        "y2": 12
+      }
+    }
+  ],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "once"
+}

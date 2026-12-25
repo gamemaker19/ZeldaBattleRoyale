@@ -1,0 +1,14 @@
+{
+  "name": "Cool 90s Bun",
+  "shortName": "90s Bun",
+  "author": "Gwenegade",
+  "file": "cool-90s-bun.1.zspr",
+  "version": 1,
+  "vtversion": "31.1",
+  "tags": [
+    "Link"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

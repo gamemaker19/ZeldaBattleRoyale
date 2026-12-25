@@ -1,0 +1,15 @@
+{
+  "name": "Solaire of Astora",
+  "shortName": "Solaire",
+  "author": "Knilip",
+  "file": "solaire.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "Dark Souls",
+    "Male"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

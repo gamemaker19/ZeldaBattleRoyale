@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workspaces and Exporting</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-root="" data-page="workspaces_and_exporting">
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main>
+    <div class="content">
+      <h1>Workspaces and Exporting</h1>
+
+      <h2 id="workspaces">Workspaces</h2>
+      <p><strong>Workspaces</strong> are the project folders you work in. A workspace holds your sprite or map editor asset files: JSON files, plus the PNG images they reference, in a set folder structure. After editing in the editor, you save them to disk.</p>
+      <p>There's no special file format, just JSON and PNG files in folders, so workspaces are easy to version control (i.e. with git), back up, and diff to see exactly what changed.</p>
+
+      <h3 id="map-workspace-layout">What a map workspace looks like</h3>
+<pre><code>mymap_workspace/
+  map.json           the map's settings, i.e. its display name, game mode, storm presets and tips
+  map_sections/      the overworld (main.json) and each house, cave and dungeon
+  scratch_sections/  scratch pads and tile sources that aren't part of the map
+  tileset/           the tile data, tile animations and tile clumps
+  minimaps/          the map screen images and their settings
+  music/             (optional) the map's own music, for custom maps (see <a href="mapmaking/music.html">Map Music</a>)
+  sprite_workspace/  (optional) a sprite workspace for the map's own sprites, for custom maps (see <a href="mapmaking/map_sprites.html">Map Sprites</a>)
+  workspace_preferences.json   editor state, i.e. the last opened sections</code></pre>
+      <p>Each map section file holds its tiles, instances, zones, nav mesh nodes and drop tiles. Map sections can be put in subfolders.</p>
+      <p>See <a href="map_editor.html#properties">Section and Map Properties</a> for editing <code>map.json</code> and section settings in the editor.</p>
+
+      <h3 id="sprite-workspace-layout">What a sprite workspace looks like</h3>
+<pre><code>sprite_workspace/
+  sprites/                     one JSON file per sprite: its frames, hitboxes and spritesheet
+  spritesheets/                the PNG images sprites cut their frames from
+  workspace_config.json        (optional) palette variants, and spritesheets not to pack
+  workspace_preferences.json   editor state, i.e. the last opened sprite</code></pre>
+
+      <h3 id="editing-outside">Editing workspace files outside the editor</h3>
+      <p>The editors create sprite and map JSON files for you, but you can rename, move and modify files in your workspace yourself. Often you have to, since the editors deliberately don't support renaming or moving files.</p>
+      <ul>
+        <li><strong>Map sections and sprites</strong> can generally be renamed or moved freely.</li>
+        <li><strong>Spritesheets</strong> are harder to rename or move, since every sprite JSON that uses one stores its path. Try to pick good names from the start. If you do rename one, a find and replace across your sprite JSON files in a text editor works.</li>
+        <li><strong>Adding spritesheets</strong> (dropping new PNG files into the <code>spritesheets</code> folder) and editing image pixels have to be done outside the editor.</li>
+      </ul>
+      <div class="warning">
+        <p>The editor doesn't see changes made on disk until it reloads the workspace. Save and close the editor (or save and use File &gt; Reload Workspace) before changing files yourself, or your edits may be overwritten.</p>
+      </div>
+
+      <h2 id="exporting">Exporting</h2>
+      <p>Workspace files aren't loaded by the game directly. Press <strong>Export</strong> in either editor (separate from Save) to export the workspace to a separate folder you pick. Exporting transforms your files into a format the game is optimized to load.</p>
+      <p>Your workspace files are the ones to save, back up and version control, since they're your source assets. Exported files are generated, so there's no need to keep or version them; you can always export again.</p>
+      <p>Exported files mostly match the workspace data with a few tweaks. Some editor-only fields are left out, and some fields only exist in the exported files.</p>
+      <p>Exported JSON and PNG files are saved in an encoded form with <code>.bin</code> added to the name (i.e. <code>map.json.bin</code>), so they can't be opened or edited directly. That's on purpose: hand editing an export breaks online play and replays and is lost on the next export, so make changes in your workspace and export again.</p>
+
+      <h3 id="why-export">Why a separate export step?</h3>
+      <p>Having separate project and export formats is common in game asset tools. The workspace format can be optimized for editing, while the game gets a format optimized for loading, with no editor-specific details.</p>
+      <p>For example, the sprite editor packs all sprites into one big spritesheet texture with minimal padding when exporting. You never have to do that by hand, so you can arrange your workspace spritesheet PNGs however you like. Similarly, the map editor lets a tile define a "tile above", so you can paint tiles that draw over the player in a single layer, and the export lifts them into a separate layer the game understands.</p>
+
+      <h2 id="export-folders">Export Folders</h2>
+      <p>An export deletes and rewrites its export folders, so files you've removed from your workspace don't linger in the exported assets. Because picking the wrong folder could delete someone's files, exports follow some rules.</p>
+
+      <h3 id="folder-names">Folder names</h3>
+      <p>The folder you export to must be a full path (i.e. <code>C:\ZBR\assets</code>, not a relative path). Which one to pick depends on the workspace:</p>
+      <table>
+        <tr><th>Workspace</th><th>Folder to pick</th></tr>
+        <tr><td>Map workspace</td><td>The folder that holds your maps, i.e. <code>custom_assets/maps</code></td></tr>
+        <tr><td>A map's own sprite workspace (one inside a map workspace)</td><td>The same folder and map name as the map</td></tr>
+        <tr><td>Any other sprite workspace</td><td>Must be <code>assets</code>, or <code>custom_assets</code> to mod the game's sprites</td></tr>
+      </table>
+      <p>A map always goes in its own folder, i.e. <code>custom_assets/maps/mymap</code>. The export makes it for you from the <strong>Map name</strong>, which starts as <code>X</code> for a workspace named <code>X_workspace</code>, and shows the full path before you confirm. You can change the name. The game tells maps apart by it.</p>
+      <p>Picking <code>assets</code> or <code>custom_assets</code> uses the <code>maps</code> folder inside it. Picking a map you already exported fills in that map's name, to export over it.</p>
+
+      <h3 id="which-folders">Which folders are export folders</h3>
+      <p>These folders, inside the folder you export to, are export folders:</p>
+      <ul>
+        <li><strong>Map export:</strong> <code>minimaps</code>, <code>music</code> and <code>map_sections</code>, plus <code>tileset</code> on a full export. The top-level <code>map.json</code> and <code>navmesh.json</code> files are overwritten.</li>
+        <li><strong>Sprite export:</strong> <code>sprites</code> and <code>spritesheets</code>.</li>
+      </ul>
+      <p>Nothing else in the folder you export to is deleted.</p>
+      <div class="warning">
+        <p><strong>Don't keep your own files in export folders.</strong> Anything in them is permanently deleted on the next export.</p>
+      </div>
+
+      <h3 id="export-markers">Export marker files</h3>
+      <p>Each export folder holds an <code>.editor_export</code> file that marks it as an export and records which workspace it came from. An export only deletes an export folder that is missing, empty, or has one of these markers. Don't delete them, and don't copy them into folders holding anything else.</p>
+
+      <h3 id="refused-exports">When an export is refused</h3>
+      <p>Before deleting or writing anything, an export refuses folders that look unsafe: a drive root, a system folder (such as your user or Windows folder), a folder that looks like a workspace, or a folder that overlaps your workspace's own data. Exporting to a folder inside the workspace is allowed.</p>
+      <p>If an export folder isn't empty and has no marker file (because it was exported by an older editor version, or isn't an export at all), the export is refused rather than guessing. If it really is an old export, empty that folder yourself and export again. If you want a backup of it, move it aside instead of deleting it.</p>
+      <p>If an export folder was last exported from a different workspace, the editor asks before replacing it.</p>
+    </div>
+  </main>
+</div>
+<script src="nav.js"></script>
+</body>
+</html>

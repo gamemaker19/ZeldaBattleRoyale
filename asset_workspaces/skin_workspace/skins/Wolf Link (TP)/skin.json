@@ -1,0 +1,18 @@
+{
+  "name": "Wolf Link (TP)",
+  "shortName": "Wolf Link",
+  "author": "Gfish59",
+  "file": "wolf_link_tp.1.zspr",
+  "version": 1,
+  "vtversion": "31",
+  "tags": [
+    "Link",
+    "Male",
+    "Legend of Zelda",
+    "Animal"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

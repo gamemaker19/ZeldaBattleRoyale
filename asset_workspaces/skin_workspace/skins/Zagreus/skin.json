@@ -1,0 +1,14 @@
+{
+  "name": "Zagreus",
+  "author": "Gwenegade",
+  "file": "zagreus.1.zspr",
+  "version": 1,
+  "vtversion": "31.1",
+  "tags": [
+    "Hades",
+    "Male"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

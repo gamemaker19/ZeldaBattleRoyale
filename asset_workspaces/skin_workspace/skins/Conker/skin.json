@@ -1,0 +1,14 @@
+{
+  "name": "Conker",
+  "author": "Charmander106/SePH",
+  "file": "conker.1.zspr",
+  "version": 1,
+  "vtversion": "29",
+  "tags": [
+    "Rare",
+    "Animal"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Vitreous",
+  "author": "Glan",
+  "file": "vitreous.1.zspr",
+  "version": 1,
+  "vtversion": "27",
+  "tags": [
+    "ALTTP NPC",
+    "Legend of Zelda",
+    "Boss"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

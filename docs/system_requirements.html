@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+<link rel="shortcut icon" href="icon.png" />
+<title>System Requirements - The Legend of Zelda: Battle Royale</title>
+</head>
+<body>
+
+<header id="hero"></header>
+
+<main id="content">
+
+  <section class="panel prose" id="requirements">
+    <h2><span class="gem"></span>System Requirements<span class="gem"></span></h2>
+    <p>
+      The game is a 2D game with SNES-style graphics, so most computers from the last decade can run it. What matters most is your operating system
+      version and, in matches with lots of bots, your CPU. Nothing else needs to be installed, since everything the game needs comes in the download.
+    </p>
+
+    <h3 id="windows">Windows</h3>
+    <ul>
+      <li>Windows 10 or 11.</li>
+      <li>32-bit Windows needs the Windows 32-bit download, under "Other versions" below the Windows button.</li>
+    </ul>
+
+    <h3 id="mac">Mac</h3>
+    <ul>
+      <li>macOS 14 Sonoma or newer.</li>
+      <li>
+        The Mac download is for Apple Silicon Macs (M1 and newer). Intel Macs need the Mac Intel download instead. To check which you have, open the Apple menu and choose About This Mac. It lists either a
+        "Chip" starting with Apple (Apple Silicon) or an Intel "Processor".
+      </li>
+      <li>The Intel version also runs on Apple Silicon through Rosetta 2, but the Apple Silicon version runs better and doesn't need it.</li>
+      <li>The Full Screen option isn't available on Mac.</li>
+    </ul>
+
+    <h3 id="linux">Linux</h3>
+    <ul>
+      <li>A 64-bit x86 PC. ARM devices, like a Raspberry Pi, aren't supported.</li>
+      <li>
+        <strong>glibc 2.34 or newer.</strong> The game's graphics, window and audio libraries all need it. That means:
+        <ul>
+          <li><strong>Works:</strong> Ubuntu 22.04+, Debian 12+, Linux Mint 21+, Fedora 35+, RHEL/Rocky 9+, Arch, SteamOS</li>
+          <li><strong>Doesn't work:</strong> Ubuntu 20.04, Debian 11, Linux Mint 20, RHEL/Rocky 8 and other distros with an older glibc</li>
+        </ul>
+      </li>
+      <li>To check your glibc version, run <code>ldd --version</code> and look at the number at the end of the first line.</li>
+      <li>
+        The game comes with its own audio libraries (OpenAL, FLAC, Vorbis and Ogg), so you don't have to install them. It uses the X11 libraries
+        (including <code>libXcursor</code>), FreeType and OpenGL that desktop distros and SteamOS already have, through XWayland on Wayland desktops.
+      </li>
+    </ul>
+
+    <h3 id="hardware">CPU, memory, graphics and internet</h3>
+    <ul>
+      <li>
+        <strong>CPU:</strong> 2 cores minimum, 4 or more if you want a lot of bots. The biggest factor is the number of bots. Bots plan their paths on other CPU cores, so a CPU with more cores handles full
+        100 player matches better. Online, only the host's game runs the bots, so the host needs the strongest computer. On older or low-end computers, like budget
+        laptops with only 2 cores, full matches may slow down. Matches with fewer bots are much lighter, so if the game can't keep up, lower the bot
+        count first (see <a href="#improving-performance">Improving performance</a>).
+      </li>
+      <li>
+        <strong>Memory:</strong> 2 GB minimum, 4 GB recommended. The game itself uses about 400 MB, even in a full 100 player match.
+      </li>
+      <li>
+        <strong>Graphics:</strong> any graphics card or integrated graphics with OpenGL support that can handle textures of at least 1024x1024, which is
+        nearly every one made in the last 20 years. If yours can't, the game tells you at startup and closes. <a href="#shaders">Shader</a> support is
+        recommended but not required.
+      </li>
+      <li>
+        <strong>Internet:</strong> in a full online match (i.e. 16 human players and 84 bots), each player needs about 1 Mbps of upload and download, and the host up to about
+        5 Mbps of upload with lots of bots. Such a full match can use up to about a gigabyte of data an hour, so slow, shared or mobile connections may lag
+        or eat into a data cap. Fewer players and bots use much less. See <a href="netplay.html#bandwidth">Bandwidth requirements</a>.
+      </li>
+    </ul>
+  </section>
+
+  <section class="panel prose" id="graphics">
+    <h2><span class="gem"></span>Graphics and Performance<span class="gem"></span></h2>
+    <p>
+      Graphics options are under Options &gt; Graphics, from the main menu, or the in-game menu in offline matches and replays. See <a href="how_to_play.html">Basics</a> for the rest of
+      the options.
+    </p>
+
+    <h3 id="shaders">Shaders</h3>
+    <p>
+      Shaders are small programs that run on your graphics card. The game uses them for a few effects: mail colors on skins, the frozen tint, the
+      flashing from the <a href="items/medallions.html#ether">Ether Medallion</a>, and silhouettes that show players hidden behind things like trees and bridges.
+    </p>
+    <ul>
+      <li>
+        Some older or very basic graphics cards don't support shaders. The game checks at startup, tells you the first time, and runs without them. Most effects get a
+        stand-in: frozen players are covered by a see-through ice block, and your mail color shows on your shadow instead. A few, like the silhouettes,
+        are simply missing.
+      </li>
+      <li>
+        If shaders fail to load, the game says so at every startup, and the log file in the <code>logs</code> folder has the details.
+        If that keeps happening, or shaders cause glitches, crashes or slowdown, turn on "Disable Shaders" to run without them. It applies the next time you
+        launch the game. The option isn't shown if your system doesn't support shaders.
+      </li>
+    </ul>
+
+    <h3 id="improving-performance">Improving performance</h3>
+    <p>
+      Turn on "Show Framerate" to see your framerate. The game runs at 60 FPS, and if it drops below that, try these, roughly from most to least helpful:
+    </p>
+    <ul>
+      <li>
+        <strong>Lower the Window Scale</strong>, or play in a window instead of full screen. The bigger the window, the more work for your graphics card,
+        so this usually makes the biggest difference.
+      </li>
+      <li>
+        <strong>High Fidelity: off.</strong> Draws the game at the original SNES resolution and scales it up, instead of drawing at your window's full
+        resolution, so a bigger window costs your graphics card much less. Text, icons and menu backgrounds look less sharp. It helps most on weaker or
+        built-in graphics, especially with a large window or a high resolution screen. On more modern machines it may make little to no difference.
+        With it off, matches with a <a href="how_to_play.html#custom-settings">Camera Size</a> above 1x or Allow Widescreen on still show you the classic 1x, 8:7 view.
+      </li>
+      <li>
+        <strong>Render Framerate: 30.</strong> Draws every other frame, while the game itself keeps running at 60, so gameplay speed and online timing aren't
+        affected. It just looks less smooth.
+      </li>
+      <li><strong>Fewer bots.</strong> If the framerate drops mainly in big matches, the bots are probably the cause.</li>
+      <li>
+        <strong>Bot CPU Cores</strong> (under Options &gt; General) sets how many CPU cores the bots can use: Single runs them alongside the game
+        itself, Low uses one extra core, Normal (the default) uses half your cores, and High uses all but two. More cores make bots react faster, but
+        faster bots also give the game more work each frame, so if big matches lag, try one step lower. Single is usually the slowest, since all the bot
+        work then shares the game's own core. It applies from the next match, and online only the host's setting matters.
+      </li>
+      <li>
+        <strong>Bot Throttling</strong> (under Options &gt; General) is on by default: when your computer can't keep up, bots react less often to
+        keep the framerate up. Leave it on if big matches lag. It applies right away, and online only the host's setting matters.
+      </li>
+      <li><strong>Tile Animations: off.</strong> Stops animated tiles, like water. It applies right away.</li>
+      <li><strong>Particles: Low or Off.</strong> Low draws about a quarter of heavy effects like Twilight particles, fairy sparkles and sparkle trails, and Off draws none. It applies right away.</li>
+      <li><strong>Disable Skins: on.</strong> Everyone shows as the default skin on your screen. Every character then draws from the same image, which can help rendering performance on weaker graphics hardware, and the game starts a little faster since it skips reading the hundreds of skins. It applies from the next launch.</li>
+      <li><strong>Disable Shaders: on.</strong> See <a href="#shaders">Shaders</a> above.</li>
+      <li><strong>Close other programs</strong>, especially browsers and other games.</li>
+    </ul>
+    <p>
+      In online matches, a steady framerate matters even more: if your game stutters, everyone's does, since the netcode waits for every player. See
+      <a href="netplay.html#lag">Lag, Disconnects and Desyncs</a>.
+    </p>
+  </section>
+
+  <section class="panel prose" id="troubleshooting">
+    <h2><span class="gem"></span>Troubleshooting<span class="gem"></span></h2>
+
+    <h3 id="linux-libraries">Linux: "Unable to load shared library 'csfml-...'" on startup</h3>
+    <p>
+      That message hides the real cause, which is usually one of these:
+    </p>
+    <ul>
+      <li>
+        <strong>Your glibc is older than 2.34.</strong> Check with <code>ldd --version</code>. The game's libraries need 2.34 or newer, so it can't run
+        on that system (see <a href="#linux">Linux</a> above).
+      </li>
+      <li>
+        <strong>A system library is missing</strong>, typically on a minimal install. To see which, run this in the game folder, replacing
+        <code>window</code> with the library the error named (<code>graphics</code>, <code>audio</code>, etc):
+        <pre><code>ldd libcsfml-window.so | grep "not found"</code></pre>
+        Then install it with your package manager, i.e. <code>sudo apt install libxcursor1</code> on Debian/Ubuntu if <code>libXcursor.so.1</code>
+        is missing.
+      </li>
+    </ul>
+    <p>For other problems, see <a href="how_to_play.html#errors-and-crashes">Errors and Crashes</a>.</p>
+  </section>
+
+</main>
+
+<footer></footer>
+
+</body>
+</html>

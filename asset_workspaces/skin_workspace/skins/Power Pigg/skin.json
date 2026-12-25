@@ -1,0 +1,14 @@
+{
+  "name": "Power Pigg",
+  "author": "looking4giants",
+  "file": "power-pigg.1.zspr",
+  "version": 1,
+  "vtversion": "31.2",
+  "tags": [
+    "Animal",
+    "Power Piggs of the Dark Age"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

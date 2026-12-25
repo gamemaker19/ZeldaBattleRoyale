@@ -1,0 +1,16 @@
+[
+  {
+    "name": "RockSmallBase",
+    "tileIds": [
+      [
+        123,
+        124
+      ],
+      [
+        125,
+        126
+      ]
+    ],
+    "subsections": []
+  }
+]

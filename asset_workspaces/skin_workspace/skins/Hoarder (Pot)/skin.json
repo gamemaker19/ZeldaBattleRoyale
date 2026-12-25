@@ -1,0 +1,14 @@
+{
+  "name": "Hoarder (Pot)",
+  "author": "Restomak",
+  "file": "hoarder-pot.1.zspr",
+  "version": 1,
+  "vtversion": "30",
+  "tags": [
+    "ALTTP NPC",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

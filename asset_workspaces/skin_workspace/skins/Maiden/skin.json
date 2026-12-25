@@ -1,0 +1,15 @@
+{
+  "name": "Maiden",
+  "author": "Plan",
+  "file": "maiden.1.zspr",
+  "version": 1,
+  "vtversion": "26",
+  "tags": [
+    "ALTTP NPC",
+    "Female",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

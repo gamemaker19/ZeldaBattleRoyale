@@ -1,0 +1,16 @@
+{
+  "name": "Marisa Kirisame",
+  "shortName": "Marisa",
+  "author": "Achy",
+  "file": "marisa.1.zspr",
+  "version": 1,
+  "vtversion": "26",
+  "tags": [
+    "Touhou Project",
+    "Female"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

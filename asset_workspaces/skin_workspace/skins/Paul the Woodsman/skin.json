@@ -1,0 +1,14 @@
+{
+  "name": "Paul the Woodsman",
+  "shortName": "Paul",
+  "author": "Tryford",
+  "file": "paul-s-woodman.1.zspr",
+  "version": 1,
+  "vtversion": "31.1",
+  "tags": [
+    "Link"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Vaporeon",
+  "author": "Aquana",
+  "file": "vaporeon.1.zspr",
+  "version": 1,
+  "vtversion": "31",
+  "tags": [
+    "Pokemon"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

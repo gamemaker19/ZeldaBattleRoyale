@@ -1,0 +1,110 @@
+Bot stuck run log (ROYALE2D_BOT_STUCK, see src/Engine/documentation/agentic_loops.md). Newest first. Each entry is a baseline for later runs:
+rerun with the same settings (same seeds play the same matches) and compare. A clean run isn't proof there are no stuck spots, only that
+these seeds didn't hit any. Map is lightworld unless noted. Times are local (UTC-5).
+
+2026-12-24 10:32. Everyone spawns with boots
+  ROYALE2D_BOT_STUCK = "runs:5,bots:99,seconds:180,seed:8000,boots,stories,storypf:summary"
+  SUMMARY runs=5 per10BotMin mean=0.00 stddev=0.00 pooled=0.00 perRun=[0.00, 0.00, 0.00, 0.00, 0.00]
+  Incidents: none, about 1265 bot-minutes and 3439 dash charges (20 at rock piles). First batch since the rock pile edge fix below:
+  no "Barely moving" or double charges around 148,198,main. The one pile charged twice (run 5, CPU 70) was a dash cut off by a
+  dodge. "Barely moving" at 400,305,main, 482,333,main and 31,15,cave/cave16 is bots waiting for their own bomb to open a cracked wall.
+
+2026-12-20 09:43, with the rock pile fixes from the entry below, and a newer lightworld export
+  ROYALE2D_BOT_STUCK = "runs:5,bots:99,seconds:180,seed:8000,boots,stories,storypf:summary"
+  SUMMARY runs=5 per10BotMin mean=0.00 stddev=0.00 pooled=0.00 perRun=[0.00, 0.00, 0.00, 0.00, 0.00]
+  Incidents: none, about 1280 bot-minutes and 3541 dash charges (28 at rock piles). "Barely moving" next to a rock pile in main went from 5 to 0,
+  and the longest rock pile stall from 16.9s to none over 7s. But 5 bots charged twice at 148,198,main (4.3s instead of about 3s): the wider check
+  also fired while walking past the edge of the pile. Fixed afterwards by only counting the edge once the bot is pinned there. Not rerun since.
+
+2026-12-20 09:29, with the boots setting (harness only, doesn't change bot behavior). Everyone spawns with boots
+  ROYALE2D_BOT_STUCK = "runs:5,bots:99,seconds:180,seed:8000,boots,stories,storypf:summary"
+  SUMMARY runs=5 per10BotMin mean=0.00 stddev=0.00 pooled=0.00 perRun=[0.00, 0.00, 0.00, 0.00, 0.00]
+  Incidents: none, about 1335 bot-minutes and 3986 dash charges (3928 travel, 27 rock pile, 24 tree, 7 attack). But the stories show one the tracker
+  missed: run 5 (seed 8004), CPU 23 at the rock pile at 148,198,main from 0:14 (frame 883) for 15s in ChestBN. An enemy kept hitting it, which
+  counts as progress and resets the tracker. Real: the pile hides a cave entrance whose sides stay solid once broken, and the path went through
+  them. A lone bot starting at 146,197,main got stuck there for good, since the check for a pile ahead only looked straight out from its center.
+  Both fixed afterwards: paths only go through the part of a pile that opens up, and the check covers the body's width. Rerun above.
+
+2026-12-17 17:45, with the GetMasterSwordBN fix (no beeline at the sword until in pull range)
+  ROYALE2D_BOT_STUCK = "runs:10,bots:30,seconds:90,seed:2000,rushers:8,stories,storypf:summary"
+  SUMMARY runs=10 per10BotMin mean=0.00 stddev=0.00 pooled=0.00 perRun=[0.00 x10]
+  Incidents: none. Before the fix (17:41, same settings) also none, but run 8's CPU 30 stalled 1s+ at 16,17,woods_grove ("Barely moving"
+  holding toward 15,17), the bug in the entry below. After the fix, no "Barely moving" in woods_grove in any story, and the sword still
+  got pulled in every run. A seed 8003 recheck (99 bots, 180s) had no grove stalls, but 2 Zoochosis incidents: CPU 12 at 126,114,woods
+  from 2:01 (frame 7266) for 33.2s in HoldPositionBN/DodgeBN, and CPU 25 at 131,114,main from 2:02 (frame 7344) for 29.1s in
+  CombatBN/DodgeBN. Watched by the dev: a dumb bot standing still right by a section entrance kept a smart bot attacking it being pushed
+  into the other section, over and over. Narrow corner case, left as is.
+
+2026-12-17 17:19
+  ROYALE2D_BOT_STUCK = "runs:5,bots:99,seconds:180,seed:8000,stories,storypf:summary"
+  SUMMARY runs=5 per10BotMin mean=0.01 stddev=0.02 min=0.00 max=0.04 pooled=0.01 perRun=[0.00, 0.00, 0.00, 0.04, 0.00]
+  Incidents: 1, WallRun. Run 4 (seed 8003): CPU 21 at 16,18,woods_grove from 0:37 (frame 2268) for 7.5s in GetMasterSwordBN (IdleState),
+  then CombatBN. Same spot and behavior as the 2026-11-30 15:13 batch's CPU 41. Real: within 24px of the pull spot, GetMasterSwordBN
+  replaced the path's inputs with a beeline (Left, Up until within 2px), which walks into the pedestal's solid top right corner (rows 16-18,
+  column 16) from the right. The story's "Holding Up" was the path's direction, not the actual inputs. Fixed by only pressing the pull
+  while already in pull range, and leaving the path to steer until then. See the rushers entry above.
+
+2026-12-06 07:51 (bots can toss items again)
+  ROYALE2D_BOT_STUCK = "runs:5,bots:99,seconds:180,seed:8000,stories,storypf:summary"
+  SUMMARY runs=5 per10BotMin mean=0.01 stddev=0.02 min=0.00 max=0.04 pooled=0.01 perRun=[0.00, 0.00, 0.00, 0.00, 0.04]
+  Incidents: 1, Zoochosis. Run 5 (seed 8004): CPU 87 at 102,99,woods from 0:58 (frame 3486) for 20.5s in IdleState, flipping
+  EvadeStormBN>None>PlacedFieldItemBN over and over. Real: a dumb bot heading for a placed sword outside the next circle kept getting
+  turned back by EvadeStormBN, since PlacedFieldItemBN only ruled out items in the storm. 9 bots in this run flip-flopped like that at
+  least twice. Fixed by ruling items out with IsPointInStormOrRiskZone like ChestBN. A seed 8004 recheck had none flip-flop more than once.
+
+2026-11-30 15:21, with bot changes: live path updates retry without spike/cactus costs when they hit the
+visited tile cap, and crystal rushers fill live crystals before burst ones
+  ROYALE2D_BOT_STUCK = "runs:5,bots:99,seconds:180,seed:8000,stories,storypf:summary"
+  SUMMARY runs=5 per10BotMin mean=0.01 stddev=0.02 min=0.00 max=0.04 pooled=0.01 perRun=[0.04, 0.00, 0.00, 0.00, 0.00]
+  Incidents: 1, WallRun. Run 1 (seed 8000): CPU 3 at 411,211,main from 1:52 (frame 6750) for 4.4s in FarmBN (ShovelState), flipping
+  None>FarmBN. Not looked into. The retry ran 7 times (each after a capped search) and never found a path, so these seeds never hit a
+  cap that hazard costs caused. An earlier batch at 15:13 that retried after any failed search: perRun=[0.00, 0.00, 0.04, 0.00, 0.00],
+  1 WallRun, CPU 41 at 16,18,woods_grove from 0:44 (frame 2679) for 9.4s in GetMasterSwordBN. Not looked into.
+
+2026-11-26 08:31, with the ban: setting (harness only, doesn't change bot behavior)
+  ROYALE2D_BOT_STUCK = "runs:5,bots:99,seconds:180,seed:8000,stories,storypf:summary"
+  SUMMARY runs=5 per10BotMin mean=0.00 stddev=0.00 pooled=0.00 perRun=[0.00, 0.00, 0.00, 0.00, 0.00]
+  Incidents: none, about 1385 bot-minutes. First run with bots using the pegasus boots, whirlpools and the shovel. Their stories show
+  57 dashes (44 travel, 12 rock pile, 1 attack), 7 dig spots dug up with no give ups, and 60 farming digs. A ChestBN in run 1 (CPU 4)
+  took the Lake Hylia whirlpool to a chest past the pond it comes out of. Compare with the control below, same seeds.
+
+2026-11-26 08:25, with the ban: setting, control without the new item use
+  ROYALE2D_BOT_STUCK = "runs:5,bots:99,seconds:180,seed:8000,stories,storypf:summary,ban:pegasusBoots+shovel+flippers"
+  SUMMARY runs=5 per10BotMin mean=0.00 stddev=0.00 pooled=0.00 perRun=[0.00, 0.00, 0.00, 0.00, 0.00]
+  Incidents: none, about 1370 bot-minutes. No story mentions a dash, a dig or a whirlpool, so the ban held. Banning flippers also
+  turns off ordinary swimming.
+
+2026-11-23 19:06, with master sword rush changes (several rushers, raiders, pull noticing, landing aim), map oot
+  ROYALE2D_BOT_STUCK = "runs:4,bots:30,seconds:90,seed:1000,stories,storypf:summary,map:oot,rushers:3"
+  SUMMARY runs=4 per10BotMin mean=0.07 stddev=0.12 pooled=0.07 perRun=[0.28, 0.00, 0.00, 0.00]
+  Incidents: 1, WallRun. Run 1 (seed 1000): CPU 14 (not a rusher) at 212,358,main from 1:15 (frame 4528) for 18.4s in CollectItemBN. Not
+  looked into. Rushers and raider roles are rolled with unseeded randomness, so reruns of these seeds don't replay exactly. First OOT
+  baseline. Also seen while tuning (seed 1000, rushers:3, 120s): a racer failed ledge jumps for ~6s at the ledgeright column 387, rows
+  ~128-134 in oot main, which drops into solid tiles (bad map data, needs retagging).
+  Rerun at 19:14 after review fixes (unarmed rushers no longer re-path every 15 frames during an enemy pull): perRun=[0.00, 0.00, 0.00, 0.00],
+  no incidents.
+
+2026-11-22 17:58, with temporary stuck incident detail logging (since removed, doesn't change bot behavior)
+  ROYALE2D_BOT_STUCK = "runs:5,bots:99,seconds:180,seed:9000,stories,storypf:summary"
+  SUMMARY runs=5 per10BotMin mean=0.01 stddev=0.02 pooled=0.01 perRun=[0.00, 0.00, 0.04, 0.00, 0.00]
+  Incidents: 1, WallRun. Run 3 (seed 9002): CPU 2 within 8px of 277,307,main from 2:07 (frame 7651) for 26.2s, in CombatBN against
+  CPU 16 77px away at 278,316 (decision "aligning", weapons hammer, bombs, sword, bow with 4 arrows). Its path kept holding Up toward
+  276,307 and replanning every 2s, between align steps. The tiles there are open ground, so likely the align and the path pulling
+  opposite ways, or a character standing in the way. Ended when a better CombatBN replaced it.
+
+2026-11-22 17:10
+  ROYALE2D_BOT_STUCK = "runs:5,bots:99,seconds:180,seed:8000,stories,storypf:summary"
+  SUMMARY runs=5 per10BotMin mean=0.01 stddev=0.02 pooled=0.01 perRun=[0.00, 0.04, 0.00, 0.00, 0.00]
+  Incidents: 1, Idle. Run 2 (seed 8001): CPU 9 stood still in CombatBN at 331,271,main from 0:20 (frame 1216) for 163s, until the
+  match ended, next to CPU 96, which was in HoldPositionBN. CPU 9 stopped attacking around frame 1190 and neither got hurt after, so
+  the stalemate commit fired every ~6s with no effect. Cause not found yet: a 45s rerun of seed 8001 played out differently and
+  didn't hit it. First run after spin attack, hurricane spin, the stalemate breaker and bed sleeping.
+
+2026-11-21 09:38
+  ROYALE2D_BOT_STUCK = "runs:5,bots:99,seconds:180,seed:8000,stories,storypf:summary"
+  SUMMARY runs=5 per10BotMin mean=0.00 stddev=0.00 pooled=0.00 perRun=[0.00, 0.00, 0.00, 0.00, 0.00]
+  Incidents: none (WallRun=0 Idle=0 NoBehavior=0 Zoochosis=0), about 1360 bot-minutes in total
+  The last run of the Nov 20-21 stuck fixing loop (cracked walls, unreachable collectables, swim and shore
+  stuck spots, ranged align flip flop). Earlier runs in that loop, for reference:
+    2026-11-20 22:46 and 21:56 (flippers, seed:7000): 0 incidents
+    2026-11-20 20:20 (noswim, seed:6000): 0 incidents

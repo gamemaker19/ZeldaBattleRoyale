@@ -1,0 +1,15 @@
+{
+  "name": "Trogdor the Burninator",
+  "shortName": "Trogdor",
+  "author": "Minnie Trethewey/kan",
+  "file": "trogdor.3.zspr",
+  "version": 3,
+  "vtversion": "29",
+  "tags": [
+    "Male"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

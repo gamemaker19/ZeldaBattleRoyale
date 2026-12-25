@@ -1,0 +1,16 @@
+{
+  "name": "Cucco",
+  "author": "Minnie Trethewey",
+  "file": "cucco.3.zspr",
+  "version": 3,
+  "vtversion": "30.5",
+  "tags": [
+    "Legend of Zelda",
+    "ALTTP NPC",
+    "Bird"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

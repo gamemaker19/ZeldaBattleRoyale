@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+<link rel="shortcut icon" href="icon.png" />
+<title>Modding - The Legend of Zelda: Battle Royale</title>
+</head>
+<body>
+
+<header id="hero"></header>
+
+<main id="content">
+
+  <nav class="toc panel">
+    <a href="#overview">Overview</a>
+    <a href="#custom-maps">Custom Maps</a>
+    <a href="#custom-skins">Custom Skins</a>
+    <a href="#other-modding">Other Modding Options</a>
+    <a href="#fork-ideas">Fork Ideas</a>
+  </nav>
+
+  <section class="panel prose" id="overview">
+    <h2><span class="gem"></span>Overview<span class="gem"></span></h2>
+    <p>
+      There are various ways to create your own Zelda Battle Royale experience. Whether it's creating your own maps, skins/voices, visuals, or even modding/forking the code itself, this page will explain your options and what you should be aware of. Please note: many of the game's modding options are quite complicated, so be prepared. You can start with simpler options like skin voices or quick image, sound or skin PNG tweaks if that's too overwhelming.
+    </p>
+    <p>
+      Custom content goes in the <code>custom_assets</code> folder in your <a href="how_to_play.html">save folder</a>.
+      The game creates it on launch, with <code>maps</code> and <code>skins</code> folders inside. Unlike the game's own <code>assets</code> folder, it isn't replaced when you update the game.
+    </p>
+    <p>
+      The game loads <code>custom_assets</code> first. Anything in it with the same name as one of the game's own assets is used instead of the game's, and it uses the same folder layout as <code>assets</code>
+      (i.e. <code>custom_assets/sounds</code>). Replacing sprites or maps the game comes with stops you from playing online with anyone who doesn't have the exact same files.
+    </p>
+  </section>
+
+  <section class="panel prose" id="custom-maps">
+    <h2><span class="gem"></span>Custom Maps<span class="gem"></span></h2>
+    <p>
+      To make custom maps, download the ZBR editors (both are bundled in one download, as you may need the sprite editor to make maps too):
+    </p>
+    <div class="downloads">
+      <a class="button" data-download="editors" data-github="releases/download/editors-v1.0/ZBR_Editors_v1.0.zip">Map and Sprite Editors<span class="version editor-version">v1.0</span></a>
+    </div>
+    <ul>
+      <li><strong>Map Editor:</strong> builds the maps themselves. Paint tiles into map sections (the overworld, houses, caves and so on), connect them with entrances, place objects and zones, and set up the minimap and the paths bots use to get around.</li>
+      <li><strong>Sprite Editor:</strong> builds sprite animations, such as a bush breaking. You only need it if your map uses sprites the game doesn't already have.</li>
+    </ul>
+    <p>
+      The editors only run on Windows. The full editor docs, covering how to use both editors and how to make, export and share a map, are bundled in the download<span class="web-only">, and you can also read the <a href="editor/index.html">editor docs</a> online</span>.
+    </p>
+
+    <h3>Playing custom maps</h3>
+    <p>
+      To play a custom map someone sent you, copy its folder into <code>custom_assets/maps</code> (see <a href="#overview">Overview</a>) and restart the game. It shows up in the map list when creating a match.
+      To play a custom map online, everyone in the match needs the exact same map files, or they can't join.
+    </p>
+  </section>
+
+  <section class="panel prose" id="custom-skins">
+    <h2><span class="gem"></span>Custom Skins<span class="gem"></span></h2>
+    <p>
+      Skins change how your character looks. ZBR uses the same skin format as the <a href="https://alttpr.com">A Link to the Past Randomizer</a> project (ALTTPR), so the game comes with hundreds of
+      community-made randomizer skins, and you can add any other randomizer skin or make your own. Pick a skin from the Skins option in the main menu.
+    </p>
+
+    <h3>Adding a skin</h3>
+    <p>
+      Each skin is a folder in <code>custom_assets/skins</code> (see <a href="#overview">Overview</a>).
+      The folder's name identifies the skin, so pick a unique one. Put these files in it:
+    </p>
+    <ul>
+      <li><strong>The skin</strong>, as either <code>skin.zspr</code> (a randomizer skin file, i.e. one downloaded from the randomizer's sprite preview page) or <code>skin.png</code> (see below). If both are there, <code>skin.zspr</code> is used.</li>
+      <li><strong><code>skin.json</code></strong> (optional): the skin's details. Without it, a <code>skin.zspr</code>'s own name is used, or for a <code>skin.png</code>, the folder name.</li>
+      <li><strong>A <code>voices</code> folder</strong> (optional): the character's voices, see <a href="#skin-voices">Skin voices</a>.</li>
+    </ul>
+    <p>Restart the game, and the skin shows up in the Skins menu. The first launch after adding skins takes a little longer while the game converts them. It saves each converted skin as <code>generated.bin</code> in the skin's folder, so later launches are fast. When you change <code>skin.zspr</code> or <code>skin.png</code>, the game notices and converts the skin again.</p>
+    <p>A <code>skin.json</code> looks like this. Tags group skins when the Skins menu is sorted by tag. The optional <code>shortName</code>, at most 10 characters, names the bots wearing the skin. Without it, bots use the start of the skin's name:</p>
+    <pre><code>{
+  "name": "My Skin",
+  "shortName": "MySkin",
+  "author": "Your Name",
+  "tags": ["Female", "Zelda"]
+}</code></pre>
+
+    <h3>Making your own skin</h3>
+    <p>
+      Skins are pixel art in a fixed layout: a 128x448 image of every frame of the character's animations, cut into 8x8 tiles, with the skin's color palettes in
+      the bottom right corner.
+    </p>
+    <p>
+      The easiest way to start is from <strong>Link (Mod Template)</strong>, a copy of the default Link made for modding. Copy its folder from the game's <code>assets/skins</code> into <code>custom_assets/skins</code>, rename the folder,
+      change the names in its <code>skin.json</code> and edit its <code>skin.png</code> in any pixel art or paint program. You can start from any of the game's other skins the same way.
+      You can also edit a skin directly in the game's <code>assets/skins</code> folder if you want to mess around quickly, but this won't survive updates.
+    </p>
+    <p>
+      The randomizer community's <a href="https://github.com/spannerisms/ALttPNG/wiki">spriting guides</a> explain the layout and the tools in
+      detail. A skin made as a <code>.zspr</code> also works in the randomizer. You can ignore any steps related to actual ALTTP ROM hacking unless you care about making it work in the randomizer too.
+      Note that some of the guides' templates have a solid black background. If you use the PNG in the game directly instead of making a <code>.zspr</code>, delete the background first so it's transparent, or it shows up as black boxes around your character.
+    </p>
+    <p>When editing a <code>skin.png</code>, follow these rules, or your skin will have the wrong colors when wearing blue or red mail:</p>
+    <ul>
+      <li><strong>Only use colors from the palette.</strong> The game recolors the skin for blue and red mail by swapping each green mail palette color for its blue or red counterpart. The green mail palette is the top two rows of the 8x8 palette swatch in the bottom right corner. A pixel in any other color never changes with mail, so watch out for soft brushes, anti-aliasing and color profile conversions.</li>
+      <li><strong>Keep every green mail color unique.</strong> If two palette slots have the same color, the game can't tell them apart, and both get the first one's blue and red colors.</li>
+      <li><strong>Change a green mail color everywhere.</strong> The palette swatch and the character's pixels are separate. If you change a color in the swatch, also change every pixel that used it, or those pixels stop matching. Blue and red mail colors only live in the swatch, so editing the swatch is enough for those. The swatch's bunny colors aren't used by the game, which draws the bunny in the mail colors.</li>
+    </ul>
+    <p>
+      To start a <code>skin.png</code> from a <code>.zspr</code> skin that doesn't come with the game, use the Sprite Editor from the <a href="#custom-maps">editors download</a>. Type <code>zpng</code> in its Script box, click Run Script and pick a <code>.zspr</code> file,
+      or type <code>zpng f</code> and pick a folder to convert every <code>.zspr</code> in it, including its subfolders. The PNGs are saved to a <code>skin_pngs</code> folder on your desktop, each named after its
+      skin's folder, or after the file if it isn't named <code>skin.zspr</code>. The palette colors are already unique, so the skin keeps its blue and red mail colors.
+    </p>
+
+    <h3 id="skin-voices">Skin voices</h3>
+    <p>
+      A skin can give its character a voice. Put sound files in the skin's <code>voices</code> folder, named after the voice, i.e. <code>hurt.wav</code>.
+      <code>.wav</code> and <code>.ogg</code> files are supported. For variety, add numbered variants, i.e. <code>hurt.wav</code>, <code>hurt.2.wav</code> and <code>hurt.3.wav</code>,
+      and one is picked at random each time. A character says one voice at a time, so a new one cuts off the last. Voices play on top of the game's usual sounds,
+      i.e. <code>die</code> plays along with the death explosion. Voices are normalized to sensible volume levels when played by the game engine, so there's no need to adjust their volume manually in most cases, unless you want to override the loudness this normalization produces.
+      To make one louder or quieter than the rest, add a volume in percent to its name, i.e. <code>hurt.v80.wav</code>.
+    </p>
+    <p>
+      The main voices are <code>hurt</code> (taking a hit), <code>die</code>, <code>win</code> (winning a match), <code>attack</code> (a sword swing), <code>roll</code>,
+      <code>spin</code> (a spin attack), <code>charge</code> (a spin attack or bow shot finishing its charge) and <code>charge2</code> (a Hurricane Spin finishing its charge,
+      which plays <code>charge</code> at a higher pitch if the skin only has that one). Most other actions have a voice too, played as they start,
+      i.e. <code>dash</code>, <code>hammer</code> or <code>bombos</code>. The default character's voices are its hurt sound and the charge dings,
+      which a skin's voices replace. The rest are silent unless the skin has them.
+    </p>
+    <p>
+      A skin can also voice the <a href="how_to_play.html#voice-commands">voice commands</a>, which are silent otherwise. Name each file after its command:
+      <code>need arrows</code>, <code>need rupees</code>, <code>need healing</code>, <code>need magic</code>, <code>need weapon</code>,
+      <code>need heart piece</code>, <code>regroup</code>, <code>go up</code>, <code>go down</code>, <code>go left</code>,
+      <code>go right</code>, <code>incoming</code>, <code>help</code>, <code>enemy up</code>, <code>enemy down</code>,
+      <code>enemy left</code> and <code>enemy right</code>, i.e. <code>need arrows.wav</code>.
+    </p>
+    <p>
+      To share another skin's voices, add a <code>voices.txt</code> to the <code>voices</code> folder with the line <code>skin: Mario (Classic)</code>, naming that skin's folder.
+      Any voice the skin has its own file for still uses its own.
+    </p>
+    <p>
+      To use one sound for several voices, add a line to <code>voices.txt</code> with the sound's name and the voices it's for, i.e. <code>rage: pull, bombos, ether, quake</code>
+      plays <code>rage.wav</code> (and any numbered variants) for pulling the Master Sword and for each medallion. The sound can have any name, including a voice's, i.e. <code>hurt: bonk, pit</code>.
+    </p>
+     
+    <h3>Skin guidelines</h3>
+    <p>Skins are cosmetic, but other players still need to read what your character is doing at a glance. Keep these in mind when sharing a skin for the best gameplay friendliness:</p>
+    <ul>
+      <li><strong>Don't confuse other players.</strong> Avoid a character that looks like an item, a map feature, an npc or anything else that's part of the game world.</li>
+      <li><strong>Fill in every frame with care.</strong> Each animation frame should have its own distinct sprite. Missing frames, or frames copied from other ones, make it hard to tell whether a character is or what state they're in.</li>
+      <li>
+        <strong>Respect the blue and red mail palettes if you can.</strong> A character wearing blue or red mail also gets an outline in that color, so mail stays visible
+        even if the palette doesn't show it. Matching palettes are still a nice touch and an extra visual cue.
+      </li>
+      <li>
+        <strong>Give the helpless form its own sprites if you can.</strong> Ideally that represent a substantial transformation of the skin's character or its outfit. A transformed character already shows sweat drops, so it's recognizable either way,
+        but a distinct transformed look makes it much easier to spot.
+      </li>
+      <li>Skin voices should be short and not too annoying/repetitive.</li>
+    </ul>
+    <p>Some ALTTPR skins don't play well in a PvP Battle Royale due to violating the above guidelines so were excluded from the final build. They can be found in the <a data-github="tree/master/asset_workspaces/skin_workspace/skins">source code</a> however.</p>
+  </section>
+
+  <section class="panel prose" id="other-modding">
+    <h2><span class="gem"></span>Other Modding Options<span class="gem"></span></h2>
+    <p>
+      Custom maps and skins are the two main ways to mod the game, with the most support and documentation. You can also mod the game in the ways below,
+      at your own risk. They're listed from easiest to hardest.
+    </p>
+
+    <h3>Modding other assets</h3>
+    <p>
+      You can change anything in the game's <code>assets</code> folder that doesn't come from an editor export, which is everything except <code>maps</code>,
+      <code>sprites</code> and <code>spritesheets</code> (for <code>skins</code>, see <a href="#custom-skins">Custom Skins</a>). Just change the file, or better, put your version
+      in the same place in <code>custom_assets</code> (see <a href="#overview">Overview</a>) so it survives updates.
+    </p>
+    <p>
+      Some of these can break or crash the game if you don't know what you're doing, especially <code>bitmap_fonts</code> and <code>gui</code>. Read and understand the relevant source code before changing these files. <code>images</code>,
+      <code>music</code> and <code>sounds</code> are safer, especially if you keep the exact image size and roughly the same audio length.
+    </p>
+    <p>
+      Music should be <code>.ogg</code>. Loop points and volume go in the file name, separated by dots:
+    </p>
+    <pre><code>name.LOOPSTART.LOOPEND.vVOLUME.ogg</code></pre>
+    <ul>
+      <li><strong><code>name</code></strong> is the track it replaces, i.e. <code>overworld</code>.</li>
+      <li><strong><code>LOOPSTART</code></strong> and <strong><code>LOOPEND</code></strong> (optional) are in seconds, with a comma instead of a decimal point, since dots separate the parts. The track plays from the start, then loops from <code>LOOPSTART</code> back once it reaches <code>LOOPEND</code>, or the end of the file without one. Without either, the whole track loops. <code>overworld.6,982.77,178.ogg</code> loops from 6.982 to 77.178 seconds, <code>kakariko.0.89,539.ogg</code> from the start to 89.539 seconds, and <code>dungeon.32,359.ogg</code> from 32.359 seconds to the end of the file.</li>
+      <li><strong><code>vVOLUME</code></strong> (optional) is the volume in percent, i.e. <code>v67</code> for 67%. Music can't be louder than the file itself, so volumes over 100% are treated as 100%.</li>
+    </ul>
+    <p>The victory, master sword, triforce and warning jingles play once and never loop.</p>
+
+    <h3 id="custom-hud-layouts">Custom HUD layouts</h3>
+    <div class="tip">
+      <strong>Attention:</strong> this is for power users only. Ideally, you'd have the game's <a data-github="">source code</a> running locally, so you can easily test your changes.
+    </div>
+    <p>
+      HUD layouts set where things like your hearts, items and minimap go on screen. Pick one with HUD Layout in the interface options. The game comes with Classic, and Wide, which moves the HUD to the edges of a wide window or screen.
+    </p>
+    <p>To make your own:</p>
+    <ol>
+      <li>Copy <code>assets/gui/huds/classic.xml</code> or <code>wide.xml</code> from the game folder to <code>custom_assets/gui/huds</code> (see <a href="#overview">Overview</a>), creating the folders if needed.</li>
+      <li>Rename the file, or it replaces the game's layout of the same name. Then change <code>name</code> on its first line, which is what the option shows.</li>
+      <li>Move things by changing their <code>x</code> and <code>y</code>. <code>100%-120</code> means 120 pixels from the right or bottom edge, and <code>50%</code> is the middle. A <code>width</code> of <code>100%</code> on the first line spreads the layout to the window's edges.</li>
+      <li>Restart the game and pick it in the options.</li>
+    </ol>
+    <p>
+      Keep every element that has an <code>id</code>, since the game needs them all. To hide one, move it off screen instead, i.e. with an <code>x</code> of <code>-1000</code>. A layout that can't be loaded is left out, and the option's help text says why.
+      Layouts only change your own screen, so you can still play online with anyone.
+    </p>
+
+    <h3>Modding the game's sprites</h3>
+    <p>
+      The game's own sprites (not a custom map's, which are covered in the map docs) can be much trickier to mod, if compatibility with game updates or networked play is a concern. The editor exports them as
+      generated <code>.bin</code> files whose format/layout can change drastically between updates, so you can't and shouldn't edit them in <code>assets</code> directly.
+    </p>
+    <p>If you want to mod the game's sprites, download the editor bundle, open the sprite editor, open the official sprite workspace as a starting point if you don't have a saved one already, and make changes to the game's sprites which you can then export to <code>custom_assets</code> or <code>assets</code>. However, sprite-modded games generally won't keep up well with game updates (at least ones that change sprite assets that you also modded) without a complex and convoluted process. It's easier to just treat a sprite mod as a branching point for a new version of your game that doesn't require code changes/repo forking (and if you do want to clone the repo, it might be better to just do that, especially if you want other behavioral changes too). If you only change spritesheet images and not sprites, you could keep playing with people without your mod on the same base game version, but game updates might require a lot of work on your end to refresh your mod to not break.</p>
+    <p>To keep a sprite mod working after a game update (at least one that changes assets), you have to:</p>
+    <ol>
+      <li><strong>Keep the original.</strong> Before you start modding, keep an untouched copy of the official sprite workspace from the editor bundle you started from. Without it, you can't tell later which differences are yours and which came from an update. Version control (i.e. git) makes this and the next steps much easier.</li>
+      <li><strong>Get the new official workspace.</strong> When the game updates, download the editor bundle for the new version and take its official sprite workspace. An older bundle won't match the updated game.</li>
+      <li><strong>Find what the update changed.</strong> Compare the old and new official workspaces: added, removed and renamed sprites, changed sprite JSONs, and changed or resized spritesheet images.</li>
+      <li><strong>Redo your mod on top of the new workspace.</strong> Copy your changes into the new official workspace one by one. Every image the update touched needs your edits made again by hand, and any JSON you changed has to be merged with the update's changes to it.</li>
+      <li><strong>Export again</strong> to <code>custom_assets</code> with the new editor. Exports from older versions may no longer load, and old sprite JSONs left in <code>custom_assets</code> replace the game's updated ones, which breaks online play. Until you do, sprites the update added are drawn from your old spritesheet images, so they show the wrong pictures, with no error.</li>
+      <li><strong>Test it.</strong> Check your sprites in a match. If you only changed images, also check you can still join an online match with someone without your mod: that only works if your sprite JSONs exactly match the new version's.</li>
+    </ol>
+    <p>Modding the "char" sprites/spritesheet is also its own can of worms, since you can break skins. It's better to just follow the steps to create your own skin above, unless you want to quickly mess around.</p>
+
+    <h3 id="forking">Forking the repo</h3>
+    <p>The game is open-source so this is the final and most powerful but most complex option. This guide doesn't cover the repo steps since it's a user-facing guide, but the <a data-github="">GitHub repo</a> explains how to get started running the code locally.</p>
+    <p>A developer of a fork may choose to change the "AppId" of their mod, which keeps it from connecting to the original game's matches or loading its replays. Each fork can then have its own version history and stream of updates. Consult your fork developer for exact details on using other game variants at the same time on one machine.</p>
+    <p>One thing to always remember - a fork can change everything however it wants, meaning for some forks, much of this guide itself and other pages in it, could be moot, so consult your fork developer for updated guidance.</p>
+    <p><em>NOTE: when I say "fork", I don't necessarily mean literally using GitHub's fork feature. I mean broadly just copying the repo and working off your own Git history. Keep in mind that a public fork carries the same DMCA risk as this project.</em></p>
+  </section>
+
+  <section class="panel prose" id="fork-ideas">
+    <h2><span class="gem"></span>Fork Ideas<span class="gem"></span></h2>
+    <p>Some ideas for what a fork could add, for anyone looking for a starting point. None of these are planned for the original game. (Not comprehensive by any means, use your imagination!)</p>
+    <ul>
+      <li><strong>Respawn and deathmatch modes</strong>, like a team rumble where players respawn and the team with the most kills wins. The game can already respawn players (i.e. the Respawn if Bots Remain setting), so a fork could build on that.</li>
+      <li><strong>Achievements.</strong> You can get really creative with absurd situations you'd have to trigger.</li>
+      <li><strong>New items</strong>, i.e. ones from Ocarina of Time. Deku Nuts, Deku Sticks and Lens of Truth, just to throw a few ideas.</li>
+      <li><strong>Rollback netcode in Gladiator only.</strong> The game uses delay-based netcode, since rollback is a poor fit for a full Battle Royale match (see the <a href="faq.html#rollback">FAQ</a>). A small arena with a few players is much closer to what rollback is made for, and would make online duels feel more responsive, though it'd still be a complex rearchitecture of the code. It could even be a Gladiator-only fork.</li>
+      <li><strong>Rewinding replays.</strong> Replays currently only play forward (see the <a href="faq.html#replay-rewind">FAQ</a>). Limited rewinding could work without saving the match mid-way, by running several copies of the replay at staggered points in time and swapping between them, though this would also be complex.</li>
+      <li><strong>Competitive balance mods. </strong>These can eschew game accuracy or simple/elegant rules as much as you want for the sake of competitive balance and more skill expression. A real-time balance config may also help for live playtesting.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer></footer>
+
+</body>
+</html>

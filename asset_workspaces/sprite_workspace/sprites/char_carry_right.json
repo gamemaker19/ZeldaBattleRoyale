@@ -1,0 +1,31 @@
+{
+  "spritesheetName": "char.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 446,
+        "y1": 83,
+        "x2": 463,
+        "y2": 107
+      },
+      "duration": 4,
+      "offset": {
+        "x": -1,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": [
+        {
+          "tags": "bush",
+          "x": 0,
+          "y": -15
+        }
+      ]
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "once"
+}

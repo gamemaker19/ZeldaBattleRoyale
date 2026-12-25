@@ -1,0 +1,25 @@
+{
+  "spritesheetName": "menu.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 251,
+        "y1": 194,
+        "x2": 259,
+        "y2": 203
+      },
+      "duration": 4,
+      "offset": {
+        "x": 1,
+        "y": 1
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "topleft",
+  "wrapMode": "once"
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../styles.css">
+<script src="../site.js" defer></script>
+<link rel="shortcut icon" href="../icon.png" />
+<title>Medallions - The Legend of Zelda: Battle Royale</title>
+</head>
+<body>
+
+<header id="hero"></header>
+
+<main id="content">
+
+  <section class="panel prose">
+    <h2><span class="gem"></span>Medallions<span class="gem"></span></h2>
+    <p>Ancient medallions that hold mighty spells. Raise your sword to the sky and unleash their power on everyone around you.</p>
+
+    <h3>How medallions work</h3>
+    <ul>
+      <li>Select a medallion and press [Z] to cast its spell. You need a <a href="swords.html">sword</a> to cast.</li>
+      <li>Every cast costs a quarter of a full magic meter, so a full meter is good for four casts. Refill it with magic jars or a <a href="potions.html#green_potion">Green Potion</a>.</li>
+      <li>Each spell hits every foe within a large circle around you, shown by a colored ring while you cast. Teammates are safe.</li>
+      <li>Hits don't make you flinch while you cast, so a foe can't interrupt the spell, though they can still damage you. You can still be stunned, frozen, and transformed, too.</li>
+      <li>You can't move until the spell ends, so you're committed once you start.</li>
+    </ul>
+
+    <table class="keys">
+      <caption>What each spell does to foes in range</caption>
+      <tr><th>Medallion</th><th>Effect</th><th>Damage</th></tr>
+      <tr><td>Ether</td><td>Freezes</td><td>&ndash;</td></tr>
+      <tr><td>Quake</td><td>Stuns and transforms</td><td>&ndash;</td></tr>
+      <tr><td>Bombos</td><td>Explodes and sets on fire</td><td>2 per blast</td></tr>
+    </table>
+
+    <div class="item-variant" id="ether">
+      <div class="variant-title">
+        <span class="item-icon" style="--i: 35"></span>
+        <h3>Ether</h3>
+      </div>
+      <dl class="item-stats" data-rarity="Rare" data-damage="0 (freeze)" data-magic="&frac14; meter per cast"></dl>
+      <p>
+        Calls down lightning, then sends a ring of icy orbs spinning out from you, freezing every foe they touch for up to 10 seconds, twice as long
+        as the <a href="ice_rod.html">Ice Rod</a>. Frozen foes are helpless, and only weapons like a <a href="hammer.html">hammer</a>, <a href="bombs.html">bombs</a>
+        or rolling or <a href="pegasus_boots.html">dashing</a> into them can shatter the ice for damage. While you're flashing with its power, attacks bounce off you from every direction, and it puts you out if
+        you're on fire. <a href="magic_powder.html">Magic Powder</a> sprinkled on an Ether lying on the ground turns it into a Quake.
+      </p>
+    </div>
+
+    <div class="item-variant" id="quake">
+      <div class="variant-title">
+        <span class="item-icon" style="--i: 36"></span>
+        <h3>Quake</h3>
+      </div>
+      <dl class="item-stats" data-rarity="Rare" data-damage="0 (stun, transform)" data-magic="&frac14; meter per cast"></dl>
+      <p>
+        You leap up and slam your sword into the ground, shaking the earth. Every foe in range is stunned and transformed into a helpless form, unable to attack or
+        use most items. The effect is strongest up close, lasting up to 2 seconds of stun and 8 seconds transformed. At the edge of the circle the stun is
+        halved and the transformation lasts under a second. You can't be hit while you're jumping up in the air. <a href="magic_powder.html">Magic Powder</a> sprinkled on a Quake lying on the ground turns it into an Ether.
+      </p>
+    </div>
+
+    <div class="item-variant" id="bombos">
+      <div class="variant-title">
+        <span class="item-icon" style="--i: 37"></span>
+        <h3>Bombos</h3>
+      </div>
+      <dl class="item-stats" data-rarity="Very rare" data-damage="2 (blast), 1 (burn)" data-magic="&frac14; meter per cast"></dl>
+      <p>
+        The most destructive medallion. A barrage of explosions erupts around you, starting close and spreading out to the edge of the circle over
+        about a second. Each blast does 2 hearts of damage and sets its victim on fire, so getting caught in several is deadly.
+      </p>
+    </div>
+
+    <h3>Strategy</h3>
+    <p>Medallions are powerful spells, but it's important not to treat them as guaranteed screen nukes like in LTTP. Other players can easily move out of the effect radius due to slow cast times and clear indicators, so this is more of a zoning and get-off-me tool, unless you can catch someone in the final shrinking Twilight or a tight, cramped area, where it can shine more. Even then, you're generally vulnerable when casting, so cast only if you have health or armor to spare a couple hits as you're vulnerable during the setup. Better yet, have a bottled fairy as insurance, or use the <a href="cane_of_bryana.html">Cane of Bryana</a> to become invulnerable during the cast.</p>
+    <p>Other tips:</p>
+    <ul>
+      <li>Cast into a crowd. A medallion hits everyone in range at once, so it's at its best in the middle of a brawl when foes are distracted fighting.</li>
+      <li>Follow up a freeze or a quake. Frozen foes can be shattered with weapons like a hammer, bombs or rolling into them, and transformed and stunned foes are easy targets for your sword.</li>
+      <li>Save enough magic for a cast. A medallion with an empty magic meter is dead weight. Carry green or blue potions to refill your magic if you run out.</li>
+      <li>Stun enemies or place a Somaria block in their way to buy time as you cast.</li>
+      <li>In team modes, have teammates cover you as you cast. They can also stun enemies to avoid them running from the spell's radius.</li>
+    </ul>
+
+    <h3>Checks and counters</h3>
+    <ul>
+      <li>When you see a foe raise their sword and the glowing circle appear, run outside the circle to avoid the effects.</li>
+      <li>Stun, freeze or transform a caster to interrupt the spell.</li>
+      <li>Use the <a href="cane_of_bryana.html">Cane of Bryana</a> to avoid the effects of the spell. Then you can close in and swing your melee weapon to finish them while they're rooted. This won't work for Ether however which grants invulnerability once the caster absorbs the lightning strike.</li>
+      <li>Since the caster is rooted in place for the whole spell, ranged attacks like <a href="bows.html">arrows</a> can punish them from outside the circle.</li>
+      <li>Swing your sword, roll, or touch water to put out fire, such as that from the Bombos, to avoid its afterburn finishing you off.</li>
+      <li>In team modes, have allies use the Lamp or Fire Rod on you if you get frozen from Ether to thaw you out. Otherwise you'll be helpless for 10 seconds.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer></footer>
+
+</body>
+</html>

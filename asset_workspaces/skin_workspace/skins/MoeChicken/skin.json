@@ -1,0 +1,14 @@
+{
+  "name": "MoeChicken",
+  "author": "MoeChicken",
+  "file": "moechicken.1.zspr",
+  "version": 1,
+  "vtversion": "31.1",
+  "tags": [
+    "Personality",
+    "Animal"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Penguin Link",
+  "shortName": "Penguin",
+  "author": "Fish_waffle64",
+  "file": "penguinlink.2.zspr",
+  "version": 2,
+  "vtversion": "28",
+  "tags": [
+    "Link",
+    "Animal"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

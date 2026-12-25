@@ -1,0 +1,69 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34622.214
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MapEditor", "MapEditor\MapEditor.csproj", "{8041C834-7387-4971-B3BA-2CCC647D883F}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SpriteEditor", "SpriteEditor\SpriteEditor.csproj", "{A17A7A76-161D-484D-A648-87CE2C56459D}"
+EndProject
+Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "Editor", "Editor\Editor.shproj", "{2A5352A5-0C6A-4C1A-8076-84807FFDE5D9}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Shared", "..\Shared\Shared.csproj", "{C84AE58C-0BCF-4EDE-BFE6-9DD7FF4F3588}"
+EndProject
+Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "Pathfinding", "..\Pathfinding\Pathfinding.shproj", "{34F0E530-6A32-451B-8FF8-95BEB2034626}"
+EndProject
+Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "SkinConversion", "..\SkinConversion\SkinConversion.shproj", "{F805B22E-98F8-46E5-BF3D-B7B6300A7A21}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MapEditorTests", "MapEditorTests\MapEditorTests.csproj", "{61ED934C-24EB-4B31-96B7-A2BA1E1CAA87}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SpriteEditorTests", "SpriteEditorTests\SpriteEditorTests.csproj", "{3E749D72-FB81-4749-BD60-D4D766A8E4C4}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{5FADDAA2-4AC2-42E6-8D05-0781791471FC}"
+	ProjectSection(SolutionItems) = preProject
+		readme.md = readme.md
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C84AE58C-0BCF-4EDE-BFE6-9DD7FF4F3588}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C84AE58C-0BCF-4EDE-BFE6-9DD7FF4F3588}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C84AE58C-0BCF-4EDE-BFE6-9DD7FF4F3588}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C84AE58C-0BCF-4EDE-BFE6-9DD7FF4F3588}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8041C834-7387-4971-B3BA-2CCC647D883F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8041C834-7387-4971-B3BA-2CCC647D883F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8041C834-7387-4971-B3BA-2CCC647D883F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8041C834-7387-4971-B3BA-2CCC647D883F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A17A7A76-161D-484D-A648-87CE2C56459D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A17A7A76-161D-484D-A648-87CE2C56459D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A17A7A76-161D-484D-A648-87CE2C56459D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A17A7A76-161D-484D-A648-87CE2C56459D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{61ED934C-24EB-4B31-96B7-A2BA1E1CAA87}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{61ED934C-24EB-4B31-96B7-A2BA1E1CAA87}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{61ED934C-24EB-4B31-96B7-A2BA1E1CAA87}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{61ED934C-24EB-4B31-96B7-A2BA1E1CAA87}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3E749D72-FB81-4749-BD60-D4D766A8E4C4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3E749D72-FB81-4749-BD60-D4D766A8E4C4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3E749D72-FB81-4749-BD60-D4D766A8E4C4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3E749D72-FB81-4749-BD60-D4D766A8E4C4}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A36EACBA-1581-4778-AA1F-1ABF928631CC}
+	EndGlobalSection
+	GlobalSection(SharedMSBuildProjectFiles) = preSolution
+		Editor\Editor.projitems*{2a5352a5-0c6a-4c1a-8076-84807ffde5d9}*SharedItemsImports = 13
+		..\Pathfinding\Pathfinding.projitems*{34f0e530-6a32-451b-8ff8-95beb2034626}*SharedItemsImports = 13
+		..\Pathfinding\Pathfinding.projitems*{8041c834-7387-4971-b3ba-2ccc647d883f}*SharedItemsImports = 5
+		Editor\Editor.projitems*{8041c834-7387-4971-b3ba-2ccc647d883f}*SharedItemsImports = 5
+		Editor\Editor.projitems*{a17a7a76-161d-484d-a648-87ce2c56459d}*SharedItemsImports = 5
+		..\SkinConversion\SkinConversion.projitems*{f805b22e-98f8-46e5-bf3d-b7b6300a7a21}*SharedItemsImports = 13
+		..\SkinConversion\SkinConversion.projitems*{a17a7a76-161d-484d-a648-87ce2c56459d}*SharedItemsImports = 5
+	EndGlobalSection
+EndGlobal

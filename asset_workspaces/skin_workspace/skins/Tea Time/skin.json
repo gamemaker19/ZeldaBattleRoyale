@@ -1,0 +1,14 @@
+{
+  "name": "Tea Time",
+  "author": "SirCzah",
+  "file": "teatime.1.zspr",
+  "version": 1,
+  "vtversion": "30",
+  "tags": [
+    "Personality",
+    "Streamer"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

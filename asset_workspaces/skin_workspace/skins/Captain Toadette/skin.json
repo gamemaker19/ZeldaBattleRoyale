@@ -1,0 +1,15 @@
+{
+  "name": "Captain Toadette",
+  "shortName": "Toadette",
+  "author": "Devan2002",
+  "file": "toadette_captain.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "Female",
+    "Mario"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

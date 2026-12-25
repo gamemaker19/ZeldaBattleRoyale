@@ -1,0 +1,16 @@
+{
+  "name": "Baby Metroid",
+  "shortName": "Metroid",
+  "author": "Jam",
+  "file": "metroid.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.5",
+  "tags": [
+    "Metroid",
+    "Alien"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

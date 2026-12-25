@@ -1,0 +1,16 @@
+{
+  "name": "Matthias",
+  "author": "Marcus Bolduc",
+  "file": "matthias.1.zspr",
+  "version": 1,
+  "vtversion": "31",
+  "tags": [
+    "Redwall",
+    "Male",
+    "Cartoon",
+    "Book"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

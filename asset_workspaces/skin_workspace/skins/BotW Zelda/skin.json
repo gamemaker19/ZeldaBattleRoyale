@@ -1,0 +1,14 @@
+{
+  "name": "BotW Zelda",
+  "author": "Roo",
+  "file": "botw-zelda.1.zspr",
+  "version": 2,
+  "vtversion": "31.0.5",
+  "tags": [
+    "Legend of Zelda",
+    "Female"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

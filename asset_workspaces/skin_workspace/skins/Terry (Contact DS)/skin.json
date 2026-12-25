@@ -1,0 +1,15 @@
+{
+  "name": "Terry (Contact DS)",
+  "shortName": "Terry",
+  "author": "CD-Mestay",
+  "file": "terry.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.8",
+  "tags": [
+    "Male",
+    "Contact DS"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

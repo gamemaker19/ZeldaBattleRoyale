@@ -1,0 +1,71 @@
+{
+  "spritesheetName": "char.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 37,
+        "y1": 56,
+        "x2": 53,
+        "y2": 80
+      },
+      "duration": 60,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": -5,
+            "y": -1
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 161,
+            "y1": 242,
+            "x2": 171,
+            "y2": 251
+          },
+          "tags": "heartPiece",
+          "zIndex": 0
+        },
+        {
+          "pos": {
+            "x": -5,
+            "y": 0
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 173,
+            "y1": 243,
+            "x2": 183,
+            "y2": 249
+          },
+          "tags": "fish",
+          "zIndex": 0
+        },
+        {
+          "pos": {
+            "x": -5,
+            "y": 0
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 185,
+            "y1": 243,
+            "x2": 195,
+            "y2": 249
+          },
+          "tags": "cookedFish",
+          "zIndex": 0
+        }
+      ],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "once"
+}

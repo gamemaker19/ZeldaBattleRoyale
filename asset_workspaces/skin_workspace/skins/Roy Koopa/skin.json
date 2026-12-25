@@ -1,0 +1,15 @@
+{
+  "name": "Roy Koopa",
+  "author": "Achy",
+  "file": "roykoopa.1.zspr",
+  "version": 1,
+  "vtversion": "26",
+  "tags": [
+    "Male",
+    "Mario"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

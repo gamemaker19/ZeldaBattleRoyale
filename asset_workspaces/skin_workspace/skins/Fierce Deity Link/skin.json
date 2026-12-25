@@ -1,0 +1,16 @@
+{
+  "name": "Fierce Deity Link",
+  "shortName": "Deity Link",
+  "author": "Jeffreygriggs2",
+  "file": "fierce-deity-link.3.zspr",
+  "version": 3,
+  "vtversion": "31.0.5",
+  "tags": [
+    "Link",
+    "Legend of Zelda",
+    "Male"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

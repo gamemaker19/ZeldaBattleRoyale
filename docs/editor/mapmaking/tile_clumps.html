@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tile Clumps</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-root="../" data-page="tile_clumps">
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main>
+    <div class="content">
+      <h1>Tile Clumps</h1>
+      <p class="lead">A tile clump is a block of tiles the game treats as one object: a bush, pot, rock, sign, chest, door, bed, tree, cracked wall and so on.</p>
+      <p>You define a clump once. Wherever those exact tiles appear together in a map section's base layer, the game finds them and makes them work as that object, so you place bushes and chests by painting their tiles.</p>
+      <p>The quickest way to get clumps is to <a href="../map_editor.html#starting-point">start from an existing map</a>, which has them all set up. The light world map is also the best reference for how each kind is made. Clumps are usually laid out together in a scratch section.</p>
+
+      <h2 id="making">Making a clump</h2>
+      <p>Most objects need two clumps: how it looks normally, and what's left once it's lifted, broken or opened. For a bush:</p>
+      <ol>
+        <li>Lay out the bush's tiles in a scratch section, and next to them the same size block of what's left behind, i.e. the bare ground under it.</li>
+        <li>In Edit Tile Data mode, set the tiles' collision hitboxes. For a door, the closed tiles are solid and the open ones aren't.</li>
+        <li>Select the bush's tiles and press <kbd>T</kbd> (or Add in the Tile Clumps tab). Name the clump <code>Bush</code>.</li>
+        <li>Do the same for the tiles left behind, and name that clump <code>BushBase</code>.</li>
+        <li>Select the <code>Bush</code> clump again, set Transform Tile Clump Names to <code>BushBase</code>, and set its <a href="#properties">properties</a>.</li>
+      </ol>
+      <p>To see where clumps are on a map, turn on Show: Tile Clumps.</p>
+      <div class="warning">
+        <p>A clump and what it turns into must have the same number of rows and columns, or the game can crash when it changes.</p>
+      </div>
+
+      <h2 id="names">Names decide what a clump does</h2>
+      <p>The game works out what a clump is from <strong>the start of its name</strong>. Uppercase and lowercase matter. You can add anything after that to tell clumps apart, i.e. <code>Bush2</code> or <code>DoorCastle</code>.</p>
+      <table>
+        <tr><th>Name starts with</th><th>What it does</th><th>Turns into</th></tr>
+        <tr><td><code>Bush</code></td><td>Can be cut, lifted, burned and hidden in.</td><td>Its name plus <code>Base</code>, i.e. <code>Bush2Base</code></td></tr>
+        <tr><td><code>Grass</code></td><td>Tall grass that can be cut and burned. For players to wade through it, tag its tiles <code>tallgrass</code> too (see <a href="../map_editor.html#tile-tags">Tile Tags</a>).</td><td>Its name plus <code>Base</code></td></tr>
+        <tr><td><code>Pot</code></td><td>Can be lifted, or smashed with the Hammer.</td><td>Its name plus <code>Base</code>, unless you set another</td></tr>
+        <tr><td><code>Sign</code></td><td>Can be read from below, and lifted from other sides. Shows a random tip, including the map's own from <a href="../map_editor.html#properties">Map Properties</a>.</td><td>Its name plus <code>Base</code>, unless you set another</td></tr>
+        <tr><td><code>Rock</code>, with <code>Gray</code> in the name</td><td>Can be lifted with the Power Glove or Titan's Mitt, i.e. <code>RockGraySmall</code>.</td><td>Its name plus <code>Base</code>, unless you set another</td></tr>
+        <tr><td><code>Rock</code>, with <code>Black</code> in the name</td><td>Can only be lifted with the Titan's Mitt, i.e. <code>RockBlackBig</code>.</td><td>Its name plus <code>Base</code>, unless you set another</td></tr>
+        <tr><td><code>RockPile</code></td><td>Breaks when a player dashes into it.</td><td>Whatever you set, i.e. <code>RockBigBase</code> (not a name starting with <code>RockPile</code>)</td></tr>
+        <tr><td><code>ChestSmall</code>, <code>ChestBig</code></td><td>A chest with a random item.</td><td>Its name plus <code>Open</code>, unless you set another</td></tr>
+        <tr><td><code>Door</code></td><td>Opens when a player walks into it.</td><td>Its name plus <code>Open</code>, unless you set another</td></tr>
+        <tr><td><code>CW</code></td><td>A cracked wall, opened by bombs, i.e. <code>CWCaveEntrance</code>.</td><td>Its name plus <code>Open</code>, unless you set another</td></tr>
+        <tr><td><code>SCW</code></td><td>A cracked wall only super bombs open.</td><td>Its name plus <code>Open</code>, unless you set another</td></tr>
+        <tr><td><code>Stake</code></td><td>A post the Hammer pounds down.</td><td>Whatever you set, i.e. <code>StakeDown</code></td></tr>
+        <tr><td><code>Bed</code></td><td>Can be slept in to heal.</td><td>Whatever you set, i.e. <code>BedUsed</code></td></tr>
+        <tr><td><code>Tree</code></td><td>Dashing or rolling into it can shake something out. Put <code>NoApple</code> or <code>NoBee</code> in the name to turn those off, i.e. <code>TreeNoAppleNoBee</code>.</td><td>Nothing</td></tr>
+      </table>
+      <ul>
+        <li>For names in the table that turn into something plus <code>Open</code>, a number at the end is dropped first, so <code>ChestSmall2</code> also turns into <code>ChestSmallOpen</code>. If a variant needs its own open version, set it in Transform Tile Clump Names, i.e. <code>ChestSmall2Open</code>.</li>
+        <li>For bushes and grass, the name always decides, even if you set Transform Tile Clump Names to something else.</li>
+        <li>Clumps that are left behind must end in <code>Base</code>, <code>Open</code>, <code>Down</code> or <code>Used</code> like the examples, or the game thinks they're the object itself.</li>
+        <li>Any other name does nothing on its own, but another clump can still turn into it, i.e. <code>GroundEntrance</code> below.</li>
+      </ul>
+
+      <h2 id="entrances">Hiding an entrance</h2>
+      <p>A rock, bush or rock pile can hide a cave entrance. Give it two names in Transform Tile Clump Names, separated by a comma: what's normally left behind, then what to show if there's an <code>Entrance</code> instance under it.</p>
+      <p>For example, <code>RockGrayBig</code> set to <code>RockBigBase,GroundEntrance</code> leaves bare ground, or stairs into the ground if you placed an Entrance there. The second clump needs to be the same size too.</p>
+
+      <h2 id="properties">Properties</h2>
+      <p>Properties set how an object looks and acts once it's lifted or broken. Put each on its own line, with no spaces around the <code>=</code>:</p>
+<pre><code>liftsprite=rock_gray_big
+breaksprite=stone_break
+damager=rockBigGray
+heavy=true</code></pre>
+      <table>
+        <tr><th>Property</th><th>What it does</th></tr>
+        <tr><td><code>liftsprite</code></td><td>The sprite shown while it's carried and thrown. Set it on anything that can be lifted, or it's invisible in the player's hands.</td></tr>
+        <tr><td><code>breaksprite</code></td><td>The sprite played when it breaks. Bushes and grass use <code>grass_break</code> if you don't set one.</td></tr>
+        <tr><td><code>damager</code></td><td>What it counts as when thrown at someone, which sets its damage: <code>bush</code>, <code>pot</code>, <code>sign</code>, <code>rockSmallGray</code>, <code>rockBigGray</code>, <code>rockSmallBlack</code> or <code>rockBigBlack</code>. Set it on anything that can be lifted. Must be spelled exactly like this.</td></tr>
+        <tr><td><code>heavy</code></td><td><code>true</code> for big rocks, which are slower to lift.</td></tr>
+      </table>
+      <p>Exporting the map checks these for typos, except for sprite names. Both sprites can be the game's or your map's own. See <a href="map_sprites.html">Map Sprites</a>.</p>
+
+      <h2 id="above-layer">Doorways players walk under</h2>
+      <p>When a wall opens into a passage, its top should usually draw over players walking through. Mark those cells with a subsection:</p>
+      <ol>
+        <li>Select the whole clump.</li>
+        <li>Select just the cells that should draw over players.</li>
+        <li>Press <strong>Add From Sel. Cells</strong> next to Subsections, and keep the name <code>AboveLayer</code>.</li>
+      </ol>
+      <p>When the clump changes, the new tiles in those cells also go in the layer above. It needs to be set on the clump that opens (i.e. <code>CWCaveEntrance</code>), and the section needs a layer above the base layer.</p>
+
+      <h2 id="recolors">Making recolored copies</h2>
+      <p>If your scratch section has the same objects again in other colors, laid out the same way a fixed number of rows away, the <code>dtc</code> script makes their clumps for you. Select the original clumps and run <code>dtc</code> with the number of rows, i.e. <code>dtc 10</code>. It copies their settings and numbers the names, so select the clumps they turn into as well.</p>
+
+      <h2 id="tips">Tips</h2>
+      <ul>
+        <li><strong>Don't reuse a clump's tiles for something else.</strong> Bots tell what they can walk through or clear by single tiles, so a bush tile used as part of a wall confuses them. Use a <a href="../map_editor.html#tile-variants">tile variant</a> for the other spot.</li>
+        <li><strong>Re-run the scripts bots and drop zones need</strong> after placing or moving clumps. See the <a href="exporting_and_sharing.html#checklist">export checklist</a>.</li>
+        <li><strong>Clean up clumps you don't use</strong> with the scripts in <a href="tile_cleanup.html">Tileset Cleanup</a>.</li>
+      </ul>
+
+      <h2 id="troubleshooting">My clump doesn't work</h2>
+      <ul>
+        <li>Its tiles must match exactly, including tile variants. If Show: Tile Clumps doesn't highlight it on the map, one of its tiles is different.</li>
+        <li>It must be entirely in the section's base layer.</li>
+        <li>Check the start of its name, including uppercase and lowercase.</li>
+        <li>If it breaks or opens but looks the same after, the clump it turns into doesn't exist or has a different name.</li>
+      </ul>
+    </div>
+  </main>
+</div>
+<script src="../nav.js"></script>
+</body>
+</html>

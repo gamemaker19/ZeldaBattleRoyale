@@ -1,0 +1,25 @@
+{
+  "spritesheetName": "crystal_grow.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 149,
+        "y1": 199,
+        "x2": 169,
+        "y2": 238
+      },
+      "duration": 10000,
+      "offset": {
+        "x": 10,
+        "y": -10
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "loop"
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tileset Cleanup</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-root="../" data-page="tile_cleanup">
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main>
+    <div class="content">
+      <h1>Tileset Cleanup</h1>
+      <p class="lead">As a map's tileset grows, it builds up clutter: tiles nothing uses any more, plus tile clumps, tile animations and other references to them.</p>
+      <p>Cleanup isn't automatic, to avoid surprises. Prune your tileset now and then with the scripts below.</p>
+      <div class="warning">
+        <p>Save and back up your workspace (i.e. commit it, if you use git) before running these. <code>ru</code> and <code>sh</code> save to disk immediately, can't be undone, and clear your undo history.</p>
+      </div>
+
+      <h2 id="scripts">Cleanup scripts</h2>
+
+      <h3 id="ru"><code>ru</code>: remove unused tiles</h3>
+      <p>Removes tiles that no section uses, and fixes any references to them left in tile clumps, tile animations and "tile above" fields. This is the main catch-all cleanup: it shrinks the exported tileset and improves performance.</p>
+
+      <h3 id="ruc"><code>ruc</code>: report unused clumps and animations</h3>
+      <p>Lists tile clumps and tile animations that aren't laid out in any section, plus ones that only appear in scratch sections. A clump that another placed clump turns into (i.e. a broken bush) counts as placed.</p>
+
+      <h3 id="rcl-ran"><code>rcl</code> / <code>ran</code>: remove unused clumps / animations</h3>
+      <p>Removes the tile clumps (<code>rcl</code>) or tile animations (<code>ran</code>) that <code>ruc</code> lists as not in any section. Asks for confirmation first, and can be undone.</p>
+      <p>Scratch sections count as laid out, so to keep a clump or animation you aren't using on the map yet, lay it out in a scratch section. Run <code>ru</code> afterwards to remove any tiles that became unused.</p>
+
+      <h3 id="sh"><code>sh</code>: renumber tile ids</h3>
+      <p>Renumbers tile ids so there are no gaps, updating every reference. This isn't required; it just keeps tile ids smaller and tidier.</p>
+    </div>
+  </main>
+</div>
+<script src="../nav.js"></script>
+</body>
+</html>

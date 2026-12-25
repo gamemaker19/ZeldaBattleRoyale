@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Map Music</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-root="../" data-page="music">
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main>
+    <div class="content">
+      <h1>Map Music</h1>
+      <p class="lead">Each map section plays one track, and zones can change it in parts of a section. Use the game's tracks, your own, or both.</p>
+
+      <h2 id="section-music">Setting a section's music</h2>
+      <p>Select the section, press <strong>Section Properties</strong>, and set <strong>Music Key</strong> to a track's name, i.e. <code>cave</code>. Leave it blank for no music.</p>
+      <p>The game's tracks are the files in its <code>assets/music</code> folder. A track's name is the part of the file name before the first dot, so <code>overworld.6,982.ogg</code> is <code>overworld</code>.</p>
+      <p>To play a track quieter in one place, add a dot and a volume in percent to the key, i.e. <code>kakariko.50</code> for half volume.</p>
+
+      <h2 id="custom-music">Adding your own music</h2>
+      <ol>
+        <li>Make a <code>music</code> folder in your map workspace, next to <code>map.json</code>, if there isn't one.</li>
+        <li>Put your track directly in it (not in a subfolder), i.e. <code>music/goron_city.ogg</code>. Use Ogg Vorbis. Some converters and downloads put Opus audio in an <code>.ogg</code> file instead, which the game can't play.</li>
+        <li>Set the section's Music Key to the track's name, without the extension: <code>goron_city</code>. Uppercase and lowercase must match.</li>
+        <li>Save, then <a href="exporting_and_sharing.html#export-map">export the map</a>. The game plays the exported copy, so export again whenever you add or change a track.</li>
+        <li>Restart the game.</li>
+      </ol>
+      <p>A track with the same name as one of the game's replaces it on your map only, wherever a section or music zone uses that name.</p>
+
+      <h3 id="loops-and-volume">Loop points and volume</h3>
+      <p>Music loops from start to end by default. To skip an intro when looping, or change the volume, add it to the file name, separated by dots:</p>
+<pre><code>name.LOOPSTART.LOOPEND.vVOLUME.ogg</code></pre>
+      <ul>
+        <li><strong><code>LOOPSTART</code></strong> and <strong><code>LOOPEND</code></strong> are in seconds, with a comma instead of a decimal point. Leave out <code>LOOPEND</code> to loop at the end of the file.</li>
+        <li><strong><code>vVOLUME</code></strong> is the volume in percent. Music can't be made louder than the file itself, so raise a quiet track's volume in an audio editor.</li>
+      </ul>
+      <p>For example, <code>goron_city.4,5.62,25.v80.ogg</code> plays from the start, loops from 62.25 seconds back to 4.5, and plays at 80% volume. All of these are optional, and the Music Key is still just <code>goron_city</code>.</p>
+
+      <h2 id="music-zones">Changing music within a section</h2>
+      <p>Use a <code>MusicChange</code> zone for areas of a section with their own music, like a village in the overworld:</p>
+      <ol>
+        <li>In Edit Entities mode, select the tiles the zone should cover.</li>
+        <li>Pick <code>MusicChange</code> under Zone Types and press <strong>Add to Selected Cells</strong>.</li>
+        <li>The new zone is already selected. Set its name to the track's name, the same as you would a Music Key.</li>
+      </ol>
+      <p>The zone's music plays while a player is inside it, and the section's own music everywhere else. Cover an area that isn't a rectangle with several zones of the same name.</p>
+
+      <h2 id="troubleshooting">My music doesn't play</h2>
+      <p>A name that doesn't match any track plays nothing, with no error. If a section is silent, check that:</p>
+      <ul>
+        <li>You exported the map after adding the track, and restarted the game. The exported map's folder should have a <code>music</code> folder with your track in it.</li>
+        <li>You exported to the map folder the game loads, i.e. <code>custom_assets/maps/mymap</code>.</li>
+        <li>The Music Key, or zone name, matches the file name up to its first dot.</li>
+        <li>The player isn't in a <code>MusicChange</code> zone, which overrides the section's music.</li>
+        <li>Music isn't turned down in the game's options.</li>
+      </ul>
+    </div>
+  </main>
+</div>
+<script src="../nav.js"></script>
+</body>
+</html>

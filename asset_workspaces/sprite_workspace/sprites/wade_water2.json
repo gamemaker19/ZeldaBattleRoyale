@@ -1,0 +1,73 @@
+{
+  "spritesheetName": "tile_clump_sprites/wade_water2.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 2,
+        "y1": 2,
+        "x2": 18,
+        "y2": 10
+      },
+      "duration": 10,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 20,
+        "y1": 2,
+        "x2": 36,
+        "y2": 10
+      },
+      "duration": 10,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 38,
+        "y1": 2,
+        "x2": 54,
+        "y2": 10
+      },
+      "duration": 10,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 56,
+        "y1": 2,
+        "x2": 72,
+        "y2": 10
+      },
+      "duration": 10,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "loop"
+}

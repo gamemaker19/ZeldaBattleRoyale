@@ -1,0 +1,14 @@
+{
+  "name": "Ness",
+  "author": "Lantis",
+  "file": "ness.2.zspr",
+  "version": 2,
+  "vtversion": "30",
+  "tags": [
+    "Male",
+    "Earthbound"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

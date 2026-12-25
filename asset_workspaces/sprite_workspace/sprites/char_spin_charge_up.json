@@ -1,0 +1,177 @@
+{
+  "spritesheetName": "char.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 502,
+        "y1": 83,
+        "x2": 518,
+        "y2": 107
+      },
+      "duration": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [
+        {
+          "tags": "shield1",
+          "rect": {
+            "x1": 7,
+            "y1": -4,
+            "x2": 11,
+            "y2": 6
+          }
+        },
+        {
+          "tags": "shield2",
+          "rect": {
+            "x1": 7,
+            "y1": -5,
+            "x2": 11,
+            "y2": 7
+          }
+        },
+        {
+          "tags": "shield3",
+          "rect": {
+            "x1": 7,
+            "y1": -7,
+            "x2": 11,
+            "y2": 7
+          }
+        },
+        {
+          "tags": "sword1",
+          "rect": {
+            "x1": -8,
+            "y1": -15,
+            "x2": -1,
+            "y2": -3
+          }
+        },
+        {
+          "tags": "sword2",
+          "rect": {
+            "x1": -8,
+            "y1": -17,
+            "x2": 0,
+            "y2": -3
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 7,
+            "y": -4
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 37,
+            "y1": 239,
+            "x2": 41,
+            "y2": 249
+          },
+          "tags": "shield1",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 7,
+            "y": -5
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 20,
+            "y1": 251,
+            "x2": 24,
+            "y2": 263
+          },
+          "tags": "shield2",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 7,
+            "y": -7
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 22,
+            "y1": 265,
+            "x2": 26,
+            "y2": 279
+          },
+          "tags": "shield3",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": -8,
+            "y": -15
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 184,
+            "y1": 309,
+            "x2": 191,
+            "y2": 321
+          },
+          "tags": "sword1",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": -8,
+            "y": -17
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 258,
+            "y1": 323,
+            "x2": 266,
+            "y2": 337
+          },
+          "tags": "sword2",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": -8,
+            "y": -17
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 210,
+            "y1": 346,
+            "x2": 218,
+            "y2": 360
+          },
+          "tags": "sword3",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": -8,
+            "y": -17
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 209,
+            "y1": 369,
+            "x2": 217,
+            "y2": 383
+          },
+          "tags": "sword4",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "once"
+}

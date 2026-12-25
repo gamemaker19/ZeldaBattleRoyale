@@ -1,0 +1,15 @@
+{
+  "name": "Ty the Tasmanian Tiger",
+  "shortName": "Ty",
+  "author": "Fish_waffle64",
+  "file": "ty.1.zspr",
+  "version": 1,
+  "vtversion": "31",
+  "tags": [
+    "Animal",
+    "Ty the Tasmanian Tiger"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

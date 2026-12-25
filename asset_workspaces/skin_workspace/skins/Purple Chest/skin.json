@@ -1,0 +1,15 @@
+{
+  "name": "Purple Chest",
+  "author": "Minnie Trethewey",
+  "file": "purplechest-bottle.2.zspr",
+  "version": 2,
+  "vtversion": "26",
+  "tags": [
+    "ALTTP NPC",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Piranha Plant",
+  "shortName": "Piranha",
+  "author": "lecremateur",
+  "file": "piranha_plant.1.zspr",
+  "version": 1,
+  "vtversion": "31",
+  "tags": [
+    "Mario",
+    "Villain"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

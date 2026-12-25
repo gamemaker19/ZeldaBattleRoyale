@@ -1,0 +1,15 @@
+{
+  "name": "Octorok",
+  "author": "Fire-Luigi",
+  "file": "octorok.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.10",
+  "tags": [
+    "Enemy",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

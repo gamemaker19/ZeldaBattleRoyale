@@ -1,0 +1,16 @@
+{
+  "name": "Minish Link",
+  "shortName": "MinishLink",
+  "author": "Artheau",
+  "file": "minish_link.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "Link",
+    "Male",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

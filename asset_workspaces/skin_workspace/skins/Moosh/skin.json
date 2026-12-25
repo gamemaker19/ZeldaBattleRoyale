@@ -1,0 +1,16 @@
+{
+  "name": "Moosh",
+  "author": "PlaguedOne",
+  "file": "moosh.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "Link",
+    "Male",
+    "Legend of Zelda",
+    "Animal"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

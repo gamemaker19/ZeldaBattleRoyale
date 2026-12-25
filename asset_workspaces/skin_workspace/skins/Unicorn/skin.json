@@ -1,0 +1,14 @@
+{
+  "name": "Unicorn",
+  "author": "Myric",
+  "file": "unicorn.1.zspr",
+  "version": 1,
+  "vtversion": "31.2",
+  "tags": [
+    "Animal",
+    "Unicorn"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

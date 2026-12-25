@@ -1,0 +1,13 @@
+{
+  "name": "Wackerly",
+  "author": "Wackerly",
+  "file": "wackerly.1.zspr",
+  "version": 1,
+  "vtversion": "31.2",
+  "tags": [
+    "Personality"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

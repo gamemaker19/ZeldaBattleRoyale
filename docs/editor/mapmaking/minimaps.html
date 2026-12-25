@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minimaps</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-root="../" data-page="minimaps">
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main>
+    <div class="content">
+      <h1>Minimaps</h1>
+      <p class="lead">Every map needs a <code>minimaps</code> folder in its workspace with four files: <code>minimap.png</code>, <code>minimap.json</code>, <code>minimap_small.png</code> and <code>minimap_small.json</code>.</p>
+      <p>Besides the in-game map, the big minimap is the map preview shown in the lobby. A Gladiator arena that fits on one screen has no in-game map, so there it's only the preview.</p>
+      <p>Only the <code>main</code> map section (the outdoor section players drop into) appears on the minimaps. Interiors and other sections aren't shown.</p>
+
+      <h2 id="generating">Generating them</h2>
+      <p>The quickest way is the <code>gmm</code> script. It renders the <code>main</code> section into all four files, fitted and centered with black bars, and at 2x with an <code>overrideScale</code> of 0.5 when the map is big enough to benefit (see <a href="#higher-quality">Higher quality minimaps</a>). It asks before overwriting existing files, so re-run it whenever <code>main</code> changes visibly. For clouds or other art in place of the black bars, make them by hand instead.</p>
+
+      <h2 id="steps">Setting up the images and JSON by hand</h2>
+      <ol>
+        <li>Select the <code>main</code> section and run the <code>es</code> script with all layers selected. It saves the section as a PNG to your desktop. Save it as <code>minimap.png</code> in the <code>minimaps</code> folder.</li>
+        <li>Scale it down to fit the full-screen map, which is 256x224. Keep your map's aspect ratio (don't stretch it), so its longer side fits within 256x224. Any leftover area is "negative space" that shows as black bars in-game; you can cover it with clouds or other art. Use nearest-neighbor scaling to keep the pixel art crisp, since smooth resampling looks blurry.</li>
+        <li>Set the values in <code>minimap.json</code> so its rectangle covers exactly the map, not the negative space from step 2.</li>
+        <li>Do the same for <code>minimap_small.png</code>, except the final image must be exactly 75x75 (after <code>overrideScale</code>, if used). If your map isn't square, pad the leftover space with art or it'll show as black bars. Enter the map's corners into <code>minimap_small.json</code>.</li>
+        <li>Check <a href="#ratio-rule">the ratio rule</a> for both files.</li>
+        <li>Export the map. Any minimap errors are listed and the export is stopped.</li>
+      </ol>
+      <div class="note">
+        <p>If the map fills the whole image with no padding, you can leave out <code>bottomRightX</code> / <code>bottomRightY</code> (they default to the image width/height) and <code>topLeftX</code> / <code>topLeftY</code> (they default to 0).</p>
+      </div>
+      <div class="note">
+        <p>If you copied the light or dark world minimap JSON files as a starting point, you can remove their <code>overrideScaleX</code> / <code>overrideScaleY</code> fields. They're only there because the original map images don't exactly match the 256x224 screen. For the optional higher quality approach, see <a href="#higher-quality">Higher quality minimaps</a>.</p>
+      </div>
+      <div class="note">
+        <p>An AI agent can work out the image sizes and JSON values for you quickly, given details like your <code>main</code> section's size.</p>
+      </div>
+
+      <h2 id="ratio-rule">The ratio rule (important)</h2>
+      <p>The game converts map positions to minimap positions with a single scale factor, so the map rectangle in each JSON file <strong>must have the same width/height ratio as the <code>main</code> section</strong>. Otherwise player markers and the storm would be stretched or offset on one axis.</p>
+      <ul>
+        <li><code>main</code> section size in pixels = (tile columns x 8) by (tile rows x 8)</li>
+        <li>Minimap rectangle size = (<code>bottomRightX</code> - <code>topLeftX</code>) by (<code>bottomRightY</code> - <code>topLeftY</code>), multiplied by <code>overrideScale</code></li>
+      </ul>
+      <p>The two ratios (width / height) must be within 0.1 of each other. The map editor checks this on export and won't export if either minimap fails it. The game also shows the error <code>start/end x/y do not match minimap ratio.</code> when a match starts.</p>
+      <p><strong>Example:</strong> a <code>main</code> section of 160x128 tiles is 1280x1024 pixels, a ratio of 1.25. A minimap rectangle of 250x200 (ratio 1.25) works. A square rectangle like 262x262 (ratio 1.0) doesn't.</p>
+      <p>If you copy the <code>minimaps</code> folder from another map, redo the rectangles, since they're tied to that map's <code>main</code> section size.</p>
+
+      <h2 id="files">What each file does</h2>
+
+      <h3 id="minimap-png">minimap.png</h3>
+      <p>The big full-screen map. It's shown on the battle bus screen (where players pick their drop spot) and the flute screen (where players pick where to fly to), with the storm, player markers and so on drawn on top.</p>
+      <p>It's drawn at the top left of the screen. The game screen is 256x224, so the image (after <code>overrideScale</code>) should cover roughly that area.</p>
+
+      <h3 id="minimap-json">minimap.json</h3>
+      <p>Tells the game where the actual map is inside <code>minimap.png</code>, and how to scale the image.</p>
+<pre><code>{
+  "overrideScaleX": 0.75,
+  "overrideScaleY": 0.75,
+  "topLeftX": 36,
+  "topLeftY": 20,
+  "bottomRightX": 298,
+  "bottomRightY": 282
+}</code></pre>
+      <ul>
+        <li><code>topLeftX</code> / <code>topLeftY</code> / <code>bottomRightX</code> / <code>bottomRightY</code>: the rectangle inside the image that represents the <code>main</code> section. Minimap images usually have decorative padding around the edges (borders, cliffs, clouds) that isn't part of the playable map, and this rectangle leaves it out. Values are in the image's own pixels, before scaling.</li>
+        <li><code>overrideScaleX</code> / <code>overrideScaleY</code>: scales the whole image when drawn, useful if the image is larger than the screen. Defaults to 1.</li>
+      </ul>
+
+      <h3 id="minimap-small-png">minimap_small.png</h3>
+      <p>The small minimap in the corner of the HUD during gameplay. <strong>It must be exactly 75x75 pixels after <code>overrideScale</code></strong> (i.e. 75x75 with no scale, or 150x150 at 0.5 scale). The storm and player markers are drawn on top, same as the big map.</p>
+
+      <h3 id="minimap-small-json">minimap_small.json</h3>
+      <p>Same as <code>minimap.json</code>, but for <code>minimap_small.png</code>. The same ratio rule applies, and <code>overrideScaleX</code> / <code>overrideScaleY</code> work the same way.</p>
+<pre><code>{
+  "topLeftX": 5,
+  "topLeftY": 5,
+  "bottomRightX": 68,
+  "bottomRightY": 68
+}</code></pre>
+
+      <h2 id="higher-quality">Higher quality minimaps</h2>
+      <p>With the High Fidelity option on (the default), the game draws straight to the window at its full resolution. So a minimap image made at 2x size and drawn with <code>overrideScale</code> 0.5 keeps its extra detail in larger windows, instead of being limited to 256x224.</p>
+      <p>To do this for either minimap:</p>
+      <ol>
+        <li>Make the image at 2x (or 4x, etc.) the normal size. A big minimap that would be 256x224 becomes 512x448, and the small minimap becomes 150x150.</li>
+        <li>Set <code>overrideScaleX</code> / <code>overrideScaleY</code> to the inverse (0.5 for 2x, 0.25 for 4x).</li>
+        <li>Enter <code>topLeftX</code> / <code>topLeftY</code> / <code>bottomRightX</code> / <code>bottomRightY</code> in the larger image's own pixels. The game applies the scale to them.</li>
+      </ol>
+<pre><code>{
+  "overrideScaleX": 0.5,
+  "overrideScaleY": 0.5,
+  "topLeftX": 0,
+  "topLeftY": 48,
+  "bottomRightX": 512,
+  "bottomRightY": 400
+}</code></pre>
+      <p>Things to know:</p>
+      <ul>
+        <li>Only the map image gets the extra detail. The storm and markers drawn on top are still at 256x224 resolution.</li>
+        <li>With High Fidelity off, everything is drawn at 256x224 first, so the extra detail is lost (and shrinking may drop pixels unevenly).</li>
+        <li>Window sizes that are a multiple of the image's scale look sharpest. A 2x image looks crisp at 2x and 4x window sizes, but slightly uneven at 3x.</li>
+      </ul>
+    </div>
+  </main>
+</div>
+<script src="../nav.js"></script>
+</body>
+</html>

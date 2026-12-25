@@ -1,0 +1,14 @@
+{
+  "name": "SNES Controller",
+  "author": "cbass601",
+  "file": "snes-controller.2.zspr",
+  "version": 2,
+  "vtversion": "30",
+  "tags": [
+    "SNES"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

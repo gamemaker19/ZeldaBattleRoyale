@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+<link rel="shortcut icon" href="icon.png" />
+<title>Advanced - The Legend of Zelda: Battle Royale</title>
+</head>
+<body>
+
+<header id="hero"></header>
+
+<main id="content">
+
+  <nav class="toc panel">
+    <a href="#status-effects">Status Effects</a>
+    <a href="#invulnerability">Invulnerability Frames</a>
+    <a href="#hidden-mechanics">Hidden Mechanics</a>
+    <a href="#offense-defense">Offense vs Defense</a>
+    <a href="#early-game">Early Game</a>
+    <a href="#mid-game">Mid Game</a>
+    <a href="#late-game">Late Game</a>
+  </nav>
+
+  <section class="panel prose" id="status-effects">
+    <h2><span class="gem"></span>Status Effects<span class="gem"></span></h2>
+    <p>
+      Many attacks do more than damage. Knowing what each status effect does, how long it lasts and how to get out of it tells you when a foe is
+      wide open, and when you are.
+    </p>
+
+    <h3>Main status ailments</h3>
+    <p>These take away some or all of your control, so a foe who lands one usually gets a free follow-up. Note that there is no way to "mash" out of status effects, so you'll just have to wait for them to end by themselves. You can see how much time is left, however, by turning on Status Meter (under Options &gt; Interface), which shows bars under your character for how long you'll stay stunned, frozen or transformed.</p>
+    <ul>
+      <li>
+        <strong>Stunned:</strong> you can't move or act. About a second from a <a href="items/boomerangs.html">Boomerang</a> or
+        <a href="items/hookshot.html">Hookshot</a>, and up to 2 seconds from <a href="items/medallions.html#quake">Quake</a>. You can still be hit while
+        stunned, but a Boomerang or Hookshot can't stun you again until it wears off.
+      </li>
+      <li>
+        <strong>Helpless:</strong> you're transformed into a helpless form that can still move, but can't attack, use items (except <a href="items/heart_piece.html">Heart Pieces</a>, <a href="items/bottled_fish.html">Bottled Fish</a>, <a href="items/mushroom.html">Mushrooms</a> and the <a href="items/magic_mirror.html">Magic Mirror</a>), lift things, sleep or pull the
+        <a href="items/swords.html#master_sword">Master Sword</a>. The Twilight does this as long as you're in it, <a href="items/magic_powder.html">Magic Powder</a>
+        for 4 seconds, and Quake for up to 8. A <a href="items/moon_pearl.html">Moon Pearl</a> protects you from the Twilight's, but not the others. Eating a Mushroom turns you back, but if you weren't transformed, it transforms you instead. Swimmers can't be transformed. The visual indicator is a different sprite (a pink bunny for the default Link skin) and sweat effects coming out of your head.
+      </li>
+      <li>
+        <strong>Burned:</strong> you're set on fire, and take another half a heart every 2 seconds or so until it burns out, unless you put it out first. Fire comes from the
+        <a href="items/lamp.html">Lamp</a>, <a href="items/fire_rod.html">Fire Rod</a>, burning bushes and grass, and burning cuccos, and spreads to tall grass you walk through
+        while burning. Put it out by stepping into water, rolling, swinging with [C] (even without a sword), a spin attack, casting <a href="items/medallions.html#ether">Ether</a>,
+        or raising a <a href="items/cane_of_bryana.html">Cane of Bryana</a> ring.
+      </li>
+      <li>
+        <strong>Frozen:</strong> you're encased in ice and can't do anything, for 5 seconds from an <a href="items/ice_rod.html">Ice Rod</a> and 10 from Ether.
+        Most attacks bounce off the ice, but weapons like a <a href="items/hammer.html">Hammer</a>, <a href="items/bombs.html">Bombs</a>, thrown rocks, or rolling or <a href="items/pegasus_boots.html">dashing</a> into you shatter it for damage,
+        and fire melts it harmlessly. The Twilight still hurts you.
+      </li>
+    </ul>
+    <p>
+      The <a href="items/pendants.html#pendant_of_courage">Pendant of Courage</a> halves how long you're stunned, transformed and frozen, as well as how long hits make you flinch.
+      Right after a stun or freeze ends, there's a brief moment where you can't be stunned or frozen again, so keep moving to avoid being locked down.
+    </p>
+
+    <h3>Secondary status effects</h3>
+    <p>These mostly work in your favor, but each has limits worth knowing.</p>
+    <ul>
+      <li>
+        <strong>Invisibility:</strong> the <a href="items/cape.html">Cape</a> hides you from enemies, though you can still be hit. Taking it off gives you a
+        moment of invulnerability where you can't attack either (see the next section).
+      </li>
+      <li>
+        <strong>Invincibility:</strong> attacks reach you but do nothing. The <a href="items/cane_of_bryana.html">Cane of Bryana</a> ring blocks everything except
+        hazards like pits, deep water and the Twilight, and while you're flashing with <a href="items/medallions.html#ether">Ether</a>'s power, attacks bounce off you from every direction.
+      </li>
+      <li>
+        <strong>Super armor:</strong> you still take damage, but hits don't make you flinch or knock you back, so they can't interrupt what you're doing.
+        You have it while casting a
+        <a href="items/medallions.html">medallion</a>, pulling the <a href="items/swords.html#master_sword">Master Sword</a>, jumping off a ledge and being pulled by a <a href="items/hookshot.html">Hookshot</a>.
+      </li>
+      <li>
+        <strong>Intangibility:</strong> attacks pass right through you. This happens when you're out of reach, like riding the <a href="items/flute.html">Flute</a>'s bird,
+        dropping in from the battle bus or a hole, warping with the <a href="items/magic_mirror.html">Magic Mirror</a>, riding a whirlpool, or leaping up for <a href="items/medallions.html#quake">Quake</a>.
+        You're also intangible for a short while at certain moments, to keep the game fair. These are invulnerability frames, covered next.
+      </li>
+    </ul>
+  </section>
+
+  <section class="panel prose" id="invulnerability">
+    <h2><span class="gem"></span>Invulnerability Frames<span class="gem"></span></h2>
+    <p>
+      At certain moments you can't be hurt for a short while, and you'll flicker so everyone can see it. These are invulnerability frames, or "i-frames".
+      They keep the game fair: without them, a hit could be followed by another before you could do anything about it, and anyone could camp a doorway and
+      cheap shot whoever comes through. Knowing when they happen, and when they don't, tells you when to swing and when to wait.
+    </p>
+
+    <h3>Offensive: after taking a hit</h3>
+    <p>
+      When an attack makes you flinch, you're invulnerable for 1 second afterwards. This stops a crowd of foes from chaining hits on you before you can recover.
+      You can still fight back the whole time, so this is your window to counterattack or get away without taking another hit. The same goes for your foe:
+      once you land a hit, they'll shrug off your follow-ups for a second, so don't waste swings on a flickering target. Reposition and time your next hit for when the flicker stops.
+    </p>
+    <p>
+      Not all damage gives you this protection. Damage that doesn't make you flinch, such as burning, spikes and the Twilight, just makes you flash, so it can keep hitting you.
+      Falling into a pit or sinking in deep water also hurts you even while you're invulnerable.
+    </p>
+
+    <h3>Defensive: you can't attack</h3>
+    <p>
+      Other moments protect you, but also stop you from attacking, using items or throwing anything until they wear off.
+      That way they can only save you, and never give you a free hit:
+    </p>
+    <ul>
+      <li><strong>Going through an entrance:</strong> half a second after you arrive in a new area, like a cave or a house, so whoever is camping the other side can't hit you before you see them. You only get the invulnerability once every 2 seconds, so hopping back and forth through a door won't keep you safe, but you still can't attack right as you arrive.</li>
+      <li><strong>Landing:</strong> half a second after you land from the battle bus or a hole, with the same once every 2 seconds limit.</li>
+      <li><strong>Jumping off a tall ledge:</strong> half a second after landing from a ledge jump that carries you at least half the screen's height, since you couldn't see what was waiting at the bottom. Shorter jumps give no protection, so a foe can time a hit for when you land.</li>
+      <li><strong>Leaving a bush:</strong> half a second after stepping or lifting your way out of a hiding spot, or after your bush is destroyed around you.</li>
+      <li><strong>Taking off the Cape:</strong> half a second after the <a href="items/cape.html">Cape</a> comes off, whether you take it off, run out of magic, or press [C] or [Z] while invisible, which only takes it off. You can't swing straight out of invisibility.</li>
+      <li><strong>Thawing out:</strong> half a second when the ice melts or shatters, so neither side gets the first hit.</li>
+      <li><strong>Mirror warp:</strong> half a second after a <a href="items/magic_mirror.html">Magic Mirror</a> or its portal drops you off.</li>
+      <li><strong>Flute drop-off:</strong> half a second after the <a href="items/flute.html">Flute</a>'s bird drops you off.</li>
+      <li><strong>Back on dry land:</strong> 1 second after falling into a pit or sinking in deep water puts you back on solid ground. You can't use a hazard as a cheap way to get i-frames.</li>
+    </ul>
+    <p>
+      Use these to read the situation instead of rushing out swinging. When a foe pops out of a doorway or bush, they can't hurt you yet either, so you have time to step back, raise your shield or get your next attack ready.
+    </p>
+  </section>
+
+  <section class="panel prose" id="hidden-mechanics">
+    <h2><span class="gem"></span>Hidden Mechanics<span class="gem"></span></h2>
+    <p>The game only hints at these, but they can decide a fight.</p>
+    <ul>
+      <li>
+        <strong>One-shot protection:</strong> much like in <em>Breath of the Wild</em>, no single hit can take you from full health to zero. A hit that would do so, like a
+        <a href="items/swords.html#golden_sword">Golden Sword</a> spin attack, leaves you with half a heart instead. It only works at completely full health, and won't save you from the next hit or from burning afterwards,
+        so top off your hearts before a big fight, and chip a foe's health before or after landing your heaviest blow. Matches where everyone starts with a single heart don't have it.
+      </li>
+      <li>
+        <strong>Roll fatigue:</strong> <a href="how_to_play.html#gameplay-basics">rolling</a> over and over tires you out. Each roll right after the last dodges less,
+        until your rolls don't dodge attacks at all. Keep going and the wait between rolls gets longer too. You recover by not rolling for a bit, so save your rolls for when you need to dodge.
+      </li>
+      <li>
+        <strong>Blasts hit through rolls:</strong> a roll dodges most attacks, but not big area-of-effect blasts like <a href="items/bombs.html">Bombs</a>, <a href="items/bombs.html#land-mines">land mines</a>,
+        <a href="items/super_bomb.html">Super Bombs</a>, <a href="items/medallions.html#bombos">Bombos</a> explosions, <a href="items/medallions.html#ether">Ether</a> and <a href="items/medallions.html#quake">Quake</a>. Get out of their range instead of rolling in place. Rolling also won't protect you from the Twilight or hazards like cacti or floor spikes.
+      </li>
+      <li>
+        <strong>Swing fatigue:</strong> mashing [C] tires you out too. After the first few rapid <a href="items/swords.html">sword</a> swings, the wait between swings
+        gets longer and longer, up to a limit. Slower, timed swings don't tire you, and pausing for a moment wears it off, so aim your swings instead of mashing.
+      </li>
+      <li>
+        <strong>Inventory weight:</strong> the more items you carry and the rarer they are, the more they weigh you down. Your rolls dodge a little less, don't go quite as far, and take longer
+        to be ready again. Dropping items you don't need makes you lighter. If rolling is turned off in <a href="how_to_play.html#custom-settings">Custom Settings</a>, weight has no effect.
+      </li>
+    </ul>
+  </section>
+
+  <section class="panel prose" id="offense-defense">
+    <h2><span class="gem"></span>Offense vs Defense<span class="gem"></span></h2>
+    <p>
+      In a battle royale, you don't win by getting the most kills. You win by being the last one standing. Every fight you take is a chance to lose everything,
+      and even if you win, you're often left low on health for the next player who comes along. Third parties love a fight that's already started.
+      Defensive play is often the better choice: pick your fights, disengage when even slightly weak, and don't chase a fleeing foe into unknown territory.
+      Committing too hard to an attack can get you killed fast.
+    </p>
+    <p>
+      There is a balance, though. If you never fight, you'll never get the good loot. Chests at contested spots and the gear dropped by defeated foes are how you get strong enough for the final circle.
+      A player who has hidden all match will meet someone in the end who hasn't, and who's better equipped for it. Take the fights you can win, and walk away from the rest. Information is key - try to scout opponents' item loadouts before committing so you know what you're dealing with.
+    </p>
+  </section>
+
+  <section class="panel prose" id="early-game">
+    <h2><span class="gem"></span>Early Game<span class="gem"></span></h2>
+    <p>
+      Every standard Battle Royale match opens with a "battle bus" phase where you pick a drop spot. This is the first decision you must make. Certain spots on the map have more chests, so are more lucrative, but beware, as others will have the same idea. You can enable <a href="items/compass.html">Compass</a> as a <a href="how_to_play.html#custom-settings">spawn item</a>, or look at the maps in the <a href="modding_and_tools.html#custom-maps">Map Editor</a>, to help learn optimal chest positions. Kakariko Village in Light and Dark World, Death Mountain in Light World, and the Market or Sacred Forest Grove in Ocarina of Time map, are all chest-heavy locations. The Light World Lost Woods also has guaranteed <a href="items/swords.html#fighters_sword">Fighter's Sword</a> pickups.
+    </p>
+    <p>
+      Another decision is whether you want to rush for the <a href="items/swords.html#master_sword">Master Sword</a>, if supported/enabled in the current match/map. This is usually high risk/high reward. If someone beats you to it, you could miss out on looting time, only to get slain by the just-bestowed beholder. If you don't go for it, keep tabs on it anyway, and make sure they don't get too close, especially in the early game when you're weak.
+    </p>
+    <p>
+      After dropping, your first order of business, of course, is (usually) to find a weapon to defend yourself. As mentioned, some areas have more chests or guaranteed sword spawns. If you can't find a weapon quickly, play like a vulture, scavenge dropped loots and fights opportunistically, and take advantage of <a href="map_features.html#bushes">bushes</a>, signs and other things you can throw at foes to buy time and defend yourself.
+    </p>
+    <p>
+      Note that there is a "pity chest loot" mechanic: if you open 4 chests in a row without finding a weapon, the fifth is guaranteed to have an attacking item (sword, <a href="items/lamp.html">lamp</a>, or <a href="items/bows.html">bow</a>), so enough chest opening should let you arm yourself if you're not getting lucky.
+    </p>
+  </section>
+
+  <section class="panel prose" id="mid-game">
+    <h2><span class="gem"></span>Mid Game<span class="gem"></span></h2>
+    <p>
+      Once you have a basic weapon, you'll slowly transition into the mid-game. Much of the best loot is behind something: water, cracked walls, heavy rocks or stakes. The items you find early decide which parts of the map you can loot,
+      so think of them as a set, and plan a route that makes the most of what you have. A good route hits several spots in a row with as little backtracking as possible,
+      and avoids places others have likely picked clean already. Loot route planning is something you generally decide in the early to mid-game, so that you can come prepared with the best options possible for the late game.
+    </p>
+    <ul>
+      <li><strong><a href="items/flippers.html">Flippers</a>, <a href="items/empty_bottle.html">Empty Bottle</a> and <a href="items/net.html">Net</a>:</strong> swim out to the Lake Hylia fountain and catch its fairies, and you'll come away with <a href="items/bottled_fairy.html">Bottled Fairies</a> that revive you when you'd otherwise die. See if you can save 100 rupees first - you'll then be able to buy her item slot upgrade, packing even more goodness in one lake trip.</li>
+      <li><strong><a href="items/bombs.html">Bombs</a>:</strong> many of Kakariko's cracked walls are left untouched by players without bombs, so with a stack of them you can loot much of the village.</li>
+      <li><strong><a href="items/gloves.html">Gloves</a> and <a href="items/hammer.html">Hammer</a>:</strong> lift the rocks and pound the stakes that block paths and hide chests.</li>
+    </ul>
+    <p>
+      Always keep the Twilight in mind. A route that ends deep in the next circle's Twilight is a route that ends with you transformed into your helpless form. Mobility weapons like Flute and Pegasus Boots really shine in this phase as well to quickly reach and loot inaccessible areas. Flippers are also helpful, though the Twilight tends to shrink lucrative spots early on, so try to make use of them ASAP.
+    </p>
+    <p>
+      <a href="how_to_play.html#crystal-drops">Crystals</a> will start to drop heavily in this phase. It's often a good bet to go for them for the guaranteed high-tier loot and supplies, but be prepared to disengage if someone stronger than you is already there, or try to harass them off the crystal. Overall, crystals are high-risk, high-reward, so only go for them if the reward outweighs the risk. A secret loot path you committed to might yield better, safer results, especially if unclaimed by anyone else.
+    </p>
+  </section>
+
+  <section class="panel prose" id="late-game">
+    <h2><span class="gem"></span>Late Game<span class="gem"></span></h2>
+    <p>
+      As the player count dwindles, you'll want to work your way towards a viable late game plan. There's no one-size-fits-all solution here. You'll have to evaluate where the Twilight will shrink, whether you or someone else has the <a href="items/swords.html#master_sword">Master Sword</a>, what dropped items are lying on the map, and more.
+    </p>
+    <p>
+      In general, if you have powerful melee or area-of-effect weapons, your goal should be to buy time for the end circle, because that's where those weapons shine best. On the other hand, with primarily ranged or mobility weapons, or if a fully upgraded Master Sword wielder is wreaking havoc, that's exactly the situation you want to avoid. You'd want to kite and harass them with ranged weapons and mobility options, playing with the battleground in your element, never letting them heal or stock up, and defeat them before it gets to that stage. This is generally the best way to counter it, as a straight up final circle melee duel will likely lead to you getting "stat-checked". Always pay attention to the terrain too and adjust your final loadout based on that. Be careful not to get cornered by Master Sword when kiting/fleeing them, as that's what they want; watch the minimap vigilantly. If that happens, attempt a roll to get past, or use the <a href="items/magic_mirror.html">Magic Mirror</a> or <a href="items/cane_of_bryana.html">Cane of Bryana</a>.
+    </p>
+    <p>
+      As the Twilight shrinks to its final circles, you'll want to ensure you have an answer to at least some of the following:
+    </p>
+    <ul>
+      <li>A <a href="items/medallions.html">Medallion</a> holder. A stun weapon like the <a href="items/boomerangs.html">Boomerang</a> can quickly neutralize a caster, or else they can wreak havoc in the final circle. Cane of Bryana or <a href="items/moon_pearl.html">Moon Pearl</a> can also work.</li>
+      <li>A <a href="items/pendants.html#pendant_of_power">Pendant of Power</a> holder. See above.</li>
+      <li>The aforementioned Master Sword. Killing them before it reaches that phase is the best defense, though stun weapons or Moon Pearl help here too, as with your own Medallion. <a href="items/mails.html">Mails</a> are practically a must-pick against Master Sword. You could even try freezing them in the path of the Twilight.</li>
+      <li>Someone with the Cane of Bryana. Your own cane, an evasive weapon like Magic Mirror or Moon Pearl, all help. However, the Bryana ring deals little damage, so getting intentionally hit by it can actually protect you from Master Sword swings through the hurt <a href="#invulnerability">invuln frames</a>.</li>
+    </ul>
+    <p>
+      Slow healing options like <a href="items/potions.html">potions</a> are less useful in the final circle, so drop them in favor of fast or automatic healing like <a href="items/bottled_fairy.html">Bottled Fairies</a>, unless you have a stun or freeze weapon and quick fingers to switch. Slow mobility weapons like Flute and Pegasus Boots aren't that useful either in such cramped conditions. But a Flute could help lead to safety if the Twilight cuts across terrain.
+    </p>
+  </section>
+
+</main>
+
+<footer></footer>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "Ark (No Cape)",
+  "shortName": "Ark",
+  "author": "Dorana",
+  "file": "ark-dorana.2.zspr",
+  "version": 2,
+  "vtversion": "31.0.5",
+  "tags": [
+    "Terranigma",
+    "Male"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

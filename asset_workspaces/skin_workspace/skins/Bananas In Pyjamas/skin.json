@@ -1,0 +1,15 @@
+{
+  "name": "Bananas In Pyjamas",
+  "shortName": "Bananas",
+  "author": "codemann8",
+  "file": "bananas-in-pyjamas.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.5",
+  "tags": [
+    "Cartoon"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

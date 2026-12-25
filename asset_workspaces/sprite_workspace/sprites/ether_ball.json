@@ -1,0 +1,50 @@
+{
+  "spritesheetName": "medallions.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 261,
+        "y1": 459,
+        "x2": 271,
+        "y2": 469
+      },
+      "duration": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 282,
+        "y1": 456,
+        "x2": 298,
+        "y2": 472
+      },
+      "duration": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [
+    {
+      "rect": {
+        "x1": -5,
+        "y1": -5,
+        "x2": 5,
+        "y2": 5
+      }
+    }
+  ],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "loop"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "ThinkDorm",
+  "author": "PlaguedOne",
+  "file": "thinkdorm.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.8",
+  "tags": [
+    "ALTTP NPC",
+    "Villain"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

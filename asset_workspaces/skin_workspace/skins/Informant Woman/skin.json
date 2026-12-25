@@ -1,0 +1,17 @@
+{
+  "name": "Informant Woman",
+  "shortName": "Informant",
+  "author": "Herowho",
+  "file": "informant_woman.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "ALTTP NPC",
+    "Female",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

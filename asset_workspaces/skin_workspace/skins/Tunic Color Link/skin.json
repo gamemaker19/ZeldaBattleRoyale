@@ -1,0 +1,15 @@
+{
+  "name": "Tunic Color Link",
+  "author": "Damon",
+  "file": "linktuniccolor.1.zspr",
+  "version": 1,
+  "vtversion": "29",
+  "tags": [
+    "Link",
+    "Male",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

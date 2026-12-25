@@ -1,0 +1,15 @@
+{
+  "name": "Casual Zelda",
+  "shortName": "Cas.Zelda",
+  "author": "Fish_waffle64",
+  "file": "casual-zelda.1.zspr",
+  "version": 1,
+  "vtversion": "30",
+  "tags": [
+    "Female",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

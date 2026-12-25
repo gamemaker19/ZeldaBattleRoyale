@@ -1,0 +1,15 @@
+{
+  "name": "Centaur Enos",
+  "shortName": "Enos",
+  "author": "Ziusudra",
+  "file": "centaur-enos.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.9",
+  "tags": [
+    "Male",
+    "Personality"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

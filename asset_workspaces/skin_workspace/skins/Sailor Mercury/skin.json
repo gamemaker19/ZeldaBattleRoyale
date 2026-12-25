@@ -1,0 +1,16 @@
+{
+  "name": "Sailor Mercury",
+  "shortName": "S. Mercury",
+  "author": "Sharpefern",
+  "file": "sailor-mercury.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.10",
+  "tags": [
+    "Sailor Moon",
+    "Female"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

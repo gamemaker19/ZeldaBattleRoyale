@@ -1,0 +1,15 @@
+{
+  "name": "Frog Link",
+  "author": "Minnie Trethewey",
+  "file": "froglink.4.zspr",
+  "version": 4,
+  "vtversion": "25",
+  "tags": [
+    "Link",
+    "Animal"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

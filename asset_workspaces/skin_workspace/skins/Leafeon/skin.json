@@ -1,0 +1,13 @@
+{
+  "name": "Leafeon",
+  "author": "Drieky",
+  "file": "leafeon.1.zspr",
+  "version": 1,
+  "vtversion": "31.1",
+  "tags": [
+    "Pokemon"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

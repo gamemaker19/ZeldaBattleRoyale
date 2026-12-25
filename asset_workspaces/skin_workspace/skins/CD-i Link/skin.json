@@ -1,0 +1,16 @@
+{
+  "name": "CD-i Link",
+  "author": "SnipSlum",
+  "file": "cdilink.1.zspr",
+  "version": 1,
+  "vtversion": "30",
+  "tags": [
+    "Link",
+    "Male",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../styles.css">
+<script src="../site.js" defer></script>
+<link rel="shortcut icon" href="../icon.png" />
+<title>Mails - The Legend of Zelda: Battle Royale</title>
+</head>
+<body>
+
+<header id="hero"></header>
+
+<main id="content">
+
+  <section class="panel prose">
+    <h2><span class="gem"></span>Mails<span class="gem"></span></h2>
+    <p>Mails reduce the amount of damage taken, but can't reduce damage below the minimum of half a heart.</p>
+
+    <h3>How mails work</h3>
+    <ul>
+      <li>Mails are passive, so they work as soon as they're in your inventory, and only your best mail counts.</li>
+      <li>A mail takes a set amount off every hit, but never brings a hit below half a heart. Hits that are already half a heart or less are unchanged.</li>
+      <li>Falling into pits and deep water always costs the same damage, whatever mail you have.</li>
+      <li>A mail changes the color of your tunic and gives you a colored outline, so everyone can tell how well protected you are.</li>
+    </ul>
+
+    <table class="keys">
+      <caption>Example hits, in hearts</caption>
+      <tr><th>Hit</th><th>No mail</th><th>Blue Mail</th><th>Red Mail</th></tr>
+      <tr><td><a href="swords.html#fighters_sword">Fighter's Sword</a> swing</td><td>&frac12;</td><td>&frac12;</td><td>&frac12;</td></tr>
+      <tr><td><a href="swords.html#master_sword">Master Sword</a> swing</td><td>1</td><td>&frac12;</td><td>&frac12;</td></tr>
+      <tr><td><a href="swords.html#tempered_sword">Tempered Sword</a> swing</td><td>1&frac12;</td><td>1</td><td>&frac12;</td></tr>
+      <tr><td><a href="swords.html#golden_sword">Golden Sword</a> swing</td><td>2</td><td>1&frac12;</td><td>1</td></tr>
+      <tr><td>Golden Sword spin attack</td><td>4</td><td>3&frac12;</td><td>3</td></tr>
+    </table>
+
+    <div class="item-variant" id="blue_mail">
+      <div class="variant-title">
+        <span class="item-icon" style="--i: 8"></span>
+        <h3>Blue Mail</h3>
+      </div>
+      <dl class="item-stats" data-rarity="Rare"></dl>
+      <p>
+        A mail that reduces every hit by half a heart. Tossing it into an
+        <a href="../map_features.html#upgrade-fountain">item upgrade fairy fountain</a> turns it into Red Mail.
+      </p>
+    </div>
+
+    <div class="item-variant" id="red_mail">
+      <div class="variant-title">
+        <span class="item-icon" style="--i: 9"></span>
+        <h3>Red Mail</h3>
+      </div>
+      <dl class="item-stats" data-rarity="Very rare"></dl>
+      <p>
+        The strongest mail, reducing every hit by a whole heart. It's also an upgrade from Blue Mail at an item upgrade fairy fountain.
+      </p>
+    </div>
+
+    <h3>Strategy</h3>
+      <p>Mails in general are an extremely valuable items, especially if <a href="swords.html#master_sword">Master Sword</a> users are prowling the map. Against stronger weapons it's huge: for example, a Red Mail wearer taking a <a href="swords.html#tempered_sword">Tempered Sword</a> hit only takes half a heart, reducing it to Figher's sword levels and making it much more managable. However, the damage reduced from high-tier sword spin attacks is a smaller percentage, so don't be reckless - a Golden Sword spin attack still does a full 3 hearts even with Red Mail. Without Heart Containers, that's enough to take you out unless you're at <a href="../advanced.html#hidden-mechanics">full health</a>, and even then you're left with half a heart. You must still respect such powerful attacks.</p>
+      <p>In the early game when weapons aren't that strong yet, mails are of less use. It's pointless against attacks that are already weak, like <a href="swords.html#fighters_sword">Fighter's Sword</a> swings and other half-heart hits, which still hurt just as much. They also don't help against burn damage, which deals half a heart per tick. Save mails for defending against bigger blows.</p>
+
+    <h3>Checks and counters</h3>
+    <ul>
+      <li>Check a foe's outline/outfit color before you fight. Blue or red means your hits will do less than you're used to.</li>
+      <li>Big single blows, like spin attacks with a strong sword, lose a smaller share of their damage to mails than lots of smaller hits do.</li>
+      <li>Half-heart attacks ignore mails entirely, so a fast stream of them chips through just as well as ever.</li>
+      <li>Don't waste time charging up an attack if the foe's mail would reduce it to uncharged levels of damage anyway.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer></footer>
+
+</body>
+</html>

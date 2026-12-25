@@ -1,0 +1,16 @@
+{
+  "name": "Deadpool (SirCzah)",
+  "shortName": "Deadpool",
+  "author": "SirCzah",
+  "file": "deadpool.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.5",
+  "tags": [
+    "Superhero",
+    "Marvel",
+    "Male"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

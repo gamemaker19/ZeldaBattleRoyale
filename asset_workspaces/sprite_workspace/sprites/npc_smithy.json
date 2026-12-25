@@ -1,0 +1,136 @@
+{
+  "spritesheetName": "npcs.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 13,
+        "y1": 35,
+        "x2": 40,
+        "y2": 52
+      },
+      "duration": 16,
+      "offset": {
+        "x": 6,
+        "y": 8
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 45,
+        "y1": 25,
+        "x2": 70,
+        "y2": 52
+      },
+      "duration": 8,
+      "offset": {
+        "x": 5,
+        "y": 8
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 77,
+        "y1": 21,
+        "x2": 92,
+        "y2": 52
+      },
+      "duration": 12,
+      "offset": {
+        "x": -3,
+        "y": 8
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 98,
+        "y1": 25,
+        "x2": 123,
+        "y2": 52
+      },
+      "duration": 44,
+      "offset": {
+        "x": -8,
+        "y": 8
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 130,
+        "y1": 21,
+        "x2": 145,
+        "y2": 52
+      },
+      "duration": 8,
+      "offset": {
+        "x": -3,
+        "y": 8
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 151,
+        "y1": 25,
+        "x2": 176,
+        "y2": 52
+      },
+      "duration": 2,
+      "offset": {
+        "x": 5,
+        "y": 8
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 181,
+        "y1": 35,
+        "x2": 208,
+        "y2": 52
+      },
+      "duration": 25,
+      "offset": {
+        "x": 6,
+        "y": 8
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": [
+        {
+          "tags": "anim:smithy_sparks,sound:tink",
+          "x": 14,
+          "y": 3
+        }
+      ]
+    }
+  ],
+  "hitboxes": [
+    {
+      "rect": {
+        "x1": -5,
+        "y1": -2,
+        "x2": 5,
+        "y2": 10
+      }
+    }
+  ],
+  "loopStartFrame": 0,
+  "alignment": "botmid",
+  "wrapMode": "loop"
+}

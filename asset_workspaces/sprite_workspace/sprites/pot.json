@@ -1,0 +1,25 @@
+{
+  "spritesheetName": "tile_clump_sprites/pot.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 2,
+        "y1": 2,
+        "x2": 14,
+        "y2": 15
+      },
+      "duration": 4,
+      "offset": {
+        "x": 0,
+        "y": -1
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "once"
+}

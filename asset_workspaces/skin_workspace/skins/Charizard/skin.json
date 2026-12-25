@@ -1,0 +1,13 @@
+{
+  "name": "Charizard",
+  "author": "Charmander106",
+  "file": "charizard.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.5",
+  "tags": [
+    "Pokemon"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

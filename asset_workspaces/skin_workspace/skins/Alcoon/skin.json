@@ -1,0 +1,14 @@
+{
+  "name": "Alcoon",
+  "author": "Wuffie",
+  "file": "alcoon.1.zspr",
+  "version": 1,
+  "vtversion": "31.2",
+  "tags": [
+    "Super Metroid",
+    "Enemy"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

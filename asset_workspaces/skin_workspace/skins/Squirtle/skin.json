@@ -1,0 +1,14 @@
+{
+  "name": "Squirtle",
+  "author": "Numberplay",
+  "file": "squirtle.1.zspr",
+  "version": 1,
+  "vtversion": "29",
+  "tags": [
+    "Pokemon"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

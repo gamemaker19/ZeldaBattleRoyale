@@ -1,0 +1,17 @@
+{
+  "name": "Parallel Worlds Link",
+  "shortName": "PW Link",
+  "author": "SePH/InTheBeef",
+  "file": "parallelworldslink.1.zspr",
+  "version": 1,
+  "vtversion": "30",
+  "tags": [
+    "Link",
+    "Male",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

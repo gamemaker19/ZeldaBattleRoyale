@@ -1,0 +1,16 @@
+{
+  "name": "Sailor Saturn",
+  "shortName": "S. Saturn",
+  "author": "Gwenegade",
+  "file": "sailor-saturn.1.zspr",
+  "version": 1,
+  "vtversion": "31.1",
+  "tags": [
+    "Sailor Moon",
+    "Female",
+    "Cartoon"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

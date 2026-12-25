@@ -1,0 +1,15 @@
+{
+  "name": "Juste Belmont",
+  "shortName": "Juste",
+  "author": "Nolouls",
+  "file": "juste-belmont.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.11",
+  "tags": [
+    "Castlevania"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

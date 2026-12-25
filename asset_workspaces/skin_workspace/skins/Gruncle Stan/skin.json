@@ -1,0 +1,15 @@
+{
+  "name": "Gruncle Stan",
+  "shortName": "Stan",
+  "author": "SirCzah",
+  "file": "grunclestan.1.zspr",
+  "version": 1,
+  "vtversion": "30",
+  "tags": [
+    "Disney",
+    "Male"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

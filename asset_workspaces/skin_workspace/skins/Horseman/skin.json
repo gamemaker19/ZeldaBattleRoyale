@@ -1,0 +1,15 @@
+{
+  "name": "Horseman",
+  "author": "FedoraFriday",
+  "file": "horse.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.10",
+  "tags": [
+    "Link",
+    "Horse"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

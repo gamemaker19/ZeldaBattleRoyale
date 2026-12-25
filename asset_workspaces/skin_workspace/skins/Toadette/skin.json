@@ -1,0 +1,14 @@
+{
+  "name": "Toadette",
+  "author": "Devan2002",
+  "file": "toadette.2.zspr",
+  "version": 2,
+  "vtversion": "30",
+  "tags": [
+    "Female",
+    "Mario"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

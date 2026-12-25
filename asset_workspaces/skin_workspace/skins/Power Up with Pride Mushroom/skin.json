@@ -1,0 +1,14 @@
+{
+  "name": "Power Up with Pride Mushroom",
+  "shortName": "Mushroom",
+  "author": "Achy",
+  "file": "mushy.1.zspr",
+  "version": 1,
+  "vtversion": "30",
+  "tags": [
+    "Pride"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

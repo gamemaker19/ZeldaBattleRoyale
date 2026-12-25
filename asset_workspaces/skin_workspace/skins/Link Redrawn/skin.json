@@ -1,0 +1,16 @@
+{
+  "name": "Link Redrawn",
+  "shortName": "RD Link",
+  "author": "Spiffy",
+  "file": "link-redrawn.4.zspr",
+  "version": 4,
+  "vtversion": "31.0.7",
+  "tags": [
+    "Link",
+    "ALTTP",
+    "Male"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

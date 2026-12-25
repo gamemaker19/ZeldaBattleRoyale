@@ -1,0 +1,13 @@
+{
+  "name": "Drak",
+  "author": "chpringles",
+  "file": "drak.1.zspr",
+  "version": 1,
+  "vtversion": "31.2",
+  "tags": [
+    "Personality"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Hamtaro",
+  "author": "NO Body the Dragon",
+  "file": "hamtaro.1.zspr",
+  "version": 1,
+  "vtversion": "31.1",
+  "tags": [
+    "Hamtaro"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

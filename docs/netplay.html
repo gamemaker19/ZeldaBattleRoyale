@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+<link rel="shortcut icon" href="icon.png" />
+<title>Netplay - The Legend of Zelda: Battle Royale</title>
+</head>
+<body>
+
+<header id="hero"></header>
+
+<main id="content">
+
+  <nav class="toc panel">
+    <a href="#overview">Overview</a>
+    <a href="#netplay-options">Netplay Options</a>
+    <a href="#host">Host Capabilities</a>
+    <a href="#chat">Chat</a>
+    <a href="#relay-server">Relay Server</a>
+    <a href="#lag">Lag and Desyncs</a>
+    <a href="#security">Security</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+  </nav>
+
+  <section class="panel prose" id="overview">
+    <h2><span class="gem"></span>Overview<span class="gem"></span></h2>
+    <p>
+      Zelda Battle Royale supports several ways to play the game with other players in networked multiplayer. Note that online multiplayer over the internet requires your own self hosted servers or VPN. There isn't, and won't be, an "official" server provided by the creator. Also note that split screen is not supported. You'll need multiple machines, one for each player, and some sort of local router/network at least. For online play, check the <a href="#bandwidth">bandwidth requirements</a> too.
+    </p>
+    <p>
+      Every match is hosted by what's called a "relay server". For LAN matches, including over a VPN, one runs inside the host's game automatically. For a server on the internet, someone runs the standalone relay server, a separate download from the game, on a machine everyone can reach. See <a href="#relay-server">Relay Server</a> for the download and how it works, and <a href="internet_server.html">Hosting an Internet Server</a> for guidance on setting up your own.
+    </p>
+    <p>
+      Up to 16 human players can play in one match. In solo matches, bots can fill the remaining spots, up to 100 players max (4 in Gladiator). In teams matches, up to 99 bots are added in whole teams on top of the humans, so a match can go past 100 players. Everyone needs to be on the same version of the game, at least the same first number, i.e. 12.0 and 12.3 can play together, but 12.x and 13.x can't. Matches cannot be joined after they start, and players that leave or disconnect can't rejoin.
+    </p>
+    <p>
+      Playing over the internet has security implications, so only play with people you know and trust, especially when sharing a VPN network.
+      See <a href="#security">Security</a> for details.
+    </p>
+  </section>
+
+  <section class="panel prose" id="netplay-options">
+    <h2><span class="gem"></span>Netplay Options<span class="gem"></span></h2>
+
+    <h3 id="lan">LAN (Same Local Network)</h3>
+    <p>
+      The easiest way to play together is with everyone in the same building, connected to the same router (wired or Wi-Fi). Obviously, the limitation is that this requires people to meet together in-person, but you can have some pretty intense, low-lag 16 player LAN party matches!
+    </p>
+    <ol>
+      <li><strong>Host:</strong> from the main menu, highlight "Battle Royale!", switch it to "LAN", then choose "Create". Set up the match and create it. The lobby shows your IP address.</li>
+      <li><strong>Everyone else:</strong> choose "Battle Royale!" with "LAN", then "Join", and enter the host's IP address.</li>
+      <li>Once everyone's in the lobby, the host starts the match.</li>
+    </ol>
+    <p>
+      If your OS asks whether to let the game through the firewall the first time you host or join, allow it, at least for private networks. Otherwise nobody can connect.
+    </p>
+    <p>
+      If you have a second computer, a remote friend elsewhere can also join a local LAN match on it by controlling it with a game streaming app over the internet, such as Parsec. However, the friend streaming in will feel some extra input delay, and this option scales worse for more than 2 players, where a gaming VPN is more effective (see below).
+    </p>
+
+    <h3 id="vpn">LAN (Over VPN)</h3>
+    <p>
+      To play with friends online without running a server, use a virtual LAN app such as Hamachi, Radmin VPN, ZeroTier or Tailscale. These make far-apart
+      machines act like they're on the same local network.
+    </p>
+    <ol>
+      <li>Everyone installs the same VPN app and joins the same network in it.</li>
+      <li>The host creates a LAN match, exactly like in the <a href="#lan">LAN</a> section above.</li>
+      <li>Everyone else joins the LAN match using the host's <strong>VPN</strong> IP address, which is shown in the VPN app. It may differ from the IP shown in the game's lobby.</li>
+    </ol>
+    <p>
+      Lag depends on the distance between players, so this works best with friends in the same region.
+    </p>
+
+    <h3 id="internet">Internet (Hosted Server)</h3>
+    <p>
+      If you or someone in your group runs a <a href="#relay-server">relay server</a> on the internet, everyone can connect to it directly with no VPN needed. See <a href="internet_server.html">Hosting an Internet Server</a> for setting one up.
+    </p>
+    <ol>
+      <li>
+        Add the server to the <code>servers.txt</code> file in your save folder (see <a href="how_to_play.html#first-time-setup">Basics</a> for where that is).
+        Each line is the server's IPv4 address or domain name, a comma, then a name to show for it:
+        <pre><code>1.2.3.4,Bobs Server
+zbr.example.com,Friday Night Server</code></pre>
+      </li>
+      <li>From the main menu, highlight "Battle Royale!", switch it to "Internet" and pick the server. If <code>servers.txt</code> only has one server, the game connects to it right away instead of showing the list.</li>
+      <li><strong>Host:</strong> choose "Create" and set up the match. The lobby shows the match ID (which is just a number). Share it with the others.</li>
+      <li><strong>Everyone else:</strong> choose "Join" and enter the match ID, or choose "List" and pick the match from the server's matches that haven't started yet.</li>
+    </ol>
+    <p>
+      Several matches can run on one server at the same time, which is why each one has its own ID. You can't choose the match ID. The server gives each new match the lowest number not already in use.
+      You can give the match a name with "Match Name" under "Netplay Settings", which the match list shows next to the ID. It's only a label for spotting your match in the list, so others still join with the ID, and two matches can share a name.
+      To keep your match out of the list, turn on "Private" under "Netplay Settings" when creating it. A private match is hidden from the match list and gets a random 5 digit ID instead of the lowest free number, so it's hard to stumble onto. It isn't password protected though: anyone who has the ID can still join. A match can't be made private after it's created.
+    </p>
+  </section>
+
+  <section class="panel prose" id="host">
+    <h2><span class="gem"></span>Host Capabilities<span class="gem"></span></h2>
+    <p>
+      The player who creates a match is its host, and holds a few powers the other players don't.
+    </p>
+
+    <h3>In the lobby</h3>
+    <ul>
+      <li>Press <kbd>Enter</kbd> to start the match. It needs at least 2 non-spectators, bots included.</li>
+      <li>Highlight a player and press <kbd>Left</kbd> or <kbd>Right</kbd> to change their team in a teams match, or to switch them between playing and spectating otherwise. Players can't change their own team, so ask the host.</li>
+      <li>Press [MENU_C] to edit the match settings: the map, bots, chat and the rest of what was picked when creating it. A match can't be made private once it's created, though.</li>
+      <li>Highlight a player and press [MENU_X] to mute or kick them. A muted player's chat messages and voice callouts are hidden from everyone until the host unmutes them. A kicked player can't rejoin the match, but kicks don't carry over if the host restarts it.</li>
+    </ul>
+
+    <h3>During the match</h3>
+    <ul>
+      <li>Pause and unpause the match for everyone from "Match Options" in the in-game menu, opened with [ESC]. Pausing isn't available once the match has been won.</li>
+      <li>Mute or kick players from "Player List" in the in-game menu. A player kicked mid-match drops out as if they'd disconnected.</li>
+      <li>Restart the match from "Match Options" in the in-game menu, picking new settings first. Everyone is brought back to a fresh lobby with the same match ID, so nobody has to rejoin by hand.</li>
+      <li>Once the match is over, "Restart Match" becomes "Create New Match", and the host can also press [MENU_X] on the results screen to set one up.</li>
+      <li>The host's game runs every bot's AI and sends their moves to everyone else. This makes the host's computer and upload speed matter the most in matches with lots of bots (see <a href="#lag">Lag and Desyncs</a>).</li>
+    </ul>
+
+    <h3 id="host-leaves">If the host leaves</h3>
+    <ul>
+      <li><strong>LAN with the default embedded relay server:</strong> the relay server runs inside the host's game, so the match ends for everyone. The host is warned before leaving.</li>
+      <li><strong>Standalone relay server</strong> (internet matches, or LAN with "Relay Server Mode: external"): the match carries on as long as the host keeps their Relay Server program running, and another player still in it becomes the host and gets these powers, in the lobby or during the match.</li>
+      <li>In the lobby, nothing is lost: the bots don't exist yet, and whoever is host when the match starts controls them. The new host keeps the match settings and can edit them.</li>
+      <li>Mid-match, the bots stop moving for the rest of the match, since the original host's game was the one controlling them. The new host doesn't take them over, but can restart the match or create a new one, where the bots are theirs.</li>
+    </ul>
+  </section>
+
+  <section class="panel prose" id="chat">
+    <h2><span class="gem"></span>Chat<span class="gem"></span></h2>
+    <p>
+      Players in an online match can send each other short text messages in-game.
+    </p>
+
+    <h3>Chat options</h3>
+    <p>The host picks the chat mode with the "Chat" option under "Netplay Settings" on the create match screen. It's remembered for the next match you host.</p>
+    <ul>
+      <li><strong>Team Only:</strong> only team messages can be sent. Everyone-wide messages are blocked. Spectators and eliminated players can still talk among themselves, but not to the players. Everyone can still talk in the match lobby before it starts. This is the default.</li>
+      <li><strong>Global:</strong> both team messages and messages to everyone are allowed. This is good for a group of trusted friends but can risk gameplay information being overshared to players still alive.</li>
+      <li><strong>Disabled:</strong> no chat at all. Can help avoid content/moderation issues, or maybe you just don't want extra HUD text in your games.</li>
+    </ul>
+    <p>
+      Whatever the host picks, you can turn chat off just for yourself with the "Online Chat" option in the options menu, or "Chat" under "Match Options" in the in-game menu during an online match. "Voice Commands Only" hides text chat, and "Disabled" also hides
+      <a href="how_to_play.html#voice-commands">voice commands</a>. You can't send what you've hidden, and other players aren't told.
+    </p>
+    <p>
+      Only the host can mute players. If someone is being a pain just to you, ask the host to mute them, or disable chat under "Match Options" in the in-game menu.
+    </p>
+
+    <h3>Sending a message</h3>
+    <ul>
+      <li>Press [Y] to message everyone, or [T] to message your team. A text box opens, marked "All:" or "Team:".</li>
+      <li>Type up to 30 characters, then press <kbd>Enter</kbd> to send, or <kbd>Escape</kbd> to cancel. Sending an empty message just closes the box.</li>
+      <li>You can send one message per second. If you try sooner, the box stays open with your message so you can send it a moment later.</li>
+      <li>Both chat keys are optional controls, so you can rebind or unbind them in the controls menu like any other.</li>
+    </ul>
+
+    <h3>Who sees what</h3>
+    <ul>
+      <li>Messages to everyone reach every player in the match, including spectators and eliminated players.</li>
+      <li>Team messages, marked "T-", reach only your teammates. Outside of team matches there's no one to send them to.</li>
+      <li>
+        Once you're out of the match, or spectating, team messages become spectator chat instead, marked "S-". They reach other spectators and eliminated
+        players only, so you can't feed information to players still fighting. In team matches this happens once your whole team is out.
+      </li>
+    </ul>
+
+    <h3>Reading chat</h3>
+    <ul>
+      <li>The last 5 messages show on screen, with the newest at the bottom. Each one disappears after 10 seconds.</li>
+      <li>Select "Chat/Event Log" in the in-game menu to scroll back through every message from the match, along with match events like the Master Sword being claimed, each with the match time.</li>
+      <li>Chat is saved in replays, so messages show up at the moment they were sent when you watch one back, and the Chat/Event Log works there too.</li>
+    </ul>
+  </section>
+
+  <section class="panel prose" id="relay-server">
+    <h2><span class="gem"></span>Relay Server<span class="gem"></span></h2>
+    <p>
+      The relay server is an important concept for netplay. It hosts matches and "relays" networked game data (i.e. player inputs) between their players. The standalone version is a program you download separately: a small console program
+      with no graphics for a Windows or Linux machine or cloud server. It needs no setup; just run it and it keeps going until you press <kbd>Ctrl+C</kbd>. The first number of its version must match the players' game version.
+      </p>
+    <p>
+      It needs a 64-bit x86 machine, so ARM servers, like AWS Graviton or Azure's Ampere virtual machines, won't run it. On Linux, it needs glibc 2.27 or newer (check with <code>ldd --version</code>),
+      which covers Ubuntu 18.04+, Debian 10+, RHEL/Rocky/AlmaLinux 8+ and Amazon Linux 2023, but not Amazon Linux 2 or CentOS 7.
+    </p>
+    <p>
+      You do NOT need to download this if hosting LAN matches locally - only if you want to host an internet server or want to use the standalone LAN hosting option (read "Embedded vs standalone" section for more details).
+    </p>
+    <div class="downloads">
+      <a class="button" data-download="relay-windows" data-github="releases/download/relay-v1.0/ZBR_Relay_Server_v1.0.zip">Relay Server (Windows)<span class="version relay-version">v1.0</span></a>
+      <a class="button" data-download="relay-linux" data-github="releases/download/relay-v1.0/ZBR_Relay_Server_Linux_v1.0.zip">Relay Server (Linux)<span class="version relay-version">v1.0</span></a>
+    </div>
+
+    <h3>Embedded vs standalone</h3>
+    <p>
+      When you create a LAN match, an embedded relay server runs inside your own game client by default ("Relay Server Mode: embedded"), so there's nothing else to set up. As mentioned, you don't need to download it separately, as the code for it is bundled in the game exe itself and runs in the same process. For a dedicated internet server,
+      download and run the standalone relay server there instead, as you want to deploy a "headless" console app there.
+    </p>
+    <p>
+      You can also pick "Relay Server Mode: external" under "Netplay Settings" when creating a LAN match. This uses a standalone relay server running on the host's own machine instead of the embedded one, which would require you to download and run the standalone relay server first. It's a more complicated option for power users, but can save some processing power for the game, and make game client disconnects or crashes not end the game for others if hosting.
+    </p>
+
+    <h3>Ports</h3>
+    <ul>
+      <li><strong>TCP 10000:</strong> players connect here to create and join matches.</li>
+      <li><strong>UDP 10000 and up:</strong> each running match gets its own UDP port, starting at 10000 and counting up. The server runs up to 10 matches at once by default, so open 10000-10009, plus a few spare ports, since a restarting match briefly holds a second one.</li>
+    </ul>
+    <p>
+      For a server on the internet, open these in the server's firewall, and forward them on your router if it's behind one (see <a href="internet_server.html">Hosting an Internet Server</a>). LAN and VPN games normally need no port forwarding.
+    </p>
+    <p>
+      To change the match limit, start the server with <code>--max-matches</code> and a number, i.e. <code>--max-matches 50</code> to allow 50 matches (UDP 10000-10049), and open the ports to match. Once the server is full, creating a match fails with a "server is full" message until one ends.
+    </p>
+
+    <h3 id="relay-logs">Logs and crashes</h3>
+    <p>
+      The standalone relay server saves what it's doing (players connecting and disconnecting, warnings and errors) to the <code>logs</code> folder next to the relay server.
+      To also print it to the console window, start the server with <code>--console-logs</code> (i.e. <code>RelayServer.exe --console-logs</code> on Windows, or <code>./RelayServer --console-logs</code> on Linux).
+      On Windows, don't click or select text in the window while this is on: Windows pauses a console program's output while text is selected, which can freeze matches until you press <kbd>Esc</kbd>.
+      A crash that closes the server is always printed to the window.
+      Each time you start it gets its own file, named after the date and time it started (i.e. <code>2026-11-14_20-15-03.txt</code>). The file is written every few seconds and when the server stops, so it's
+      up to date even if the server is killed. A very long log continues in a new file, keeping the latest 3. Logs from past runs are never deleted, so clear out the folder whenever you like.
+      These logs have players' full IP addresses, so be careful who you share them with. The embedded relay server writes to the hosting player's own game log instead
+      (see <a href="how_to_play.html#errors-and-crashes">Errors and Crashes</a>).
+    </p>
+    <p>
+      An error handling one player's request is logged and that player gets an error message, without affecting anyone else. If a match itself crashes, it's logged and only that match ends,
+      with its players disconnected, while the server and its other matches keep running.
+    </p>
+    <p>
+      If the server can't start at all, i.e. because port 10000 is already in use by another program or another copy of the relay server, it logs the error and closes.
+      Some crashes, such as running out of memory, can't be caught and close the server instantly with nothing in the log. For those, check the console output if it's still open, or the system's crash records
+      (Event Viewer on Windows, or the system journal on Linux).
+    </p>
+  </section>
+
+  <section class="panel prose" id="lag">
+    <h2><span class="gem"></span>Lag, Disconnects and Desyncs<span class="gem"></span></h2>
+
+    <h3>Lag</h3>
+    <p>
+      The game uses delay-based netcode (rollback isn't supported). Every player's game waits for everyone's inputs before moving on, so the laggiest connection in the match affects everyone. The game adds a small
+      input delay that adjusts automatically to the players' ping, from 3 frames (1/20 of a second) up to half a second for very laggy connections. This reduces stuttering when waiting for inputs, but can cause major input lag in for slow or congested connections.
+    </p>
+    <p>
+      When someone's inputs are late, or the connection to the relay server stalls, the game pauses for everyone and shows who it's waiting on, i.e. "Waiting for Bob...", or "Waiting for the server..." when it's the relay server connection.
+      A pause spreads, since nobody can move on without everyone's inputs, so the player who is actually lagging usually sees "Waiting for 15 players..." while everyone else sees their name.
+      For the smoothest games, host the server close to the players, keep matches to friends in the same region, and reduce the number of human players per match. Note that spectators should not lag games nearly as much as live players.
+    </p>
+    <p>
+      In the in-game menu, you can select "Player List" to show every player's ping relative to the relay server as well as their ping relative to you if a direct connection exists between you two. This can help identify lagging players/connections.
+    </p>
+
+    <h3 id="direct-connections">Direct connections</h3>
+    <p>
+      With "Direct Connections" on (the default, under "Netplay Settings" when creating a match), players also try to send inputs straight to each other, instead of going through the relay server.
+      Cutting out the trip through the server can greatly reduce lag. These connections use UDP ports starting at 11000 on each player's machine. They don't always succeed in internet matches,
+      since there they rely on IPv6 or on getting through each player's router (i.e. NAT "Hole Punching"), so the relay server is always there as a fallback. On a LAN or VPN, players connect by their local IP addresses instead, so they should generally always work. Leave them on unless you're sure they're causing an issue in your network setup, or the host's upload can't keep up. If they aren't connecting, see <a href="#direct-connection-troubleshooting">Direct connections not working</a>.
+    </p>
+    <p>
+      They do cost the host more upload, since the host sends its inputs and every bot's moves to each directly connected player separately, while players reached through the relay server
+      share one copy the server passes on. So if the host's upload can't keep up with lots of bots, playing on a relay server running on another machine on the internet (see
+      <a href="internet_server.html">Hosting an Internet Server</a>) with Direct Connections off can cut it from up to about 5 Mbps to well under 1 Mbps, at the cost of more input lag,
+      since every input then takes the trip through the server. Keep in mind that the internet server will then take the brunt of the upload bandwidth. See <a href="#bandwidth">Bandwidth requirements</a>.
+    </p>
+
+    <h3 id="bandwidth">Bandwidth requirements</h3>
+    <p>
+      In an affluent data plan, most players need only a modest connection, but hosting a match with lots of bots takes significantly more upload than most typical online games due to the input syncing architecture. Roughly, in a full match of 16 human players and 84 bots (the worst case):
+    </p>
+    <ul>
+      <li><strong>Each player:</strong> about 1 Mbps of upload and 1 Mbps of download. That's up to about a gigabyte an hour, like streaming a video in standard definition, so keep an eye on it with a stricter data cap. Matches with fewer human players use much less.</li>
+      <li>
+        <strong>The host:</strong> up to about 5 Mbps of upload with lots of bots, since the host sends every bot's moves to everyone. Fewer bots or
+        human players bring this down a lot. Players the host reaches through the relay server take much less, since the host sends the server one copy for all of them.
+        So if the host's upload can't keep up, playing on a relay server running on another machine on the internet (see <a href="internet_server.html">Hosting an Internet Server</a>)
+        with <a href="#direct-connections">Direct Connections</a> off can cut it to well under 1 Mbps, at the cost of more input lag, since every input then takes the trip through the server.
+      </li>
+      <li>
+        <strong>A relay server:</strong> passes on the data of players who can't connect directly, up to about 15 Mbps of upload if nobody can, but only a few Mbps of download, since each player sends it one copy of their data for everyone.
+        With an embedded relay server over a VPN, that goes through the host's connection, but direct connections nearly always work on a VPN, so it rarely adds much.
+      </li>
+    </ul>
+    <p>
+      Upload is usually the tight one, since home internet plans upload much less than they download. Other things using your connection at the same
+      time, like downloads or video streaming, count against it too.
+    </p>
+
+    <h3 id="reducing-lag">Reducing lag</h3>
+    <p>
+      If matches are too laggy, try the following:
+    </p>
+    <ul>
+      <li>Reduce the amount of bots in a match. More bots requires more bandwidth, especially upload speed on the hoster's side, and this can cause congestion, lag spikes/stutters, and even disconnects, on slower connections.</li>
+      <li>Reduce the amount of human players in a match. A single bad connection can ruin it for all, and with more players, that's more likely. Also, more players means more network traffic and more potential congestion on slower networks.</li>
+      <li>Play with players you have the lowest direct ping to.</li>
+      <li>Be sure the "Direct Connections" option under "Netplay Settings" is enabled (it should be by default), because as mentioned, it can save a huge amount of input lag. The exception is a host whose upload can't keep up with lots of bots (see <a href="#bandwidth">Bandwidth requirements</a>).</li>
+      <li>Prefer wired connections (i.e. Ethernet) and avoid downloads, streaming, or other congestion while playing.</li>
+      <li>
+        On Wi-Fi, use the 5 GHz network if your router has one, and sit close to it. On a laptop, plug it in or turn off Wi-Fi power saving, which can add delay spikes.
+      </li>
+      <li>Reduce <a href="system_requirements.html#improving-performance">graphics settings</a>, bot count, and other programs running to get a steady framerate. Framerate stutters will be felt by everyone because the netcode is delay based.</li>
+      <li>The person with the strongest internet connection and most powerful computer should host.</li>
+      <li>For the host, try running the Relay Server externally, which might help with perf and network smoothness.</li>
+      <li>For self-hosted internet servers, buy a better server/network infrastructure, or more servers in a region closer to your group/community.</li>
+    </ul>
+
+    <h3>Disconnects</h3>
+    <ul>
+      <li>A player whose connection to the relay server goes silent for 30 seconds is disconnected from the match.</li>
+      <li>When a player disconnects or leaves, the kill feed says so, and their character stays in the match but stops moving. If it happens while players are still choosing their spawn items, the match ends for everyone instead.</li>
+      <li>If the host leaves or disconnects, the match either ends or carries on with a new host, depending on the relay server. See <a href="#host-leaves">If the host leaves</a>.</li>
+      <li>Players can't rejoin a match after disconnecting or leaving.</li>
+    </ul>
+
+    <h3>Desyncs</h3>
+    <p>
+      Every player's game regularly checks that it's still simulating the exact same match as everyone else's. If they ever differ, everyone sees "DESYNC DETECTED!" in red.
+      At this point the match is likely unplayable, as different players are now seeing different things happen. Desyncs should only happen because of a bug in the game,
+      or if someone is tampering with their game, i.e. with a cheat program.
+    </p>
+  </section>
+
+  <section class="panel prose" id="security">
+    <h2><span class="gem"></span>Security<span class="gem"></span></h2>
+    <p>
+      Networked play means letting other people's machines connect to yours. That's fine among friends, but keep these risks in mind before playing with strangers. Note that these risks apply to any game you self-host and play with strangers online, not just Zelda Battle Royale.
+    </p>
+
+    <h3>VPN networks</h3>
+    <ul>
+      <li>
+        Joining a VPN network like Hamachi or Radmin VPN puts your machine on the same virtual network as everyone else in it, as if you were all plugged into the same router.
+        Members can reach anything your machine shares on that network, not just the game, i.e. shared folders, printers or other services you run. This makes it easier for them to attempt to hack you.
+      </li>
+      <li>
+        Avoid posting a VPN network's name and password publicly, i.e. on a forum or a public Discord. This is risky: anyone who finds it can join and reach every machine on the network.
+        Share it privately, and change the password frequently, especially if it leaks.
+      </li>
+      <li>Leave the VPN network, or turn the VPN app off, when you're done playing.</li>
+      <li>Turn off file and printer sharing, or anything else you don't want other members to reach, while you're connected.</li>
+    </ul>
+
+    <h3>Your IP address</h3>
+    <ul>
+      <li>
+        Whoever runs the relay server can see the IP address of everyone who connects. On a LAN or VPN, everyone in the match also needs the host's IP address to join.
+      </li>
+      <li>
+        Like most peer-to-peer games, with "Direct Connections" on, players connect straight to each other, so everyone in the match can see each other's IP address.
+        With it off, players only connect to the relay server, which never shares anyone's IP with the other players. This makes it the more private choice for internet matches with people you don't know. But it comes at the cost of input lag, and it only really matters on an internet server. (VPNs still can leak IP addresses anyway.)
+        Your IP address can reveal your rough location and your internet provider, so as with any online game, be mindful of who you play with.
+      </li>
+    </ul>
+
+    <h3>Hosting a server</h3>
+    <ul>
+      <li>Only open the ports the <a href="#relay-server">relay server</a> needs, and don't forward ports to your machine that you don't need.</li>
+      <li>
+        It's more secure to run the relay server on a cloud server rather than your port-forwarded home machine. This keeps your home network separate, and keeps your home IP address private,
+        though with "Direct Connections" on, players in your matches still see each other's IPs.
+      </li>
+      <li>
+        Anyone who knows your server's address can create and join matches on it. If you host from home and forward ports on your router, that address is also
+        your home IP address, so only share it with people you know and trust.
+      </li>
+    </ul>
+  </section>
+
+  <section class="panel prose" id="troubleshooting">
+    <h2><span class="gem"></span>Troubleshooting<span class="gem"></span></h2>
+    <p>
+      If players can't create or join a match, work through these checks, roughly from most to least likely. If matches work but are laggy, see <a href="#direct-connection-troubleshooting">Direct connections not working</a>.
+    </p>
+
+    <h3 id="firewalls-and-antivirus">Firewalls and antivirus</h3>
+    <ul>
+      <li>
+        The most common culprit. The host's machine (or the relay server's machine) has to accept incoming connections on the <a href="#relay-server">relay server ports</a>.
+        On Windows, if you clicked away the firewall prompt the first time you hosted or joined, open "Allow an app through Windows Firewall" and make sure the game is allowed.
+      </li>
+      <li>For a standalone relay server on a cloud server, see the troubleshooting section of <a href="internet_server.html#troubleshooting">Hosting an Internet Server</a>.</li>
+      <li>On Windows, check your network is set to "Private" rather than "Public" in your network settings, since Windows blocks a lot more on public networks.</li>
+      <li>
+        On Mac, the game needs permission to use your local network, which it asks for the first time it connects. If you didn't allow it, the game says it couldn't reach the server, even though other apps can.
+        Turn the game on under System Settings &gt; Privacy &amp; Security &gt; Local Network, then restart it.
+      </li>
+      <li>Some antivirus programs have their own firewall, or block unknown programs from using the network. Try adding an exception for the game, or briefly disabling the antivirus to rule it out.</li>
+    </ul>
+
+    <h3>Check the IP address</h3>
+    <ul>
+      <li>
+        The IP shown in the lobby is a best guess, and can be wrong if the host's machine has several network adapters, i.e. from a VPN app or virtual machine software.
+        To list your real addresses, run <code>ipconfig</code> in a Command Prompt on Windows, <code>ip addr</code> in a terminal on Linux, or look in System Settings &gt; Network on Mac.
+        On a home network, the right one usually starts with <code>192.168.</code> or <code>10.</code>
+      </li>
+      <li>For VPN play, use the IP address shown in the VPN app, not the one shown in the game.</li>
+      <li>For internet play, double check the line in <code>servers.txt</code>: the address, a comma, then the name, with no other commas.</li>
+    </ul>
+
+    <h3>Test the connection</h3>
+    <ul>
+      <li>
+        Run <code>ping &lt;host's IP&gt;</code> in a Command Prompt or terminal. If it gets replies, the machines can reach each other, and the problem is likely a firewall or port.
+        No replies doesn't always mean no connection though, as Windows blocks incoming pings by default.
+      </li>
+      <li>
+        To check the relay server port directly, run <code>Test-NetConnection &lt;host's IP&gt; -Port 10000</code> in PowerShell on Windows, or <code>nc -vz &lt;host's IP&gt; 10000</code>
+        on Mac or Linux. If this fails while ping works, the port is blocked or not forwarded.
+      </li>
+      <li>Ping times also tell you how much lag to expect. Under 50 ms plays great, while 100 ms or more starts to feel sluggish. The in-game "Player List" colors pings the same way.</li>
+    </ul>
+
+    <h3>Check the relay server</h3>
+    <ul>
+      <li>
+        For internet play, make sure the relay server is still running. Its console window should show a line like "Running ... relay server, version ...", with no errors after it.
+        It saves what it's doing to a <code>logs</code> folder next to the relay server, and also prints it to that window if started with <code>--console-logs</code> (see <a href="#relay-logs">Logs and crashes</a>).
+      </li>
+      <li>Make sure the relay server's version matches the game version everyone is playing.</li>
+      <li>For a server behind a home router, check the router still forwards the ports to it. Routers can give the server machine a different local IP after a restart, which breaks the forwarding.</li>
+    </ul>
+
+    <h3 id="direct-connection-troubleshooting">Direct connections not working</h3>
+    <p>
+      If a match plays but feels laggier than your pings suggest, check whether your <a href="#direct-connections">direct connections</a> are actually working.
+      Without them, every input takes the trip through the relay server, which can add a lot of lag.
+    </p>
+    <ul>
+      <li>
+        In the in-game menu, open "Player List". The "Ping (DC)" column shows your ping to each player over a direct connection, and is only there if the match has direct connections on. "None" means you aren't directly connected to that player,
+        so your inputs to each other go through the relay server, whose ping is in the "Ping (Relay)" column. Connecting can take a little while after the match starts, so give it a minute before deciding it failed.
+      </li>
+      <li>Make sure the host turned on "Direct Connections" under "Netplay Settings" when creating the match.</li>
+      <li>
+        Each player's game has to accept incoming UDP on its direct connection port (11000 and up). On Windows, make sure the game is allowed through the firewall,
+        and that your network is set to "Private" (see <a href="#firewalls-and-antivirus">Firewalls and antivirus</a>).
+      </li>
+      <li>
+        On Mac, direct connections to players on your own network need the Local Network permission (see <a href="#firewalls-and-antivirus">Firewalls and antivirus</a>), even in internet matches where the relay server works fine.
+        If the game never asked and isn't listed under Local Network, macOS may still be blocking it. As a workaround, start the game from Terminal, which uses Terminal's permission instead:
+        <code>cd</code> into the app's <code>Contents/Resources</code> folder, then run <code>"../MacOS/Zelda Battle Royale"</code>.
+      </li>
+      <li>
+        In internet matches, players behind the same router connect over their local network. Players in different places need IPv6 on both ends, or routers that allow NAT hole punching.
+        Mobile hotspots, and some internet providers that share one public IP address between many customers, often block both, so those players fall back to the relay server. A <a href="#vpn">VPN app</a> gets around this.
+      </li>
+      <li>
+        Your game's log file, in the <code>logs</code> folder of your save folder (see <a href="how_to_play.html#errors-and-crashes">Errors and Crashes</a>), records every direct connection attempt.
+        Look for "Successfully connected via ..." or "Failed to connect via ...", which name the player and the way the game tried (IPv6, local network or IPv4 NAT punchthrough).
+        Only one of the two players starts each connection, while the other logs "Waiting for ... to connect", so check both players' logs.
+      </li>
+    </ul>
+
+    <h3>Other things to try</h3>
+    <ul>
+      <li>Make sure everyone is on the same version of the game.</li>
+      <li>Some public, guest, school and office networks stop devices from talking to each other. Try a VPN app instead, or a different network.</li>
+      <li>If connecting fails on a slow connection, set "Connect Wait Time" to "Long" in the general options.</li>
+      <li>If matches start but are very laggy or keep stalling, try a wired connection instead of Wi-Fi, and close anything else using the network heavily.</li>
+      <li>Still stuck? Your game's log file, in the <code>logs</code> folder of your save folder, records connection errors and can help pin down the problem.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer></footer>
+
+</body>
+</html>

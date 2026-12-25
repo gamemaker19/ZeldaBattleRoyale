@@ -1,0 +1,16 @@
+{
+  "name": "Sailor Moon",
+  "shortName": "S. Moon",
+  "author": "Gwenegade",
+  "file": "sailormoon.2.zspr",
+  "version": 2,
+  "vtversion": "30",
+  "tags": [
+    "Sailor Moon",
+    "Female",
+    "Cartoon"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Pony",
+  "author": "Botchos",
+  "file": "littlepony.1.zspr",
+  "version": 1,
+  "vtversion": "25",
+  "tags": [
+    "My Little Pony",
+    "Female",
+    "Animal"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Blue",
+  "author": "WiipartyU",
+  "file": "blue.1.zspr",
+  "version": 1,
+  "vtversion": "31.1",
+  "tags": [
+    "Pokemon",
+    "Male"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

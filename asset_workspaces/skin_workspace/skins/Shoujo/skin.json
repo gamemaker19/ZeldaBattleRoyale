@@ -1,0 +1,13 @@
+{
+  "name": "Shoujo",
+  "author": "JephWahl",
+  "file": "shoujo.1.zspr",
+  "version": 1,
+  "vtversion": "31.2",
+  "tags": [
+    "Personality"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

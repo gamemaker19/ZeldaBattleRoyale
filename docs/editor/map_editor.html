@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Map Editor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-root="" data-page="map_editor">
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main>
+    <div class="content">
+      <h1>Map Editor</h1>
+      <p class="lead">Create top-down 2D pixel art maps out of square tiles.</p>
+
+      <h2 id="overview">Overview</h2>
+      <p>The map editor only supports <strong>square</strong> tiles. Isometric or other angled tiles aren't supported.</p>
+      <p>Features:</p>
+      <ul>
+        <li>Create and modify tile-based maps from a set of square tiles. Every tile in a workspace's tileset is the same size. Layers are supported.</li>
+        <li>Place <strong>instances</strong> (game objects) in your map, such as entrances, chests and enemies.</li>
+        <li>Place <strong>zones</strong>, rectangular areas such as where the music changes or where the camera shouldn't scroll.</li>
+        <li>Set data on tiles, such as collision hitboxes and tags.</li>
+        <li>Create <strong>tile animations</strong>, lists of tiles that play as an animated tile.</li>
+        <li>Create <strong>tile clumps</strong>, groups of tiles the game treats as one thing, such as a bush you can cut. With small 8x8 tiles, one tile often can't hold a whole object.</li>
+      </ul>
+
+      <h2 id="terms">Terms and Concepts</h2>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td><strong>Tile</strong></td><td>A reusable NxN square of pixels with a unique id in its tileset, plus data such as a collision hitbox, transparent color and tags. Don't confuse it with a cell: a tile is the pigeon, a cell is the pigeonhole.</td></tr>
+        <tr><td><strong>Tile Data</strong></td><td>Everything on a tile besides its id and pixels: hitboxes, transparent color, tags and so on.</td></tr>
+        <tr><td><strong>Tileset</strong></td><td>All the tiles used by your map and scratch sections. Each tile has a unique id.</td></tr>
+        <tr><td><strong>Map</strong></td><td>Your workspace as a whole: a collection of related map sections, connected with Entrance instances.</td></tr>
+        <tr><td><strong>Map Section</strong></td><td>One area of the game world, like a scene in Unity or a room in GameMaker. It's a stack of tile grids (layers, with lower layers drawn below) plus entities. Every cell holds a tile; an empty cell holds the <strong>Transparent Tile</strong>, which has id 0.</td></tr>
+        <tr><td><strong>Scratch Section</strong></td><td>A section the game never uses, for drawing tile patterns to copy from. If you already have tileset PNGs, import them as scratch sections and use them as a tile palette. Also handy for laying out tile clumps and animations in one place.</td></tr>
+        <tr><td><strong>Section</strong></td><td>Either kind of section. Map and scratch sections work the same way.</td></tr>
+        <tr><td><strong>Cell</strong></td><td>A position in a section's tile grid, written (i, j) for row i and column j.</td></tr>
+        <tr><td><strong>Tile Instance</strong></td><td>A tile placed in a specific cell.</td></tr>
+        <tr><td><strong>Tile Animation</strong></td><td>A list of tile ids that play in order as an animated tile. Placing different tiles from the same animation lets copies of it play out of sync, which looks more natural.</td></tr>
+        <tr><td><strong>Tile Clump</strong></td><td>A 2D grid of tiles the game can detect as one object, such as cuttable grass or a liftable rock that's too big for one tile. A clump can turn into another clump, i.e. tall grass becoming cut grass. Clumps are much cheaper than instances, which matters when a map has huge fields of grass or bushes. See <a href="mapmaking/tile_clumps.html">Tile Clumps</a>.</td></tr>
+        <tr><td><strong>Instance</strong></td><td>A game object placed on the map that isn't a tile. The built-in Entrance type connects map sections, i.e. a house interior to the overworld.</td></tr>
+        <tr><td><strong>Zone</strong></td><td>A rectangular region of the map (in cell or pixel coordinates).</td></tr>
+        <tr><td><strong>Entity</strong></td><td>Umbrella term for instances and zones: things on the map that aren't tiles.</td></tr>
+      </table>
+
+      <h2 id="design">Design Choices</h2>
+
+      <h3 id="implicit-tileset">Implicit tileset</h3>
+      <p>Your tileset isn't laid out anywhere in the UI. It's defined by whatever tiles appear in your map and scratch sections. A real game can have tens of thousands of tiles, and listing them all in one place wouldn't be useful.</p>
+      <p>You can use scratch sections like the tileset panel of a traditional tile editor, but nothing stops you from drawing the same tile twice there, drawing patterns, or erasing tiles. Map and scratch sections are really the same thing; scratch sections just aren't used by the game, and sit beside the map canvas as a scratch pad for building patterns to copy.</p>
+      <p>To add new tiles, import a PNG as a map or scratch section, during first time setup or with the Import button above either section list. Tiles in the PNG must sit exactly on the tile grid (multiples of 8 pixels), with no offset or padding. The import adds every new tile to your tileset and reuses existing tiles whose pixels match.</p>
+
+      <h3 id="convention">Convention over configuration</h3>
+      <p>Many tile editors need a lot of setup before you can do anything. This one aims for a more artistic workflow. For example, to reuse a hill or tree, draw it once in a scratch canvas and copy it wherever you need it. There's no saved "tile pattern" to define first.</p>
+
+      <h3 id="focus">Focused on ZBR</h3>
+      <p>The editor is built for ZBR's needs rather than every kind of tile game, so it won't suit every project. It's simple enough to fork and adapt, though.</p>
+      <h2 id="first-time-setup">First Time Setup</h2>
+      <p>On launch, you'll be asked to create a new workspace or open an existing one.</p>
+      <ul>
+        <li><strong>Create a new workspace</strong> to import PNG images: tileset images, or even a finished map image with no separate tileset. Pick a folder to import every PNG in it, or a single PNG with "Browse File...". Use the "Scratch/Tileset" input to import them as scratch sections, or the "Map Section" input to import them as map sections. A single map section image is named <code>main</code>. Both build a tileset from the images. The game mode you pick sets the defaults in the new workspace's <code>map.json</code>, which you can change later in Map Properties.</li>
+        <li><strong>Open an existing workspace</strong>, such as one of the game's maps in the <code>Official Map Workspaces</code> folder that comes with the map editor (i.e. <code>lightworld_workspace</code>).</li>
+      </ul>
+      <p><em>Tip: start with a small easy map first, like a Gladiator one, to learn the basics.</em></p>
+
+      <h3 id="starting-point">Starting from an existing map</h3>
+      <p>The light and dark world maps already have a lot of tile animations and tile clumps (bushes, rocks, grass and so on) set up. To reuse them:</p>
+      <ol>
+        <li>Copy the workspace folder of the map closest to yours, i.e. <code>lightworld_workspace</code> or <code>darkworld_workspace</code> for an overworld, or one of the Gladiator maps' workspaces for an arena, and rename the copy <code>X_workspace</code>, where X is your map's name. Keep it outside the editor's folder, i.e. in <code>Documents/ZBR Editors/workspaces</code>, so it's safe when you update the editors. Name the folder you export to after your map too, so it doesn't replace the original (see <a href="workspaces_and_exporting.html#folder-names">Folder names</a>).</li>
+        <li>Open the copy and remove every map section and scratch section except the ones holding the tile animations and clumps.</li>
+        <li>Save, then run the <code>ru</code> script to remove the tiles nothing uses any more (see <a href="mapmaking/tile_cleanup.html">Tileset Cleanup</a>).</li>
+        <li>Build your map from there.</li>
+      </ol>
+      <p>When should you re-use and what map? It's a judgement call. Small indoor Gladiator maps may not need any reuse, as tile collision is quick to configure and it's more trouble to start from an existing map. Outdoor small maps have a little more justification due to diggable tile and flower tile animation configuration you'd copy over for free. Big maps should definitely re-use, and Light World is a good template for most overworlds (Ocarina of Time's tile data is a bit of a mess).</p>
+      <div class="note">
+        <p>There's currently no way to export just a subset of a tileset along with its animation and clump data, so copying a whole workspace and trimming it is the way to go.</p>
+      </div>
+      <p>See <a href="mapmaking/exporting_and_sharing.html#finished-map">What a finished map needs</a> for a checklist of things to do before your map can be played.</p>
+
+      <h2 id="interface">The Interface</h2>
+      <figure>
+        <img src="images/map_editor_interface.png" alt="The map editor window with its numbered areas">
+      </figure>
+      <ol>
+        <li><strong>Top Menu:</strong> file menu for creating or opening workspaces, plus the current workspace path.</li>
+        <li><strong>Map Section List:</strong> every map section in the workspace. Click one to switch to it. A section with unsaved changes has a * after its name.</li>
+        <li><strong>Mode-Specific Options:</strong> options and help text for the current mode (see <a href="#modes">Modes</a>).</li>
+        <li><strong>Map Section Canvas</strong> (or <strong>Map Canvas</strong>): where you select and paint tiles.</li>
+        <li><strong>Scratch Section Canvas</strong> (or <strong>Scratch Canvas</strong>): the same, for scratch sections.</li>
+        <li><strong>Scratch Section List:</strong> like the map section list, for scratch sections.</li>
+        <li><strong>Canvas Options:</strong> layers, section size and other canvas settings.</li>
+        <li><strong>General Section:</strong> save, export, undo, <a href="#properties">Section Properties and Map Properties</a>, display toggles, the mode switch and the script box.</li>
+        <li><strong>Selection-Specific Section:</strong> info and actions for what's selected (a tile, instance, zone, tile clump or tile animation).</li>
+      </ol>
+
+      <h3 id="modes">Modes</h3>
+      <p>The editor works in one of three modes. Each has its own hotkeys and behavior.</p>
+      <ul>
+        <li><strong>Paint Tiles:</strong> place, erase and fill tiles in your sections. This is where you build the world itself: terrain, plants, buildings and so on. Its tools are listed under "Paint Tile Tools" in the mode-specific options.</li>
+        <li><strong>Edit Tile Data:</strong> set data on tiles in your tileset, like collision hitboxes and tags, and manage tile clumps and animations. This mode leans on lots of hotkeys that would clash with the other modes. It doesn't change your sections, only the tiles they use.</li>
+        <li><strong>Edit Entities:</strong> add instances and zones to a section. Select them with <kbd>Right Click</kbd> (left click selects tiles), and move or resize them with the arrow keys.</li>
+      </ul>
+
+      <h3 id="properties">Section and Map Properties</h3>
+      <p><strong>Section Properties</strong> edits settings for the selected map section. They save with the section, and can be undone.</p>
+      <ul>
+        <li><strong>Music Key:</strong> the name of the track that plays in the section, from the game's music or your map's own <code>music</code> folder. See <a href="mapmaking/music.html">Map Music</a>.</li>
+        <li><strong>Gambling game / High stakes gambling game:</strong> chests in the section cost rupees to open and give a random rupee prize, like the treasure chest game. High stakes costs more and pays more. Bots don't play them. A section can only have one of the two.</li>
+        <li><strong>Hears master sword pull:</strong> players in this section hear the music while someone is pulling the Master Sword. The sword's own section always does.</li>
+        <li><strong>Allows flute:</strong> players can play the flute in this section, i.e. the section is thematically/lore-wise "outdoors" with an overhead sky that a bird can logically reach. On by default for <code>main</code>. A Gladiator map without <a href="mapmaking/drop_zones.html">drop tiles</a> never allows it.</li>
+        <li><strong>Main section child position:</strong> where the section's top left sits on the <code>main</code> section's grid (row, col), making it part of the overworld for the minimap and camera, and letting it take <a href="mapmaking/drop_zones.html">drops</a> from the main map. Leave both blank for a section that isn't, like an interior. Not shown for <code>main</code> itself.</li>
+        <li><strong>Black past edges:</strong> where the view goes past the section's edges, draw black instead of repeating an edge tile.</li>
+      </ul>
+      <p><strong>Map Properties</strong> edits the whole map's <code>map.json</code>. It saves to disk as soon as you press OK, and can't be undone.</p>
+      <ul>
+        <li><strong>Display Name:</strong> the name shown in the game's map picker. Blank uses the workspace folder name.</li>
+        <li><strong>Game Mode:</strong> Battle Royale or Gladiator.</li>
+        <li><strong>Hide storm in moon pearl mode / Moon pearl mode by default:</strong> moon pearl mode settings. The match creator can still change the mode.</li>
+        <li><strong>Storm Presets:</strong> each preset is a name line followed by <code>wait:</code> and <code>shrink:</code> lines, with a blank line between presets. Each phase halves the safe zone, and its values are the seconds before and during its shrink. One preset must be named <code>Default</code>. An optional <code>radius:</code> line sets the safe zone's radius after each phase instead, as a percentage of the starting circle's (which covers the whole map), i.e. <code>radius: 35</code> to fit a Gladiator arena's inner platform on the first phase. Leave a value blank (<code>40, , 10</code>) to keep the default there. Presets without a <code>radius:</code> line use <code>Default</code>'s, unless they have <code>radius: none</code>.</li>
+        <li><strong>Tips:</strong> map-specific tips shown on signs, alongside the game's general tips. A blank line separates the pages of a tip, and a <code>---</code> line separates tips.</li>
+        <li><strong>Spawn Configs:</strong> for Gladiator maps, which <code>SpawnPoint</code> instances each team setup uses, one per line, i.e. <code>1v1: e,b</code>.</li>
+      </ul>
+      <p>Hover over a field for more details.</p>
+
+      <h2 id="hotkeys">Common Hotkeys</h2>
+      <table>
+        <tr><th>Key</th><th>Action</th></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Undo</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Redo</td></tr>
+        <tr><td><kbd>Space</kbd> + move mouse</td><td>Pan the map or scratch canvas</td></tr>
+        <tr><td>Mouse wheel</td><td>Zoom in/out, centered on the mouse</td></tr>
+        <tr><td><kbd>K</kbd></td><td>Toggle focusing a canvas just by hovering over it</td></tr>
+        <tr><td><kbd>B</kbd> / <kbd>N</kbd></td><td>Toggle a box the size of the SNES's view (256x224 pixels, 32 columns by 28 rows) centered on the selected tiles, or with its top left there (or at the cursor, with none selected). Not in Edit Tile Data</td></tr>
+      </table>
+      <p>Some hotkeys only work once a canvas has focus. Left or right click on it first, or turn on hover focus with <kbd>K</kbd>. Each mode lists its own hotkeys in the mode-specific options section in the UI, so check those for their hotkeys.</p>
+
+      <h2 id="workflow">General Workflow</h2>
+      <ul>
+        <li><strong>Paint Tiles:</strong> select tiles and press <kbd>C</kbd> to copy them. This switches to the place tool, so you can paint the copied tiles by clicking on either canvas. Use the fill and erase tools for the rest. The scratch canvas works as a tile source and a scratch pad for patterns, but you can just as easily copy tiles from the map canvas.</li>
+        <li><strong>Edit Tile Data:</strong> select tiles and use hotkeys to set their collision hitboxes (square or diagonal), with hitbox indicators updating as you go. Tag tiles as "water", "stairs", "pit" and so on for the game to interpret. Create tile animations and clumps from selected tiles. It helps to keep the tiles for animations and clumps laid out in their own scratch sections.</li>
+        <li><strong>Edit Entities:</strong> pick an instance type and add instances like entrances to the map. Select tiles and turn the selection into a zone. A <code>MusicChange</code> zone plays the track it's named after (see <a href="mapmaking/music.html#music-zones">Map Music</a>). A <code>NoScroll</code> zone keeps the camera from scrolling over it, and is built for the SNES's 256x224 view, so by default the game ignores it whenever a match's bonus Camera Size or Allow Widescreen settings show more than that. Set its properties to a wider view width in pixels to keep applying it in views up to that wide, i.e. <code>522</code> for max widescreen (at 2x camera size the width counts double). An <code>Upgrade</code> zone makes an item upgrade fountain: items tossed into the fountain from the zone come back upgraded, if they can be. Put it on the tiles players stand on at the fountain's edge, not on the water, and set its properties to the direction they face to toss items in: <code>up</code>, <code>down</code>, <code>left</code> or <code>right</code>. Use one zone per side.</li>
+      </ul>
+
+      <h2 id="tile-tags">Tile Tags</h2>
+      <p>Tags tell the game how a tile behaves, beyond its collision hitbox. Set them in Edit Tile Data as a comma separated list, i.e. <code>pit,pitentrance</code>. The game only reads tags from tiles in the base layer, the one marked "(base)" in the layer list.</p>
+      <table>
+        <tr><th>Tag</th><th>What it does</th></tr>
+        <tr><td><code>ledgeleft</code>, <code>ledgeright</code>, <code>ledgeup</code>, <code>ledgedown</code></td><td>A ledge players can jump down off of in that direction. How far they fall is measured from the solid and slope tiles beyond the ledge, so the cliff face below it needs collision (or <code>ledgehc</code>).</td></tr>
+        <tr><td><code>ledgeul</code>, <code>ledgeur</code>, <code>ledgedl</code>, <code>ledgedr</code></td><td>The same, for diagonal ledges (up-left, up-right, down-left, down-right).</td></tr>
+        <tr><td><code>1</code> to <code>99</code> on a ledge</td><td>Sets how many tiles a straight ledge drops, instead of measuring it from the tiles beyond, i.e. <code>ledgedown,5</code>. The export refuses one whose landing is solid or off the section. Tags belong to the tile, so the number applies everywhere that ledge tile is used. To number just one spot, you'll usually need its own copy of the tile (<a href="mapmaking/guidelines_and_tips.html#layer-below">a tile variant or an invisible tile</a>).</td></tr>
+        <tr><td><code>ledgehc</code></td><td>"Ledge height contributor". Counts toward a ledge's drop height without needing collision, for cliff face tiles that aren't solid. Without it, a jump can land too early, on the cliff face.</td></tr>
+        <tr><td><code>slopeleft</code>, <code>sloperight</code>, <code>slopeup</code>, <code>slopedown</code>, <code>slopeul</code>, <code>slopeur</code>, <code>slopedl</code>, <code>slopedr</code></td><td>A solid hillside sloping down in that direction. Items and pickups resting on it slide down, projectiles fly over it going downhill like a ramp, and it counts toward the drop height of a ledge facing the same way.</td></tr>
+        <tr><td><code>water</code></td><td>Deep water. Players swim with Flippers; without them they jump back out to the last dry spot. Items falling in splash. Left out of the bot nav mesh and drop zones.</td></tr>
+        <tr><td><code>wfledge</code></td><td>The top edge of a waterfall, with no collision. Tag it <code>water,wfledge</code>. A swimmer touching it gets carried down the falls, too fast to swim back up, though they can still steer left and right. Only waterfalls falling down are supported.</td></tr>
+        <tr><td><code>wfslope</code></td><td>The falling water below a <code>wfledge</code>. Give it collision: swimmers being carried down pass through it, but it blocks everything else, so the falls can't be climbed from below.</td></tr>
+        <tr><td><code>swater</code></td><td>Shallow water. Players wade through it with splashing footsteps, and it puts out fire.</td></tr>
+        <tr><td><code>tallgrass</code></td><td>Tall grass players wade through, with rustling footsteps. Cutting and burning grass comes from <a href="mapmaking/tile_clumps.html">tile clumps</a>, not this tag.</td></tr>
+        <tr><td><code>steps</code></td><td>Steps that halve walking and dashing speed going up or down.</td></tr>
+        <tr><td><code>stair</code></td><td>The same as <code>steps</code>, plus stair footstep sounds.</td></tr>
+        <tr><td><code>pit</code></td><td>A pit. Players are pulled toward its center and fall in, taking damage and coming back at the last spot they stood, unless a falling Entrance there drops them into another section. Thrown objects fall through such an Entrance too. Left out of the bot nav mesh and drop zones.</td></tr>
+        <tr><td><code>pitentrance</code></td><td>Use with <code>pit</code> on pits that lead somewhere through a falling Entrance. Lets bots path into the pit on purpose, i.e. by jumping into it from a ledge.</td></tr>
+        <tr><td><code>spikes</code></td><td>Damages players standing on it.</td></tr>
+        <tr><td><code>cactus</code></td><td>Damages players who run into it. Give it collision.</td></tr>
+        <tr><td><code>invisible</code></td><td>Exported as fully transparent, so the tile only carries its data (collision, tags). See <a href="mapmaking/guidelines_and_tips.html#layer-below">Use a layer below the base layer</a>.</td></tr>
+        <tr><td><code>nopath</code></td><td>Keeps bots and the nav mesh off a tile they could otherwise walk on, and keeps drop zones off it.</td></tr>
+        <tr><td><code>projflyover</code></td><td>Projectiles and thrown objects fly over this tile even though it's solid, i.e. a low fence or table. Players still bump into it.</td></tr>
+        <tr><td><code>hookable</code></td><td>The Hookshot latches onto it and pulls the player over. Other solid tiles just bounce the hook back. On a <code>projflyover</code> tile, the hook still catches it.</td></tr>
+        <tr><td><code>diggable</code></td><td>Ground the Shovel can dig. Dig spots only go on diggable ground, and Land Mines only on diggable or <code>landmine</code> ground.</td></tr>
+        <tr><td><code>landmine</code></td><td>Land Mines can be buried here, like on <code>diggable</code> ground, but the Shovel can't dig it.</td></tr>
+        <tr><td><code>2</code> to <code>9</code></td><td>On a tile that isn't a ledge, picks a numbered variant of the sprites the tile spawns, i.e. a splash or wading sprite. A <code>swater</code> tile tagged <code>2</code> uses <code>wade_water2</code> instead of <code>wade_water</code>, for water of a different color.</td></tr>
+      </table>
+
+      <h2 id="instance-types">Instance Types</h2>
+      <p>Pick an instance type in Edit Entities, then set the instance's name and properties. The properties box shows the format for the selected type.</p>
+      <table>
+        <tr><th>Type</th><th>Properties</th><th>What it does</th></tr>
+        <tr><td><code>Entrance</code></td><td><code>masterSword</code>, <code>centerExit</code> (comma separated, or blank)</td><td>Connects map sections, i.e. a house door to its interior. Entrances link by name: each needs exactly one other entrance with the same name, in any section. <code>masterSword</code> makes sword rusher bots land near it. <code>centerExit</code> drops you at the center of the linked entrance instead of keeping your offset along this one, for when this side is wider than the other (i.e. under a bridge).</td></tr>
+        <tr><td><code>SpawnPoint</code></td><td>Facing direction: <code>up</code>, <code>down</code>, <code>left</code> or <code>right</code> (blank = down)</td><td>Where players start in a Gladiator map. Must be in the <code>main</code> section with a unique name, and map.json's spawn configs list them by name.</td></tr>
+        <tr><td><code>MasterSwordWoods</code></td><td>None</td><td>Where the Master Sword spawns (if not randomized). You should only have one of these if you decide to add it to your map.</td></tr>
+        <tr><td><code>FieldItem</code></td><td><code>&lt;item&gt;[,invertedY]</code>, i.e. <code>sword1,invertedY</code></td><td>An item lying on the ground for anyone to pick up. <code>invertedY</code> draws it upside down and stuck in the ground. Not placed if the match switches that item off.</td></tr>
+        <tr><td><code>ShopItem</code></td><td><code>&lt;item&gt;,&lt;price&gt;</code>, i.e. <code>redPotion,120</code> (blank = random)</td><td>An item for sale. Blank sells a random item, priced by its rarity.</td></tr>
+        <tr><td><code>Npc</code></td><td>First line: <code>&lt;sprite&gt;[,&lt;role&gt;][,stormImmune][,stormSprite=&lt;sprite&gt;]</code>, dialog on the lines after</td><td>A character players can talk to. Roles: <code>itemSalesman</code>, <code>fortuneTeller</code>, <code>itemSlotFairy</code>, <code>smithy</code>, <code>shootingGallery</code>. <code>itemSalesman</code> also takes <code>item=&lt;item&gt;,price=&lt;rupees&gt;</code>. Dialog can use <code>{price}</code>, and <code>{item}</code> for an item salesman. <code>stormImmune</code> keeps its form and lets it be talked to in the storm. <code>stormSprite</code> is the sprite shown in the storm (default <code>npc_dark_world</code>).</td></tr>
+        <tr><td><code>Fairy</code></td><td>None</td><td>A small fairy that wanders near where it's placed and heals whoever touches it.</td></tr>
+        <tr><td><code>BigFairy</code></td><td>None</td><td>A great fairy that fully restores the health and magic of the first player to touch her, then fades away.</td></tr>
+        <tr><td><code>Cucco</code></td><td>None</td><td>A chicken that wanders around. Players can pick it up and throw it.</td></tr>
+        <tr><td><code>Whirlpool</code></td><td>Sprite name (blank = <code>whirlpool</code>)</td><td>Swimming into one sends you out the other whirlpool with the same name. Each name needs exactly 2 in a section. Whirlpools only work within the same section. To connect different sections, use an Entrance instead, which is built for that.</td></tr>
+        <tr><td><code>MapSprite</code></td><td><code>&lt;sprite&gt;[,&lt;z order&gt;]</code>, z order <code>ground</code>, <code>below</code>, <code>actor</code>, <code>above</code> or <code>top</code> (blank = actor, sorted by y with characters)</td><td>A sprite animation with no collision or behavior, for decoration. Currently collision isn't supported. Use tiles if you need collision, as they're more performant and provide more consistant gameplay.</td></tr>
+        <tr><td><code>WorldNumber</code></td><td>A whole number</td><td>Draws the number on the map, i.e. the prize numbers in the light world's gambling games.</td></tr>
+        <tr><td><code>DropFloodFillMarker</code></td><td>None</td><td>A spot the <code>apd</code> script flood-fills from to build the drop tiles, where the battle bus and flute bird can drop players. See <a href="mapmaking/drop_zones.html">Drop Zones</a>.</td></tr>
+        <tr><td><code>FluteDropFloodFillMarker</code></td><td>None</td><td>The same, but its fill becomes flute-only drop tiles, where the battle bus can't drop players. See <a href="mapmaking/drop_zones.html">Drop Zones</a>.</td></tr>
+        <tr><td><code>Generic</code></td><td>None</td><td>Ignored by the game. Can be used for internal notes.</td></tr>
+      </table>
+      <p>Items are named by their item type, i.e. <code>sword1</code> or <code>redPotion</code>. Sprites are named by their sprite name, from the game's sprites or your map's own (see <a href="mapmaking/map_sprites.html">Map Sprites</a>).</p>
+
+      <h2 id="advanced-tile-fields">Advanced Tile Fields</h2>
+
+      <h3 id="tile-z-index">Z-index fields</h3>
+      <p>These fields let a single layer stand in for two, so a tile can draw over the player without you placing it on a separate layer. They save constant layer switching, help when a huge map would make extra layers slow in the editor, and work with tilesets that weren't drawn with transparent backgrounds for layering.</p>
+      <p>Set them in Edit Tile Data, in the selected tile data below the canvas. A tile uses at most one of them, so setting one clears the others. They only take effect on tiles in the base layer. Turn on Show: Tile Z Index to see which tiles use them.</p>
+      <table>
+        <tr><th>Field</th><th>What draws over players</th></tr>
+        <tr><td>Use same (<kbd>A</kbd> to set, <kbd>Z</kbd> to clear)</td><td>The whole tile.</td></tr>
+        <tr><td>Tile Above Id</td><td>A different tile, by its id, drawn in the same spot. The tile itself still draws underneath. Useful when only part of a tile should cover players and another tile already has just that part.</td></tr>
+        <tr><td>Z Index Mask Color</td><td>The tile, minus every pixel of this color (a hex color, i.e. <code>00ff00</code>), which stays underneath players. Useful for tilesets without transparent backgrounds, i.e. a tree's leaves cover players but the grass around them doesn't. Click a pixel on the canvas to see its hex color in Color Clicked.</td></tr>
+      </table>
+      <p>You can ignore these fields and use real layers instead. The game never sees them: export turns them into tiles in the layer just above the base layer, adding that layer if there isn't one. A tile it places there replaces whatever that layer already had in the same spot.</p>
+
+      <h3 id="tile-variants">Tile variants</h3>
+      <p>Tile data (hitbox, tags and the fields above) belongs to the tile, so every cell using it shares the same data. Importing a PNG reuses any existing tile with the same pixels, so one tile can end up in places that look alike but behave differently. Variants let those places have their own data. Some common cases:</p>
+      <ul>
+        <li><strong>Same pixels, different things:</strong> a plain dark green tile can be both the inside of a tree, which should be solid, and a shadow on the grass, which players walk over. A plain black tile can be the empty void around a cave, and also a dark doorway players walk into.</li>
+        <li><strong>One-off data in a few spots:</strong> a cliff tile that should only draw over players above a cave entrance, a ledge that needs a <a href="#tile-tags">number tag</a> for its drop in just one place, or a wall that should be <code>hookable</code> only in one room.</li>      </ul>
+      <p>To make one, select the cells and press <kbd>=</kbd> in Edit Tile Data (Add Tile Variant). The selected cells switch to a new copy of their tile with the same pixels and its own data, starting empty, so set its hitbox and tags again. Repeats of a tile in the selection share one copy, and cells outside the selection keep the original.</p>
+      <p>The editor doesn't record which tile a variant came from. The Variants field in the selected tile data lists every other tile with the same pixels, whether or not one was made from the other. A variant whose original was removed as unused (the <code>ru</code> script) has none listed.</p>
+      <p>Many variants get confusing, since identical-looking tiles behave differently. Often <a href="mapmaking/guidelines_and_tips.html#layer-below">a layer below the base layer</a> works better.</p>
+    </div>
+  </main>
+</div>
+<script src="nav.js"></script>
+</body>
+</html>

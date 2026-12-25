@@ -1,0 +1,14 @@
+{
+  "name": "Shuppet",
+  "author": "kan",
+  "file": "shuppet.2.zspr",
+  "version": 2,
+  "vtversion": "30",
+  "tags": [
+    "Pokemon",
+    "Ghost"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

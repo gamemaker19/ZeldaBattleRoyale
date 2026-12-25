@@ -1,0 +1,61 @@
+{
+  "layers": [
+    {
+      "tileGrid": "IAA/ALQctBy0HLQctBy0HLUcthy3HLocuhy4HLccuhy6HLgctxy6HLocuBy2HLkctBy0HLQctBy0HLQctBy0HLQctBy0HLQctBy0HLQctRy2HLccuhy7HLwcuhy6HLscvBy6HLocuxy8HLocuBy2HLkctBy0HLQctBy0HLQctBy0HLQctBy0HLQctBy1HLYctxy6HL0cvhy/HMAcvRy+HL8cwBy9HL4cvxzAHLocuBy2HLkctBy0HLQctBy0HLQctBy0HLQctBy0HLUcthy3HLocuxzBHMIcwxzEHMEcwhzDHMQcwRzCHMMcxBy8HLocuBy2HLkctBy0HLQctBy0HLQctBy0HLQctRy2HLccuhy9HL4cxRzGHMccyBzFHMYcxxzIHMUcxhzHHMgcvxzAHLocuBy2HLkctBy0HLQctBy0HLQctBy1HLYctxy6HLscwRzCHCANyRzKHCANIA3JHMocIA0gDckcyhwgDcMcxBy8HLocuBy2HLkctBy0HLQctBy0HLUcthy3HLocvRy+HMUcxhzLHK0MrQzMHMscrQytDMwcyxytDK0MzBzHHMgcvxzAHLocuBy2HLkctBy0HLQctBy2HLccuhy7HMEcwhwgDckcrQytDK0MrQy2DLcMrQytDK0MrQytDK0MyhwgDcMcxBy8HLocuBy2HLkctBy0HLQctxy6HL0cvhzFHMYcyxytDLYMtwytDK0MrQytDK0MrQytDK0MrQytDK0MzBzHHMgcvxzAHLocuBy2HLkctBy0HLoczRzOHM8cIA3JHNEMtwytDK0MrQytDK0MrQzRDK0MrQytDK0MrQytDK0MyhwgDcMcxBy8HLocuBy2HLkctBy6HNEc0hzTHMscrQy2DNEMrQytDK0MrQytDK0Mtgy3DK0MrQytDK0MrQytDK0MzBzHHMgcvxzAHLocuBy2HLkcuhzUHNUc1hzXHK0MrQytDK0M2BzZHNkc2RzZHNoc2hzaHNoc2hzaHNscrQytDK0MyhwgDcMcxBy8HLocuBy2HLoc3BzdHN4cyRytDK0MrQzYHN8c4BzhHOAc4RzgHOEc4BzhHOAc4RziHNscrQytDK0MzBzHHMgcvxzAHLocuBy6HOMc5BwgDdccrQytDNgc3xzlHOYc5hzmHOYc5hzmHOYc5hzmHOYc5xziHNscrQytDK0MyhwgDcMcxBy8HLoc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"
+    }
+  ],
+  "instances": [
+    {
+      "name": "w5",
+      "pos": {
+        "x": 136,
+        "y": 496
+      },
+      "instanceType": "Entrance",
+      "entranceData": {
+        "direction": "up"
+      }
+    },
+    {
+      "name": "MasterSwordWoods",
+      "pos": {
+        "x": 120,
+        "y": 133
+      },
+      "instanceType": "MasterSwordWoods"
+    }
+  ],
+  "zones": [],
+  "defaultMusicName": "lost_woods",
+  "navMesh": {
+    "nodes": [
+      {
+        "id": 0,
+        "type": 0,
+        "coords": {
+          "i": 29,
+          "j": 15
+        },
+        "neighbors": [
+          1
+        ]
+      },
+      {
+        "id": 1,
+        "type": 1,
+        "coords": {
+          "i": 59,
+          "j": 16
+        },
+        "neighbors": [
+          0
+        ],
+        "entranceName": "w5"
+      }
+    ]
+  },
+  "dropData": {
+    "dropTileCoordHashes": [],
+    "fluteDropTileCoordHashes": []
+  }
+}

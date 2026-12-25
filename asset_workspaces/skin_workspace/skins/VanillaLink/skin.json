@@ -1,0 +1,16 @@
+{
+  "name": "VanillaLink",
+  "shortName": "VN Link",
+  "author": "Gwenegade",
+  "file": "vanillalink.2.zspr",
+  "version": 2,
+  "vtversion": "30",
+  "tags": [
+    "Link",
+    "Male",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

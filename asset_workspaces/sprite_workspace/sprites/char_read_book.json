@@ -1,0 +1,41 @@
+{
+  "spritesheetName": "char.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 344,
+        "y1": 56,
+        "x2": 361,
+        "y2": 80
+      },
+      "duration": 10000,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": -12,
+            "y": -12
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 1,
+            "y1": 27,
+            "x2": 11,
+            "y2": 43
+          },
+          "tags": "book",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "once"
+}

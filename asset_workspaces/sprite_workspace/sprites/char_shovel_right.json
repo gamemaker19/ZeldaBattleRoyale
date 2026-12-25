@@ -1,0 +1,225 @@
+{
+  "spritesheetName": "char.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 993,
+        "y1": 83,
+        "x2": 1010,
+        "y2": 107
+      },
+      "duration": 1,
+      "offset": {
+        "x": -2,
+        "y": -1
+      },
+      "hitboxes": [
+        {
+          "tags": "shield1",
+          "rect": {
+            "x1": 5,
+            "y1": -5,
+            "x2": 9,
+            "y2": 5
+          }
+        },
+        {
+          "tags": "shield2",
+          "rect": {
+            "x1": 5,
+            "y1": -6,
+            "x2": 9,
+            "y2": 6
+          }
+        },
+        {
+          "tags": "shield3",
+          "rect": {
+            "x1": 5,
+            "y1": -8,
+            "x2": 9,
+            "y2": 6
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 5,
+            "y": -5
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 37,
+            "y1": 239,
+            "x2": 41,
+            "y2": 249
+          },
+          "tags": "shield1",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 5,
+            "y": -6
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 20,
+            "y1": 251,
+            "x2": 24,
+            "y2": 263
+          },
+          "tags": "shield2",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": 5,
+            "y": -8
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 22,
+            "y1": 265,
+            "x2": 26,
+            "y2": 279
+          },
+          "tags": "shield3",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 363,
+        "y1": 56,
+        "x2": 379,
+        "y2": 81
+      },
+      "duration": 8,
+      "offset": {
+        "x": -1,
+        "y": -2
+      },
+      "hitboxes": [],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 0,
+            "y": 3
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 10,
+            "y1": 282,
+            "x2": 19,
+            "y2": 291
+          },
+          "tags": "shovel",
+          "zIndex": 0
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 381,
+        "y1": 56,
+        "x2": 397,
+        "y2": 80
+      },
+      "duration": 19,
+      "offset": {
+        "x": -1,
+        "y": -1
+      },
+      "hitboxes": [],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 4,
+            "y": 4
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 10,
+            "y1": 282,
+            "x2": 19,
+            "y2": 291
+          },
+          "tags": "shovel",
+          "zIndex": 0
+        },
+        {
+          "pos": {
+            "x": 7,
+            "y": 7
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 23,
+            "y1": 284,
+            "x2": 33,
+            "y2": 290
+          },
+          "tags": "dirt",
+          "zIndex": 0
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 399,
+        "y1": 56,
+        "x2": 416,
+        "y2": 80
+      },
+      "duration": 17,
+      "offset": {
+        "x": -2,
+        "y": -1
+      },
+      "hitboxes": [],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": -8,
+            "y": -16
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 1,
+            "y1": 282,
+            "x2": 8,
+            "y2": 289
+          },
+          "tags": "shovel",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": -20,
+            "y": -21
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 37,
+            "y1": 283,
+            "x2": 51,
+            "y2": 290
+          },
+          "tags": "dirt",
+          "zIndex": 0
+        }
+      ],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "once"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Captain Novolin",
+  "shortName": "Novolin",
+  "author": "Fragger",
+  "file": "captain-novolin.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.10",
+  "tags": [
+    "Captain Novolin",
+    "Male"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

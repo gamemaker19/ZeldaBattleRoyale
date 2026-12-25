@@ -1,0 +1,17 @@
+{
+  "name": "Dark Link (Tunic)",
+  "shortName": "Dark Link",
+  "author": "Damon",
+  "file": "darklink-tunic.1.zspr",
+  "version": 1,
+  "vtversion": "28",
+  "tags": [
+    "Link",
+    "Male",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Clyde",
+  "author": "Artheau",
+  "file": "clyde.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "Pac-man",
+    "Namco",
+    "Ghost"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

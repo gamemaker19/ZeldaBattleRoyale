@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../styles.css">
+<script src="../site.js" defer></script>
+<link rel="shortcut icon" href="../icon.png" />
+<title>Swords - The Legend of Zelda: Battle Royale</title>
+</head>
+<body>
+
+<header id="hero"></header>
+
+<main id="content">
+
+  <section class="panel prose">
+    <h2><span class="gem"></span>Swords<span class="gem"></span></h2>
+    <p>Swords are the basic, trusty melee weapon. If you have one in your inventory, swing it with [C].</p>
+
+    <h3>How swords work</h3>
+    <ul>
+      <li>[C] always swings the best sword you own. Swords are passive, so they don't need to be selected in your item slots.</li>
+      <li>Keep holding [C] after a swing for about a second to charge a <strong>spin attack</strong>, then release it to spin. A spin does double the damage of a swing.</li>
+      <li>While charging the spin attack, you can poke enemies or bushes by running into them, dealing normal swing damage.</li>
+      <li>With the <a href="pegasus_boots.html">Pegasus Boots</a>, dashing into someone with your sword out is a <strong>dash attack</strong>, which does the same damage as a swing.</li>
+      <li>With the Master Sword or better, swinging at full health also fires a <strong>sword beam</strong> that flies forward for half a heart. You can only have one beam out at a time.</li>
+      <li>Swords cut grass and bushes, which can drop pickups, and they'll hit anyone <a href="../map_features.html#bushes">hiding in a bush</a>.</li>
+      <li>Mashing [C] tires you out. After a couple of rapid swings, each one adds a short delay before the next, so avoid mashing the attack key.</li>
+      <li>Enemy sword swings and shields block your own sword swings from the front, and the clash knocks you back.</li>
+    </ul>
+
+    <table class="keys">
+      <caption>Damage in hearts, before mails</caption>
+      <tr><th>Sword</th><th>Swing</th><th>Spin attack</th><th>Dash attack</th><th>Sword beam</th></tr>
+      <tr><td>Fighter's Sword</td><td>&frac12;</td><td>1</td><td>&frac12;</td><td>&ndash;</td></tr>
+      <tr><td>Master Sword</td><td>1</td><td>2</td><td>1</td><td>&frac12;</td></tr>
+      <tr><td>Tempered Sword</td><td>1&frac12;</td><td>3</td><td>1&frac12;</td><td>&frac12;</td></tr>
+      <tr><td>Golden Sword</td><td>2</td><td>4</td><td>2</td><td>&frac12;</td></tr>
+    </table>
+
+    <div class="item-variant" id="fighters_sword">
+      <div class="variant-title">
+        <span class="item-icon" style="--i: 0"></span>
+        <h3>Fighter's Sword</h3>
+      </div>
+      <dl class="item-stats" data-rarity="Very common" data-damage="&frac12; (swing)"></dl>
+      <p>
+        The basic sword, and one of the most common items in chests, so most players find one early. At half a heart per swing it's weak, so make your
+        spin attacks count. <a href="magic_powder.html">Magic Powder</a> sprinkled on one lying on the ground turns it into a
+        <a href="shields.html#fighters_shield">Fighter's Shield</a>, and back.
+      </p>
+    </div>
+
+    <div class="item-variant" id="master_sword">
+      <div class="variant-title">
+        <span class="item-icon" style="--i: 1"></span>
+        <h3>Master Sword</h3>
+      </div>
+      <dl class="item-stats" data-rarity="Uncommon (randomized)" data-damage="1 (swing), &frac12; (beam)"></dl>
+      <p>
+        The Blade of Evil's Bane. It does double the Fighter's Sword's damage, has much greater reach, and fires sword beams at full health.
+      </p>
+      <p>
+        By default there's only one Master Sword per match, resting in its pedestal: deep in the Lost Woods on the Light World map, or in the Temple of Time
+        in the Ocarina of Time map. Press [X] at the pedestal to claim it. You need an empty slot, and you can't pull it in your helpless form. The pull takes about 8
+        seconds, and you'll hold the sword up for a few more before you can move, so make sure nobody's around, because everyone nearby hears it happening and will come for you.
+        If someone shows up, press [C] to let go, which works until the sword starts to come loose.
+        Attacks won't knock you off it, but being stunned or frozen will. Once claimed, everyone will see who has it on their minimap, as well as on the screen via a flashing sword icon above their head.
+      </p>
+      <p>
+        Kills with the Master Sword, including its spins, dash attacks and beams, make it grow into the
+        <a href="#tempered_sword">Tempered Sword</a>, then the <a href="#golden_sword">Golden Sword</a>. The kills needed depend on how many players (bots included) the match started with. Once it's the Tempered Sword, it takes twice as many more kills on top of those to become the Golden Sword, i.e. with 20 or fewer players, 2 kills make it the Tempered Sword and 4 more (6 in all) the Golden Sword. Like any item, it drops when its holder
+        is defeated. Whenever it's dropped, it keeps its level, but its kills toward the next level start over.
+        <a href="../how_to_play.html#custom-settings">Custom Settings</a> can change how many kills it takes, or limit how far it can grow.
+      </p>
+      <table class="keys">
+        <caption>Master Sword kills needed</caption>
+        <tr><th>Players</th><th>To Tempered Sword</th><th>Then to Golden Sword</th></tr>
+        <tr><td>1-20</td><td>2</td><td>4</td></tr>
+        <tr><td>21-40</td><td>3</td><td>6</td></tr>
+        <tr><td>41-60</td><td>4</td><td>8</td></tr>
+        <tr><td>61-80</td><td>5</td><td>10</td></tr>
+        <tr><td>81-100</td><td>6</td><td>12</td></tr>
+      </table>
+      <p>
+        On maps without a pedestal, like the Dark World, or with the Master Sword set to randomized in Custom Settings, it turns up in chests instead.
+        Randomized Master Swords aren't tracked on the map and don't grow with kills. If you don't want to play with Master Swords running amok on the map at all, remember you can always set Master Sword Mode to Disabled in Master Sword Settings, or set it to Randomized and turn off only certain upgraded tiers in the Item Switch. A tier that's turned off can't be reached through the <a href="../map_features.html#smithy">smithy</a> or an <a href="../map_features.html#upgrade-fountain">item upgrade fairy fountain</a> either.
+      </p>
+    </div>
+
+    <div class="item-variant" id="tempered_sword">
+      <div class="variant-title">
+        <span class="item-icon" style="--i: 2"></span>
+        <h3>Tempered Sword</h3>
+      </div>
+      <dl class="item-stats" data-rarity="Rare (randomized)" data-damage="1&frac12; (swing), &frac12; (beam)"></dl>
+      <p>
+        A stronger, upgraded Master Sword, at a heart and a half per swing. Get one by scoring <a href="#master_sword">enough kills</a> with the pedestal's Master Sword (non-randomized mode only), or by paying the
+        <a href="../map_features.html#smithy">smithy</a> 100 rupees to temper it (both randomized and non-randomized modes). With a randomized Master Sword, it can also turn up in chests.
+      </p>
+    </div>
+
+    <div class="item-variant" id="golden_sword">
+      <div class="variant-title">
+        <span class="item-icon" style="--i: 3"></span>
+        <h3>Golden Sword</h3>
+      </div>
+      <dl class="item-stats" data-rarity="Very rare (randomized)" data-damage="2 (swing), &frac12; (beam)"></dl>
+      <p>
+        The strongest, fully-upgraded Master Sword. Two hearts per swing and four per spin make it the deadliest melee weapon in the game. Get one by
+        scoring <a href="#master_sword">enough kills</a> with the pedestal's Master Sword (non-randomized mode only), or by tossing a Tempered Sword into an
+        <a href="../map_features.html#upgrade-fountain">item upgrade fairy fountain</a> (both randomized and non-randomized modes). With a randomized Master Sword, it can also turn up in chests.
+      </p>
+    </div>
+
+    <h3>Strategy</h3>
+    <p>A sword should be considered your default go-to weapon. In most matches you'll want some sword in your inventory - its reliability in combat and pickup farming utility is too useful to ignore. Dropping a Fighter's Sword for a Hammer is sometimes an option, but you'll rarely ever want to drop a Master Sword or above.</p>
+    <p>Swords can leave you open due to melee range, so try stunning foes first with a <a href="boomerangs.html">Boomerang</a>, <a href="hookshot.html">Hookshot</a> or <a href="medallions.html#quake">Quake</a>. You'll have to close in on them quickly, since the stun knocks them back, but you should have time to get a quick swing if you're fast enough.</p>
+    <p>Spin attacks deal massive damage and are tempting, but are risky and leave you vulnerable if you miss, and opponents can simply move away from you as you charge. Try cornering foes in narrow sections of map, catch foes jumping down ledges, or in team modes, have an ally stun them first while you're already charged. Your own stun into a spin attack isn't feasible as the spin attack takes too long to charge, unless you hit someone with a boomerang on the way back, which can make for a good, skillful combo.</p>
+    <p>Claiming the Master Sword from its pedastel can snowball a match, but the pull leaves you open, so make sure the area's safe first. Remember that many opponents will be trying to do the same. With the Master Sword or better, try to keep your health full to continue using sword beams, which are a great zoning tool. Recover from chip damage by farming hearts from bushes, pots, grass, etc. Carry potions and fairies too if you can get a hold of them, but don't use them just to recover chip damage - they're too valuable for that in most cases.</p>
+    <h3>Checks and counters</h3>
+    <ul>
+      <li><a href="mails.html">Mails</a> take the edge off every hit. For example, a fully upgraded, golden Master Sword is extremely powerful, but the red mail will reduce its damage to base Master Sword levels, making it more managable.</li>
+      <li>A <a href="shields.html">shield</a> blocks swings from the front, so keep facing a sword user, or circle around one who's blocking.</li>
+      <li>Ranged items like the <a href="bows.html">bow</a> and <a href="fire_rod.html">fire rod</a> let you fight a sword user without stepping into their reach.</li>
+      <li>Carry a magic shield (or even better, a mirror shield) to stop sword beam spammers cold, or apply some chip damage to stop the beams.</li>
+      <li>Carry plenty of healing items or fairies if you're outmatched in weaponry.</li>
+      <li>The Master Sword's holder shows up on your map, so you can see them coming, or ambush them and take the sword for yourself.</li>
+      <li>Form a temporary truce with other opponents to gang up on the Master Sword wielder!</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer></footer>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "Guandar",
+  "author": "MoeChicken",
+  "file": "guandar.1.zspr",
+  "version": 1,
+  "vtversion": "31.2",
+  "tags": [
+    "Chrono Trigger",
+    "Enemy"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

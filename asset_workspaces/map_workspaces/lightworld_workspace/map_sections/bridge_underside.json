@@ -1,0 +1,101 @@
+{
+  "layers": [
+    {
+      "tileGrid": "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"
+    }
+  ],
+  "instances": [
+    {
+      "name": "67",
+      "properties": "centerExit",
+      "pos": {
+        "x": 260,
+        "y": 144
+      },
+      "instanceType": "Entrance",
+      "entranceData": {
+        "direction": "left",
+        "width": "16",
+        "height": "100"
+      }
+    }
+  ],
+  "zones": [],
+  "defaultMusicName": "overworld.50",
+  "navMesh": {
+    "nodes": [
+      {
+        "id": 0,
+        "type": 0,
+        "coords": {
+          "i": 9,
+          "j": 15
+        },
+        "neighbors": [
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "id": 1,
+        "type": 0,
+        "coords": {
+          "i": 16,
+          "j": 15
+        },
+        "neighbors": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": 2,
+        "type": 1,
+        "coords": {
+          "i": 17,
+          "j": 29
+        },
+        "neighbors": [
+          1
+        ],
+        "entranceName": "67"
+      },
+      {
+        "id": 3,
+        "type": 2,
+        "coords": {
+          "i": 7,
+          "j": 12
+        },
+        "neighbors": [
+          0
+        ],
+        "chestCoords": {
+          "i": 4,
+          "j": 11
+        }
+      },
+      {
+        "id": 4,
+        "type": 2,
+        "coords": {
+          "i": 7,
+          "j": 18
+        },
+        "neighbors": [
+          0
+        ],
+        "chestCoords": {
+          "i": 4,
+          "j": 17
+        }
+      }
+    ]
+  },
+  "dropData": {
+    "dropTileCoordHashes": [],
+    "fluteDropTileCoordHashes": []
+  },
+  "blackPastEdges": true
+}

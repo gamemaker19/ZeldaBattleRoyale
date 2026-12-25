@@ -1,0 +1,25 @@
+{
+  "spritesheetName": "map_small.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 85,
+        "y2": 85
+      },
+      "duration": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "botright",
+  "wrapMode": "once"
+}

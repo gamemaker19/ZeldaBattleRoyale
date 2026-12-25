@@ -1,0 +1,16 @@
+{
+  "name": "Homer Simpson",
+  "shortName": "Homer",
+  "author": "Fwiller",
+  "file": "homer.1.zspr",
+  "version": 1,
+  "vtversion": "31",
+  "tags": [
+    "Simpsons",
+    "Male"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

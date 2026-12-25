@@ -1,0 +1,54 @@
+Frame time run log (ROYALE2D_FRAME_TIMES, see "Performance analysis" in ../agentic_loops.md). Newest first.
+Each entry is a baseline for later runs: rerun the same scenario, build, window and env vars, and compare. Runs with
+ROYALE2D_UNLIMITED_FPS=1 show how fast the game can go and how much the GPU holds it back, but only on this machine's GPU. The sim
+window is in sim seconds, so runs at different speeds measure the same part of the match.
+Builds are -c Debug -p:Optimize=true -p:TieredCompilation=false. Machine: the dev's desktop (NVIDIA GPU). Times are local (UTC-5).
+
+2026-12-24 10:40, classic view
+  Same scenarios and settings as the entry below, but the window was 1536x1344, not 1280x1120
+  PairwiseFights:99, two runs: 259 / 279 fps, 9 / 6 of 1201 frames over 16.7 ms. avg/p95/p99 ms: update 3.11/5.16/13.48 and 2.88/4.22/12.51,
+  render 0.70/1.15/3.24 and 0.66/0.82/1.85, whole frame 3.86/6.35/14.96 and 3.59/5.11/13.67. Draw calls avg 20
+  OfflineWithBots:99, two runs: 338 / 342 fps, 1 / 1 frames over 16.7 ms. avg/p95/p99 ms: update 2.61/3.31/6.13 and 2.59/3.81/6.23, render
+  0.30/0.47/0.56 and 0.28/0.46/0.53, whole frame 2.96/3.74/6.69 and 2.92/4.14/6.86. Draw calls avg 10. The frame over budget is the same
+  one in both runs (990 of the window), about 31 ms of render, cause not looked into
+  Average fps is about 3% (OfflineWithBots) and 9% (PairwiseFights) under 12-21. PairwiseFights' two runs are 7% apart, and gameplay changes since
+  (roll spam, stun knockback) make its fights play out differently, so a small regression is neither shown nor ruled out
+
+2026-12-21 13:45, classic view, first baselines for these scenarios
+  ROYALE2D_DEBUG_SCENARIO = "PairwiseFights:99", ROYALE2D_FRAME_TIMES = "15,20", ROYALE2D_UNLIMITED_FPS = "1", window 1280x1120. Two runs:
+  301 / 290 fps, 4 / 6 of 1201 frames over 16.7 ms. avg/p95/p99 ms: update 2.73/3.41/8.89 and 2.84/4.09/11.37, render 0.55/0.67/1.23 and
+  0.56/0.72/1.47, whole frame 3.32/4.20/9.57 and 3.45/4.95/12.04. Draw calls avg 20
+  ROYALE2D_DEBUG_SCENARIO = "OfflineWithBots:99", same settings. Two runs: 348 / 355 fps, 1 / 2 frames over 16.7 ms. avg/p95/p99 ms: update
+  2.54/3.30/6.17 and 2.49/3.23/6.12, render 0.29/0.48/0.57 (both), whole frame 2.87/3.75/6.67 and 2.82/3.59/6.73. Draw calls avg 10
+
+2026-12-21 13:00, with the GetTier alloc fix, classic view, rerun with nothing else editing the repo
+  Same settings as below. Three runs: 130 / 142 / 135 fps, update avg 5.27 / 4.93 / 4.99, render 2.38 / 2.06 / 2.40, draw calls 163 / 141 / 164
+  The rise over 12-07 isn't noise, but comes from outside the code (assets exports, map data, saved options or the machine's memory, which changed
+  since 12-07), so compare only against entries from 12-21 on. CPU capture alongside: main thread 528 ms/s (12-07: 440), World.Update 349 ms/s
+  (12-07: 285)
+
+2026-12-21 12:45 (with the GetTier alloc fix in runs 3-5), classic view
+  ROYALE2D_DEBUG_SCENARIO = "CrowdBrawl:99", ROYALE2D_FRAME_TIMES = "15,20", ROYALE2D_UNLIMITED_FPS = "1", window 1280x1120
+  Five runs: 126 to 156 fps. Update avg 4.71 / 4.72 (before the fix), 5.16 / 5.27 / 5.14 (after), render 1.7 to 2.4, draw calls avg 110 to 168
+  Regression vs 12-07 (update 3.11, render 1.46, draw calls 33.9): sim about 50% slower, cause not found. Skins off and
+  FieldItemsDrawBelowActors/CollectablesDrawBelowActors on didn't explain it (update 4.9 to 5.4 either way). Draw calls swing a lot run to run
+  (one FieldItemsDrawBelowActors run averaged 27). CPU capture: main thread 601 ms/s vs 440, World.Update 394 ms/s vs 285, with the same
+  top costs as 12-07 (collisions, field item and char moves) each a bit higher, and the draw order sort 4.9s vs about 2.5s
+
+2026-12-07 10:55, most pixels
+  ROYALE2D_DEBUG_SCENARIO = "CrowdBrawl:99", ROYALE2D_FRAME_TIMES = "15,20", ROYALE2D_UNLIMITED_FPS = "1", ROYALE2D_WIDE_VIEW = "2,fullscreen"
+  Full screen 3840x2160 (4K), view 796x448 world pixels (zoom 2). 190.2 fps, 1 of 1201 frames over 16.7 ms. avg/p95/p99 ms:
+  update 3.31/3.92/4.42, render 1.90/2.10/2.35, display 0.03/0.05/0.06, whole frame 5.26/6.04/6.81. Draw calls avg 39.0, max 48
+  3x the pixels of the 2560x1080 run below with no GPU cost to show: Display stays near zero and fps is the same within noise
+
+2026-12-07 10:53, largest view
+  ROYALE2D_DEBUG_SCENARIO = "CrowdBrawl:99", ROYALE2D_FRAME_TIMES = "15,20", ROYALE2D_UNLIMITED_FPS = "1", ROYALE2D_WIDE_VIEW = "2,2560x1080"
+  View 1044x448 world pixels (zoom 2, 21:9), about 8x the classic 256x224. 186.8 fps, 1 of 1201 frames over 16.7 ms. avg/p95/p99 ms:
+  update 3.32/3.83/4.40, render 1.99/2.18/2.49, display 0.03/0.04/0.06, whole frame 5.35/6.05/6.88. Draw calls avg 48.3, max 56
+  Compared with the classic view below: 8x the area costs about 0.5 ms more render and 14 more draw calls, and the GPU still keeps up
+
+2026-12-07 10:49, classic view
+  ROYALE2D_DEBUG_SCENARIO = "CrowdBrawl:99", ROYALE2D_FRAME_TIMES = "15,20", ROYALE2D_UNLIMITED_FPS = "1", windowed at the dev's window size
+  216.8 fps, sim at 361% of real time, 1 of 1201 frames over 16.7 ms. avg/p95/p99 ms: update 3.11/3.66/4.31, render 1.46/1.62/1.83,
+  display 0.03/0.04/0.05, whole frame 4.61/5.31/6.25. Draw calls avg 33.9, max 45
+  The GPU keeps up even uncapped: Display stays near zero and render time is mostly CPU, so the sim is still the main cost

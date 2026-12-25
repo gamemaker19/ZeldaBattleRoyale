@@ -1,0 +1,15 @@
+{
+  "name": "Cirno",
+  "author": "Achy",
+  "file": "cirno.1.zspr",
+  "version": 1,
+  "vtversion": "26.2",
+  "tags": [
+    "Touhou Project",
+    "Female"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

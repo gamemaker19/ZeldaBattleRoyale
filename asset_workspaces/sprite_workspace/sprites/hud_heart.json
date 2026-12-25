@@ -1,0 +1,57 @@
+{
+  "spritesheetName": "menu.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 332,
+        "y1": 247,
+        "x2": 339,
+        "y2": 254
+      },
+      "duration": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 340,
+        "y1": 247,
+        "x2": 347,
+        "y2": 254
+      },
+      "duration": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 348,
+        "y1": 247,
+        "x2": 355,
+        "y2": 254
+      },
+      "duration": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "topleft",
+  "wrapMode": "once"
+}

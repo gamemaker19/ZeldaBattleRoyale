@@ -1,0 +1,16 @@
+{
+  "name": "Sonic the Hedgehog",
+  "shortName": "Sonic",
+  "author": "Osaka",
+  "file": "sonic.1.zspr",
+  "version": 1,
+  "vtversion": "28",
+  "tags": [
+    "Male",
+    "Sonic the Hedgehog"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

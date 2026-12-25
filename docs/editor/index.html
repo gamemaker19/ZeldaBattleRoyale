@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZBR Editor Docs</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-root="" data-page="index">
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main>
+    <div class="content">
+      <h1>ZBR Editor Docs</h1>
+      <p class="lead">User guides for the map and sprite editors, the tools used to build the game's maps and sprite animations.</p>
+
+      <h2 id="overview">Overview</h2>
+      <p>There are two editors:</p>
+      <ul>
+        <li><strong>Map Editor:</strong> builds 2D, top-down, tile-based maps. You paint tiles into map sections (the overworld, houses, caves and so on), connect them with entrances, place objects and zones, and set up the minimap and the paths bots use to get around.</li>
+        <li><strong>Sprite Editor:</strong> builds 2D sprite animations from spritesheet images, along with their hitboxes and other per-frame data. For mapmaking, you only need it if your map uses sprites the game doesn't already have, such as a new breakable object.</li>
+      </ul>
+      <p>Both editors work on <strong>workspaces</strong>: plain folders of JSON and PNG files that you save to, back up and version control. When you're ready to use your work in the game, you <strong>export</strong> the workspace to a separate folder in a format the game loads. See <a href="workspaces_and_exporting.html">Workspaces and Exporting</a>.</p>
+
+      <div class="card-grid">
+        <a class="card" href="workspaces_and_exporting.html"><strong>Workspaces and Exporting</strong><span>How your project files are organized and turned into game assets.</span></a>
+        <a class="card" href="scripts.html"><strong>Scripts</strong><span>Typed commands that automate editor tasks.</span></a>
+        <a class="card" href="map_editor.html"><strong>Map Editor</strong><span>Terms, interface, hotkeys and workflow for building maps.</span></a>
+        <a class="card" href="sprite_editor.html"><strong>Sprite Editor</strong><span>Building sprite animations, hitboxes and POIs.</span></a>
+        <a class="card" href="mapmaking/tile_clumps.html"><strong>Mapmaking</strong><span>Making a full battle royale map: minimaps, drop zones, bot nav mesh, exporting and sharing.</span></a>
+      </div>
+
+      <h2 id="requirements">Requirements</h2>
+      <ul>
+        <li>Windows 10 or newer. Other operating systems aren't supported.</li>
+        <li>The .NET 10 Desktop Runtime. If it isn't installed, Windows will prompt you to download it the first time you open an editor.</li>
+        <li>Memory: 4 GB minimum, 8 GB recommended. The Map Editor uses about 700 MB with a big map like light world open, and the Sprite Editor about 200 MB.</li>
+        <li>A reasonably modern CPU. The canvases are drawn by the CPU rather than the graphics card, so older or low-end computers, like budget laptops from the early 2010s, may lag heavily when scrolling and zooming large map sections. A 4K monitor has 4 times the pixels of a 1080p one to draw, so it lags sooner.</li>
+        <li>A 1920x1080 monitor or higher is ideal (higher resolutions like 4K give you even more real-estate). Otherwise, you'll have to deal with a lot more scrollbars over the whole window.</li>
+      </ul>
+
+      <h2 id="first-launch">First Launch</h2>
+      <p>On first launch, each editor asks you to open an existing workspace or create a new one. The game's own workspaces come with the editors, inside each editor's folder, and are a good way to look around. "Open Existing Workspace" has one of them filled in by default:</p>
+      <ul>
+        <li><strong>Map Editor:</strong> defaults to <code>lightworld_workspace</code>, the light world map, in the <code>Official Map Workspaces</code> folder. Click Browse to pick another map's <code>X_workspace</code> folder instead.</li>
+        <li><strong>Sprite Editor:</strong> defaults to the <code>Official Sprite Workspace</code> folder, the game's sprites.</li>
+      </ul>
+      <p>If you're running the editors from the source code instead, the same workspaces are in the repo's <code>asset_workspaces</code> folder (the maps are in <code>map_workspaces</code>, and the sprite one is <code>sprite_workspace</code>).</p>
+      <p>The first launch also lets you pick whether to save the editor's settings, such as your recent workspaces, in <code>Documents/ZBR Editors</code>, which keeps them when you download a new version. Otherwise they're saved in the editor's own folder.</p>
+      <div class="note">
+        <p><strong>Tip:</strong> to change one of the game's workspaces, copy it out of the editor's folder first and open the copy, so you don't lose your work when you replace the editors with a new version. <code>Documents/ZBR Editors/workspaces</code> is a good place for all your workspaces. Create the folders if they don't exist.</p>
+      </div>
+      <p>The editor reopens the last workspace on the next launch. Use the File menu to switch (Change Workspace, Recent Workspaces), create a new one, or reload the current one after changing its files outside the editor.</p>
+
+      <h2 id="errors-and-crashes">Errors and Crashes</h2>
+      <p>Save often. The editors don't autosave, and unsaved changes are lost if an editor crashes.</p>
+      <p>When an editor hits an unexpected error, it shows an error popup and keeps running if it can. If the error is fatal, the popup says so and the editor closes.</p>
+      <p>Either way, the full details are written to the <code>logs</code> folder next to the editor's .exe, and a fatal error's popup shows the file's path. Each time you open the editor gets its own file, named after the date and time you opened it (i.e. <code>2026-11-14_20-15-03.txt</code>), so include the one from the session that had the problem if you're reporting a bug. If nothing went wrong, no file is created. Old logs are never deleted, so clear out the folder whenever you like.</p>
+      <p>Some crashes can't be caught at all and close the editor instantly with no popup or log. For those, open Event Viewer, go to Windows Logs &gt; Application, and look for an "Application Error" or ".NET Runtime" entry at the time of the crash.</p>
+
+    </div>
+  </main>
+</div>
+<script src="nav.js"></script>
+</body>
+</html>

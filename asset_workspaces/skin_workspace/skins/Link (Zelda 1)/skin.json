@@ -1,0 +1,17 @@
+{
+  "name": "Link (Zelda 1)",
+  "shortName": "Z1 Link",
+  "author": "Starry Melody",
+  "file": "link-z1.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.10",
+  "tags": [
+    "Link",
+    "Male",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

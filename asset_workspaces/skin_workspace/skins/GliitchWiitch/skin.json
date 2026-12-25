@@ -1,0 +1,16 @@
+{
+  "name": "GliitchWiitch",
+  "shortName": "Gliitch",
+  "author": "Ivy-IV",
+  "file": "gliitchwiitch.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.7",
+  "tags": [
+    "Female",
+    "Personality",
+    "Streamer"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

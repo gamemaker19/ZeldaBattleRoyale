@@ -1,0 +1,14 @@
+{
+  "name": "Tile",
+  "author": "kan",
+  "file": "tile.3.zspr",
+  "version": 3,
+  "vtversion": "28",
+  "tags": [
+    "ALTTP NPC",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Spiked Roller",
+  "author": "PlaguedOne",
+  "file": "spikedroller.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.9",
+  "tags": [
+    "ALTTP",
+    "NPC"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

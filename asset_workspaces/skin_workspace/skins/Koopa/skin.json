@@ -1,0 +1,15 @@
+{
+  "name": "Koopa",
+  "author": "Tryford",
+  "file": "koopa.1.zspr",
+  "version": 1,
+  "vtversion": "31.2",
+  "tags": [
+    "Super Mario Bros",
+    "Mario",
+    "Enemy"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

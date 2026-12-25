@@ -1,0 +1,14 @@
+{
+  "name": "Renoko",
+  "author": "CreatureUnknown",
+  "file": "renoko.1.zspr",
+  "version": 1,
+  "vtversion": "31.2",
+  "tags": [
+    "Animal",
+    "Personality"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

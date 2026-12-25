@@ -1,0 +1,185 @@
+{
+  "spritesheetName": "char.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 545,
+        "y1": 28,
+        "x2": 561,
+        "y2": 49
+      },
+      "duration": 25,
+      "offset": {
+        "x": 0,
+        "y": 1
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": [
+        {
+          "tags": "bush",
+          "x": 0,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "rect": {
+        "x1": 563,
+        "y1": 28,
+        "x2": 595,
+        "y2": 49
+      },
+      "duration": 25,
+      "offset": {
+        "x": 0,
+        "y": 1
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": [
+        {
+          "tags": "bush",
+          "x": 0,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "rect": {
+        "x1": 545,
+        "y1": 28,
+        "x2": 561,
+        "y2": 49
+      },
+      "duration": 25,
+      "offset": {
+        "x": 0,
+        "y": 1
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": [
+        {
+          "tags": "bush",
+          "x": 0,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "rect": {
+        "x1": 563,
+        "y1": 28,
+        "x2": 595,
+        "y2": 49
+      },
+      "duration": 25,
+      "offset": {
+        "x": 0,
+        "y": 1
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": [
+        {
+          "tags": "bush",
+          "x": 0,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "rect": {
+        "x1": 597,
+        "y1": 28,
+        "x2": 633,
+        "y2": 49
+      },
+      "duration": 6,
+      "offset": {
+        "x": 0,
+        "y": 1
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": [
+        {
+          "tags": "bush",
+          "x": 0,
+          "y": -3
+        }
+      ]
+    },
+    {
+      "rect": {
+        "x1": 597,
+        "y1": 28,
+        "x2": 633,
+        "y2": 49
+      },
+      "duration": 8,
+      "offset": {
+        "x": 0,
+        "y": 1
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": [
+        {
+          "tags": "bush",
+          "x": 0,
+          "y": -7
+        }
+      ]
+    },
+    {
+      "rect": {
+        "x1": 410,
+        "y1": 83,
+        "x2": 426,
+        "y2": 107
+      },
+      "duration": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": [
+        {
+          "tags": "bush",
+          "x": 0,
+          "y": -11
+        }
+      ]
+    },
+    {
+      "rect": {
+        "x1": 410,
+        "y1": 83,
+        "x2": 426,
+        "y2": 107
+      },
+      "duration": 2,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": [
+        {
+          "tags": "bush",
+          "x": 0,
+          "y": -15
+        }
+      ]
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "once"
+}

@@ -1,0 +1,161 @@
+{
+  "spritesheetName": "char.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 37,
+        "y1": 56,
+        "x2": 53,
+        "y2": 80
+      },
+      "duration": 60,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": -4,
+            "y": 0
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 51,
+            "y1": 241,
+            "x2": 59,
+            "y2": 249
+          },
+          "tags": "green",
+          "zIndex": 0
+        },
+        {
+          "pos": {
+            "x": -4,
+            "y": 0
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 62,
+            "y1": 241,
+            "x2": 70,
+            "y2": 249
+          },
+          "tags": "red",
+          "zIndex": 0
+        },
+        {
+          "pos": {
+            "x": -4,
+            "y": 0
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 72,
+            "y1": 241,
+            "x2": 80,
+            "y2": 249
+          },
+          "tags": "blue",
+          "zIndex": 0
+        },
+        {
+          "pos": {
+            "x": -4,
+            "y": 0
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 128,
+            "y1": 241,
+            "x2": 136,
+            "y2": 249
+          },
+          "tags": "green2",
+          "zIndex": 0
+        },
+        {
+          "pos": {
+            "x": -4,
+            "y": 0
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 139,
+            "y1": 241,
+            "x2": 147,
+            "y2": 249
+          },
+          "tags": "red2",
+          "zIndex": 0
+        },
+        {
+          "pos": {
+            "x": -4,
+            "y": 0
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 149,
+            "y1": 241,
+            "x2": 157,
+            "y2": 249
+          },
+          "tags": "blue2",
+          "zIndex": 0
+        },
+        {
+          "pos": {
+            "x": -4,
+            "y": 0
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 128,
+            "y1": 251,
+            "x2": 136,
+            "y2": 259
+          },
+          "tags": "green3",
+          "zIndex": 0
+        },
+        {
+          "pos": {
+            "x": -4,
+            "y": 0
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 139,
+            "y1": 251,
+            "x2": 147,
+            "y2": 259
+          },
+          "tags": "red3",
+          "zIndex": 0
+        },
+        {
+          "pos": {
+            "x": -4,
+            "y": 0
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 149,
+            "y1": 251,
+            "x2": 157,
+            "y2": 259
+          },
+          "tags": "blue3",
+          "zIndex": 0
+        }
+      ],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "once"
+}

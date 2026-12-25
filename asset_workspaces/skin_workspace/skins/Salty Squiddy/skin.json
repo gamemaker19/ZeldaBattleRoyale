@@ -1,0 +1,14 @@
+{
+  "name": "Salty Squiddy",
+  "shortName": "Squiddy",
+  "author": "Siletrea",
+  "file": "squiddy.1.zspr",
+  "version": 1,
+  "vtversion": "31.1",
+  "tags": [
+    "Personality"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

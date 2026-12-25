@@ -1,0 +1,15 @@
+{
+  "name": "Zora",
+  "author": "Zarby, InTheBeef",
+  "file": "zora.2.zspr",
+  "version": 2,
+  "vtversion": "25",
+  "tags": [
+    "ALTTP NPC",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Deadpool (Mythic)",
+  "shortName": "Deadpool",
+  "author": "Mythic",
+  "file": "deadpool-mythic.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.5",
+  "tags": [
+    "Superhero",
+    "Marvel",
+    "Male"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

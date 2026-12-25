@@ -1,0 +1,99 @@
+{
+  "spritesheetName": "char.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 163,
+        "y1": 114,
+        "x2": 179,
+        "y2": 138
+      },
+      "duration": 10000,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [
+        {
+          "tags": "shield1",
+          "rect": {
+            "x1": -8,
+            "y1": 0,
+            "x2": 0,
+            "y2": 10
+          }
+        },
+        {
+          "tags": "shield2",
+          "rect": {
+            "x1": -9,
+            "y1": -1,
+            "x2": 2,
+            "y2": 11
+          }
+        },
+        {
+          "tags": "shield3",
+          "rect": {
+            "x1": -11,
+            "y1": -4,
+            "x2": 2,
+            "y2": 11
+          }
+        }
+      ],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": -8,
+            "y": 0
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 1,
+            "y1": 239,
+            "x2": 9,
+            "y2": 249
+          },
+          "tags": "shield1",
+          "zIndex": 0
+        },
+        {
+          "pos": {
+            "x": -9,
+            "y": -1
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 26,
+            "y1": 251,
+            "x2": 37,
+            "y2": 263
+          },
+          "tags": "shield2",
+          "zIndex": 0
+        },
+        {
+          "pos": {
+            "x": -11,
+            "y": -4
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 28,
+            "y1": 265,
+            "x2": 41,
+            "y2": 280
+          },
+          "tags": "shield3",
+          "zIndex": 0
+        }
+      ],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "once"
+}

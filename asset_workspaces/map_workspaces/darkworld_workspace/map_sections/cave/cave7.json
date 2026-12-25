@@ -1,0 +1,57 @@
+{
+  "layers": [
+    {
+      "tileGrid": "IAAdAHALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ELPCBzCzwgPCBzCzwgcws8IHMLPCBzCzwgcws8IHMLPCBzCzwgcws8IHMLPCBzCzwgPCBzC3QLcAtwC3ALcAs9IHYLdwt4C3gLdwt4C3cLeAt3C3gLdwt4C3cLeAt3C3gLdwt4C3cLeAt3C3gLdwt4C3gLeQs+IHALcAtwC3ALewt8C30Lfgt+C38Lfgt/C34Lfwt+C38Lfgt/C34Lfwt+C38Lfgt/C34Lfwt+C38LfguAC4ELggtwC3ALcAtwCz0ggwuEC4ULhguHC4YLhwuGC4cLhguHC4YLhwuGC4cLhguHC4YLhwuGC4cLhguHC40LjguPCz4gcAtwC3ALcAt7C3wLkAuRC5kLmguZC5oLmQuaC5kLmguZC5oLmQuaC5kLmguZC5oLmQuaC5kLmguWC5cLgQuCC3ALcAtwC3ALPSCDC4QLmAuSC5MLkguTC5ILkwuSC5MLkguTC5ILkwuSC5MLkguTC5ILkwuSC5MLnQuOC48LPiBwC3ALcAtwC3sLfAuQC5ELmQuaC5kLmguZC5oLmQuaC5kLmguZC5oLmQuaC5kLmguZC5oLmQuaC5YLlwuBC4ILcAtwC3ALcAs9IIMLhAuYC5ILkwuSC5MLkguTC5ILkwuSC5MLkguTC5ILkwuSC5MLkguTC5ILkwudC44Ljws+IHALcAtwC3ALewt8C5ALkQuZC5oLVyBYIFkgWiCZC5oLmQuaC5kLmguZC5oLVyBYIFkgWiCZC5oLlguXC4ELggtwC3ALcAtwCz0ggwuEC5gLkguTC1sggAyBDFwgkguTCw0dDh0PHRAdkguTC1sggAyBDFwgkguTC50LjguPCz4gcAtwC3ALcAt7C3wLkAuRC5kLmgtbIIAMgQxcIJkLmgsUHRUdFh0XHZkLmgtbIIAMgQxcIJkLmguWC5cLgQuCC3ALcAtwC3ALPSCDC4QLmAuSC5MLWyCADIEMXCCSC5MLGx0cHR0dHh2SC5MLWyCADIEMXCCSC5MLnQuOC48LPiBwC3ALcAtwC3sLfAuQC5ELmQuaC1sggAyBDFwgmQuaC5kLmguZC5oLmQuaC1sggAyBDFwgmQuaC5YLlwuBC4ILcAtwC3ALcAs9IIMLhAuYC5ILkwtbIIAMgQxcIJILkwuSC5MLkguTC5ILkwtbIIAMgQxcIJILkwudC44Ljws+IHALcAtwC3ALewt8C5ALkQuZC5oLWyCADIEMXCB/DYANfw2ADX8NgA1/DYANWyCADIEMXCCZC5oLlguXC4ELggtwC3ALcAtwCz0ggwuEC5gLkguTC1sggAyBDFwg4AvhC+AL4QvgC+EL4AvhC1sggAyBDFwgkguTC50LjguPCz4gcAtwC3ALcAt7C3wLkAuRC5kLmgtdIF4gXyBgIJkLmguZC5oLmQuaC5kLmgtdIF4gXyBgIJkLmguWC5cLgQuCC3ALcAtwC3ALPSCDC4QLmAuSC5MLiQxhIGIgjAySC5MLkguTC5ILkwuSC5MLiQxhIGIgjAySC5MLnQuOC48LPiBwC3ALcAtwC3sLfAuQC5ELmQuaC5kLmguZC5oLmQuaC5kLmguZC5oLmQuaC5kLmguZC5oLmQuaC5YLlwuBC4ILcAtwC3ALcAs9IIMLhAuYC5ILkwuSC5MLkguTC5ILkwuSC5MLkguTC5ILkwuSC5MLkguTC5ILkwudC44Ljws+IHALcAtwC3ALewt8C5ALkQuZC5oLmQuaC5kLmguZC5oLmQuaC5kLmguZC5oLmQuaC5kLmguZC5oLlguXC4ELggtwC3ALcAtwCz0ggwuEC5gLkguTC5ILkwuSC5MLkguTC5ILkwuSC5MLkguTC5ILkwuSC5MLkguTC50LjguPCz4gcAtwC3ALcAt7C3wLkAuwC7ELsguxC7ILsQuyC7ELsgvIC8kLygvLC7ELsguxC7ILsQuyC7ELsgu1C5cLgQuCC3ALcAtwC3ALPSCDC7YLtwu4C7cLuAu3C7gLtwu4C7cLzAvNC84Lzwu4C7cLuAu3C7gLtwu4C7cLuAu7C48LPiBwC3ALcAtwC3sLvAu9C74LvQu+C70Lvgu9C74LvQu+C9AL0QvSC9MLvQu+C70Lvgu9C74LvQu+C70LvgvBC4ILcAtwC3ALcAtPIFAgxAtQIMQLUCDEC1AgxAtQIMQLUCBRINUL1gtSIMQLUCDEC1AgxAtQIMQLUCDEC1AgxAvHC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3ALcAtwC3AL"
+    }
+  ],
+  "instances": [
+    {
+      "name": "16",
+      "pos": {
+        "x": 128,
+        "y": 228
+      },
+      "instanceType": "Entrance",
+      "entranceData": {
+        "direction": "up"
+      }
+    }
+  ],
+  "zones": [],
+  "defaultMusicName": "cave",
+  "navMesh": {
+    "nodes": [
+      {
+        "id": 0,
+        "type": 1,
+        "coords": {
+          "i": 25,
+          "j": 15
+        },
+        "neighbors": [
+          1
+        ],
+        "entranceName": "16"
+      },
+      {
+        "id": 1,
+        "type": 2,
+        "coords": {
+          "i": 14,
+          "j": 15
+        },
+        "neighbors": [
+          0
+        ],
+        "chestCoords": {
+          "i": 11,
+          "j": 14
+        }
+      }
+    ]
+  },
+  "dropData": {
+    "dropTileCoordHashes": [],
+    "fluteDropTileCoordHashes": []
+  }
+}

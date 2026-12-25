@@ -1,0 +1,14 @@
+{
+  "name": "Mimic",
+  "author": "Chew Terr",
+  "file": "mimic.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.9",
+  "tags": [
+    "Villain",
+    "Dragon Quest"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

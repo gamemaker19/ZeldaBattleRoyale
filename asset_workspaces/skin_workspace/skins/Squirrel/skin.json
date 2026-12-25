@@ -1,0 +1,15 @@
+{
+  "name": "Squirrel",
+  "author": "Fish_waffle64",
+  "file": "squirrel.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.5",
+  "tags": [
+    "Animal",
+    "Personality",
+    "Streamer"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

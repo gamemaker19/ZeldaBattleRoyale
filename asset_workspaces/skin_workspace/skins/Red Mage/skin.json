@@ -1,0 +1,13 @@
+{
+  "name": "Red Mage",
+  "author": "TheRedMage",
+  "file": "red-mage.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.7",
+  "tags": [
+    "Final Fantasy"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Hello Kitty",
+  "shortName": "HelloKitty",
+  "author": "qeeen",
+  "file": "hello_kitty.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "Female",
+    "Cat",
+    "Animal"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

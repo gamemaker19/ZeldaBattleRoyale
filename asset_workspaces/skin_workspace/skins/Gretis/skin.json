@@ -1,0 +1,16 @@
+{
+  "name": "Gretis",
+  "author": "SnakeGrunger",
+  "file": "gretis.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.7",
+  "tags": [
+    "Male",
+    "Personality",
+    "Streamer"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

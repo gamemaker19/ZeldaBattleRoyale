@@ -1,0 +1,14 @@
+{
+  "name": "Astronaut",
+  "author": "Malmo",
+  "file": "astronaut.2.zspr",
+  "version": 2,
+  "vtversion": "31.0.5",
+  "tags": [
+    "IRL"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

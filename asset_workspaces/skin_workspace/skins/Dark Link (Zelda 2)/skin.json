@@ -1,0 +1,16 @@
+{
+  "name": "Dark Link (Zelda 2)",
+  "author": "Wild Fang",
+  "file": "dark-link-z2.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.10",
+  "tags": [
+    "Link",
+    "Male",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "King Graham",
+  "shortName": "Graham",
+  "author": "MisterKerr",
+  "file": "king_graham.2.zspr",
+  "version": 2,
+  "vtversion": "31",
+  "tags": [
+    "King's Quest",
+    "Male"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

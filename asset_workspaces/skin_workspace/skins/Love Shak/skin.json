@@ -1,0 +1,14 @@
+{
+  "name": "Love Shak",
+  "author": "Fragger",
+  "file": "shaktool-love.1.zspr",
+  "version": 1,
+  "vtversion": "31.1",
+  "tags": [
+    "Metroid",
+    "NPC"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "mapDisplayName": "Light World",
+  "tips": [
+    ["Houses and caves contain the most chests."],
+    ["Kakariko Village has the most chests of any landing zone. But beware: many opponents will also land here for the same reason."],
+    ["Unless randomized, the Master Sword rests deep in the Lost Woods."]
+  ],
+  "stormConfigs": [
+    { "name": "Default", "waitSecondsByCircle": [120, 80, 60, 40, 20, 10, 10, 10, 10], "shrinkSecondsByCircle": [120, 80, 60, 40, 20, 10, 10, 10, 10] },
+    { "name": "Fast", "waitSecondsByCircle": [60, 40, 30, 20, 10, 5, 5, 5, 5], "shrinkSecondsByCircle": [60, 40, 30, 20, 10, 5, 5, 5, 5] },
+    { "name": "Slow", "waitSecondsByCircle": [180, 120, 90, 60, 30, 15, 15, 15, 15], "shrinkSecondsByCircle": [180, 120, 90, 60, 30, 15, 15, 15, 15] }
+  ]
+}

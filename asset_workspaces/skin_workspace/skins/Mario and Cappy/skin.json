@@ -1,0 +1,16 @@
+{
+  "name": "Mario and Cappy",
+  "shortName": "Mario",
+  "author": "Damon",
+  "file": "mariocappy.1.zspr",
+  "version": 1,
+  "vtversion": "29",
+  "tags": [
+    "Mario",
+    "Male"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

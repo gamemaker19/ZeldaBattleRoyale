@@ -1,0 +1,31 @@
+PURPOSE
+Re-measure the per-facing positions a character can pull the master sword from, using a temporary pixel nudge debug mode.
+The debug code is deliberately not kept in the codebase. Paste the prompt below to an agent to recreate it, gather the data, then have it reverted.
+The same approach works for tuning any other "stand here and press action" interaction (chests, shops, field items, etc), just swap the target.
+
+-------------------------------------------------------------------------------
+PROMPT (copy everything between the lines)
+-------------------------------------------------------------------------------
+I need to re-measure the master sword pull bounds. The pull range is hardcoded per facing as PullRange* IntRects in
+MasterSwordWoods (see IsInPullRange), as character pos minus sword pos, inclusive on all edges.
+
+Make a TEMPORARY debug mode so I can move my character one pixel at a time while keeping my facing, and see whether I can pull:
+- Put all of it in its own new file (i.e. Debugging/TempMasterSwordNudge.cs, a partial class Debug) so reverting is deleting that file.
+  Keep the hooks into existing code to one-liners marked with a "// TEMP" comment
+- A hotkey toggles the mode (G worked before, check it's still free). Only active with debugWorldHotkeys
+- While on, block the main character's normal gameplay inputs (Character.GetLocalInputSource), so arrows don't walk/turn it
+- Arrows move exactly 1px (Ctrl for 8px) by setting pos directly, bypassing collision, without changing facing. Shift+arrow turns without moving
+- Show a screen readout: facing, char pos minus sword pos (x/y), and whether the pull is currently allowed. "Allowed" must come from
+  the real game check (IdleState.GetPotentialAction picking the master sword action), not a reimplementation of the rule
+- Build it, tell me the controls, and don't commit
+
+I'll then send you a top left and bottom right offset per facing. Revert the debug mode completely (check git diff shows those files
+untouched) and put my values into the PullRange* rects. Left mirrors right unless I say otherwise. Keep bots working: they stand at
+the facing down range and get leniency on facing (see IsInPullRange / GetBotPullPos).
+-------------------------------------------------------------------------------
+
+NOTES
+- Off-by-one: read the boundary values carefully. The readout values are inclusive, so the first and last offsets that say "allowed" are the rect's edges
+- The pull also requires the character's collider (shifted 2px forward) to touch the sword's hitbox (master_sword_woods sprite).
+  Measured bounds already include that, but if the sword hitbox changes, re-measure
+- Measure with the character in IdleState and nothing else actionable nearby, or another action may win the priority and read as "not allowed"

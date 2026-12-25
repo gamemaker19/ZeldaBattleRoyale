@@ -1,0 +1,17 @@
+{
+  "name": "Ganondorf",
+  "author": "Fish_waffle64",
+  "file": "ganondorf.2.zspr",
+  "version": 2,
+  "vtversion": "27",
+  "tags": [
+    "Villain",
+    "ALTTP NPC",
+    "Male",
+    "Legend of Zelda",
+    "Boss"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

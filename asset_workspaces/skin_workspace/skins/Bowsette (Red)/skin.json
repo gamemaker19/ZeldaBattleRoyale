@@ -1,0 +1,16 @@
+{
+  "name": "Bowsette (Red)",
+  "shortName": "Bowsette",
+  "author": "Sarah Shinespark",
+  "file": "bowsette_red.2.zspr",
+  "version": 2,
+  "vtversion": "31.0.7",
+  "tags": [
+    "Mario",
+    "Female",
+    "Villain"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

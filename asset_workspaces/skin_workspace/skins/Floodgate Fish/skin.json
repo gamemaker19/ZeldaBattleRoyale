@@ -1,0 +1,16 @@
+{
+  "name": "Floodgate Fish",
+  "author": "Delphi1024",
+  "file": "fish_floodgate.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "Legend of Zelda",
+    "ALTTP NPC",
+    "Animal"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

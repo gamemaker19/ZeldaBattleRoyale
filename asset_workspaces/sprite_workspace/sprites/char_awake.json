@@ -1,0 +1,41 @@
+{
+  "spritesheetName": "char.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 1,
+        "y1": 1,
+        "x2": 17,
+        "y2": 24
+      },
+      "duration": 10000,
+      "offset": {
+        "x": 0,
+        "y": -2
+      },
+      "hitboxes": [],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": -15,
+            "y": 2
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 1,
+            "y1": 3,
+            "x2": 31,
+            "y2": 20
+          },
+          "tags": "bed",
+          "zIndex": 0
+        }
+      ],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "once"
+}

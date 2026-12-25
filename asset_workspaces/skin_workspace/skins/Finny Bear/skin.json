@@ -1,0 +1,14 @@
+{
+  "name": "Finny Bear",
+  "author": "skovacs1",
+  "file": "finny_bear.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "Animal",
+    "Personality"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

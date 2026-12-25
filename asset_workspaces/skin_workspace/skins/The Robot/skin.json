@@ -1,0 +1,13 @@
+{
+  "name": "The Robot",
+  "author": "The Corgi King",
+  "file": "the-robot.1.zspr",
+  "version": 1,
+  "vtversion": "31.1",
+  "tags": [
+    "Enter the Gungeon"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

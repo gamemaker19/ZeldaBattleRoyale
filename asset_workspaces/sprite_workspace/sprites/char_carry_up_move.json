@@ -1,0 +1,141 @@
+{
+  "spritesheetName": "char.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 484,
+        "y1": 83,
+        "x2": 500,
+        "y2": 107
+      },
+      "duration": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": [
+        {
+          "tags": "bush",
+          "x": 0,
+          "y": -15
+        }
+      ]
+    },
+    {
+      "rect": {
+        "x1": 494,
+        "y1": 1,
+        "x2": 510,
+        "y2": 24
+      },
+      "duration": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": [
+        {
+          "tags": "bush",
+          "x": 0,
+          "y": -14
+        }
+      ]
+    },
+    {
+      "rect": {
+        "x1": 512,
+        "y1": 1,
+        "x2": 528,
+        "y2": 23
+      },
+      "duration": 4,
+      "offset": {
+        "x": 0,
+        "y": 1
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": [
+        {
+          "tags": "bush",
+          "x": 0,
+          "y": -13
+        }
+      ]
+    },
+    {
+      "rect": {
+        "x1": 484,
+        "y1": 83,
+        "x2": 500,
+        "y2": 107
+      },
+      "duration": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": [
+        {
+          "tags": "bush",
+          "x": 0,
+          "y": -15
+        }
+      ]
+    },
+    {
+      "rect": {
+        "x1": 530,
+        "y1": 1,
+        "x2": 546,
+        "y2": 24
+      },
+      "duration": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": [
+        {
+          "tags": "bush",
+          "x": 0,
+          "y": -14
+        }
+      ]
+    },
+    {
+      "rect": {
+        "x1": 548,
+        "y1": 1,
+        "x2": 564,
+        "y2": 23
+      },
+      "duration": 4,
+      "offset": {
+        "x": 0,
+        "y": 1
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": [
+        {
+          "tags": "bush",
+          "x": 0,
+          "y": -13
+        }
+      ]
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "loop"
+}

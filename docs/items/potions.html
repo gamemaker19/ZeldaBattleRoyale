@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../styles.css">
+<script src="../site.js" defer></script>
+<link rel="shortcut icon" href="../icon.png" />
+<title>Potions - The Legend of Zelda: Battle Royale</title>
+</head>
+<body>
+
+<header id="hero"></header>
+
+<main id="content">
+
+  <section class="panel prose">
+    <h2><span class="gem"></span>Potions<span class="gem"></span></h2>
+    <p>Bottled medicine that top you back up in the middle of a fight, or right after one. You'll need an empty bottle if you want to buy them from shops.</p>
+
+    <h3>How potions work</h3>
+    <ul>
+      <li>Select a potion and press [Z] to drink it. It fully refills your health, magic, or both, over a moment.</li>
+      <li>You hold the bottle up for a moment before drinking. Getting hit during that part interrupts you, but you keep the potion.</li>
+      <li>Once you start drinking, your health or magic fills up gradually, with health being slower than other ways of healing. Getting hit cuts the refill short and the rest is lost, so drink somewhere safe.</li>
+      <li>Press [C] to stop early. You keep what's been refilled so far, but the potion is used up if you've already started drinking.</li>
+      <li>Once drunk, the potion leaves behind an <a href="empty_bottle.html">Empty Bottle</a>, ready to be filled again.</li>
+      <li>
+        Potions come from chests, or from <a href="../map_features.html#shops">potion shops</a>, which sell them for 60, 120 and 160 rupees. Other shops sometimes stock them too, at their own prices. To buy
+        one, you need an Empty Bottle to carry it in.
+      </li>
+    </ul>
+
+    <table class="keys">
+      <caption>What each potion restores</caption>
+      <tr><th>Potion</th><th>Health</th><th>Magic</th><th>Potion shop price</th></tr>
+      <tr><td>Green Potion</td><td>&ndash;</td><td>Full</td><td>60</td></tr>
+      <tr><td>Red Potion</td><td>Full</td><td>&ndash;</td><td>120</td></tr>
+      <tr><td>Blue Potion</td><td>Full</td><td>Full</td><td>160</td></tr>
+    </table>
+
+    <div class="item-variant" id="green_potion">
+      <div class="variant-title">
+        <span class="item-icon" style="--i: 41"></span>
+        <h3>Green Potion</h3>
+      </div>
+      <dl class="item-stats" data-rarity="Common"></dl>
+      <p>
+        Fully restores your magic, so you can keep casting with the <a href="fire_rod.html">Fire Rod</a>, <a href="ice_rod.html">Ice Rod</a>, medallions and other magic items. It's
+        the cheapest potion in shops, and an <a href="empty_bottle.html">Empty Bottle</a> tossed into an <a href="../map_features.html#upgrade-fountain">item upgrade fairy fountain</a> comes back
+        filled with one.
+      </p>
+    </div>
+
+    <div class="item-variant" id="red_potion">
+      <div class="variant-title">
+        <span class="item-icon" style="--i: 42"></span>
+        <h3>Red Potion</h3>
+      </div>
+      <dl class="item-stats" data-rarity="Uncommon"></dl>
+      <p>
+        Fully restores your health, which can turn a losing fight around. Be careful with
+        <a href="magic_powder.html">Magic Powder</a> around it: sprinkling a Red Potion lying on the ground turns it into a Green Potion.
+      </p>
+    </div>
+
+    <div class="item-variant" id="blue_potion">
+      <div class="variant-title">
+        <span class="item-icon" style="--i: 43"></span>
+        <h3>Blue Potion</h3>
+      </div>
+      <dl class="item-stats" data-rarity="Rare"></dl>
+      <p>
+        The best potion, fully restoring both your health and magic. It's the most expensive potion in shops.
+      </p>
+    </div>
+
+    <h3>Strategy</h3>
+    <p>Potions are highly valuable, especially ones that recover life energy. Green potions are no slouch either - if you have lots of magic weapons, carrying one or even two of them can let you keep using your magic powers. Do carry the right potion depending on the situation. Ask yourself: is healing is abundant but magic scarce, or vice versa? Do you have any magic items that would even benefit?</p>
+    <p>You can't drink a potion when what it restores is already full, so you won't waste one by accident. However, this means you can't always empty a potion-filled bottle on demand, i.e. if you want to use the bottle for something else, unless you damage yourself or use a magic item first.</p>
+    <p>Other tips:</p>
+    <ul>
+      <li>Break line of sight before drinking. Stun or freeze opponents to buy even more time. A hit mid-drink cuts the refill short, and the potion is still used up. If a foe closes in while you're still holding the bottle up, cancel to save it.</li>
+      <li>Carry Empty Bottles to a potion shop when you have rupees to spare. Each one becomes a refill for later.</li>
+      <li>The magic powder can turn a Red Potion into a Green one. This is sometimes desirable if you already have enough health/healing, but be careful not to do it by mistake, as it's not reversable the other way.</li>
+    </ul>
+
+    <h3>Checks and counters</h3>
+    <ul>
+      <li>Keep the pressure on a foe who's drinking. Hitting them stops the refill partway, or stops them from drinking at all if you're quick.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer></footer>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "Marvin the Cat",
+  "shortName": "Marvin",
+  "author": "Fish_waffle64",
+  "file": "cat.3.zspr",
+  "version": 3,
+  "vtversion": "30",
+  "tags": [
+    "Personality",
+    "Animal",
+    "Male",
+    "Cat"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

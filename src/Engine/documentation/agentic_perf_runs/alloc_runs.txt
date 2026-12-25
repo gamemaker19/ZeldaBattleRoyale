@@ -1,0 +1,38 @@
+Allocation run log (.NET Object Allocation captures read with AllocDiagsessionAnalyzer, see "Performance analysis" in
+../agentic_loops.md). Newest first. Each entry is a baseline for later runs: rerun the same scenario and build, and compare. Compare the
+steady state's second half, since the first half holds the scenario's death wave and its loot spawning, which allocate in bursts.
+Builds are -c Debug -p:Optimize=true -p:TieredCompilation=false. Machine: the dev's desktop. Times are local (UTC-5).
+
+2026-12-21 13:30, online host
+  ROYALE2D_DEBUG_SCENARIO = "MatchTest:PerfCrowdedMatch" (2 windows, 28 bots, no lag), host allocation capture (DotNetObjectAllocBase.json)
+  Steady state: 1.1 MB/s, 215 allocations/frame (12-07: 926 KB/s, 186). Netcode's share, with --include and --exclude World.Update:
+  InputSyncer 84 KB/s (12-07: 50; 38% of it the debug only AssertDecodesToSameInputs, likely bigger bot input messages from
+  BotsSpamCombatRolls, see bandwidth_runs.txt), UdpInputSyncPeer 41 KB/s and RelayServer 82 KB/s (both the same as 12-07)
+  Top: bot AI async targeting (FindEnemyTargetWhenNoTarget, FindTilePathLengthToTarget, TryFindNodePathToTarget), as on 12-07
+
+2026-12-21 12:40, with a fix (ItemRarityChart.GetTier no longer foreaches over RarityTierItems' allocating iterator)
+  ROYALE2D_DEBUG_SCENARIO = "CrowdBrawl:99", allocation capture (DotNetObjectAllocBase.json) of about 63s, analyzed with no options
+  Steady state second half: 560 KB/s, 80 allocations/frame (before the fix: 1.4 MB/s, 304 allocations/frame)
+  Before the fix, 57% of steady state bytes were GetTier enumerators, from RollReflex.TryAddInputs -> RollState.IsOffCooldown/GetPhase ->
+  Inventory.GetWeightLevel every bot frame (added with the roll phases). Top now: bot async targeting (FindEnemyTargetWhenNoTarget,
+  FindTilePathLengthToTarget, about 11 MB each), MainThreadDispatcher.Drain, BotDangerZones.Publish. Still above 12-07's 299 KB/s
+
+2026-12-07 11:40, online host
+  ROYALE2D_DEBUG_SCENARIO = "MatchTest:PerfCrowdedMatch" (2 windows, 28 bots, no lag), host allocation capture (DotNetObjectAllocBase.json)
+  Steady state: 926 KB/s, 186 allocations/frame (second half 979 KB/s). Netcode's share, with --include and --exclude World.Update:
+  InputSyncer sending 50 KB/s (protobuf List<uint> serialization), UdpInputSyncPeer 41 KB/s (a PeerInputRecipients per received input
+  message, plus one-time NetPeer and dictionary growth), RelayServer 77 KB/s (mostly one-time NetPeer and protobuf reflection)
+  Top: bot AI async state machines and closures (BotTargeter, FindBestPathAsync, RunAsync), Debug.RecordEnactedInputs 2.4 MB (debug only)
+
+2026-12-07 11:03, with alloc fixes (dead characters no longer recreate their empty sprite every frame, field
+items share one crowd check list)
+  ROYALE2D_DEBUG_SCENARIO = "CrowdBrawl:99", allocation capture (DotNetObjectAllocBase.json) of about 62s, analyzed with no options
+  Steady state second half: 299 KB/s, 49 allocations/frame. Whole steady window 833 KB/s
+  Top remaining: List<ActorCollision> growth 6.2 MB and TileCollision lists 2.0 MB (new loot's own lists filling up), BotDangerZones.Publish
+  snapshot arrays 4.6 MB (kept immutable for pathfinding threads), bot async state machines and closures about 9 MB
+
+2026-12-07 10:59, first baseline
+  ROYALE2D_DEBUG_SCENARIO = "CrowdBrawl:99", allocation capture (DotNetObjectAllocBase.json) of about 63s, analyzed with no options
+  Steady state second half: 745 KB/s, 154 allocations/frame. Whole steady window 1.0 MB/s, dominated by the death wave at ~33s
+  Top: Actor.RefreshSprite 8.7 MB, 18% (dead characters recreating their empty sprite every frame), List<ActorCollision> growth 5.1 MB,
+  BotDangerZones.Publish 4.9 MB, ThreadedBotWorkScheduler.RunAsync 3.2 MB

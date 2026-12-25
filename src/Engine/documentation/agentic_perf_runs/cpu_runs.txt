@@ -1,0 +1,38 @@
+CPU profile run log (CPU Usage captures read with CpuDiagsessionAnalyzer, see "Performance analysis" in ../agentic_loops.md). Newest first.
+Each entry is a baseline for later runs: rerun the same scenario and build, and compare. CPU per second only compares fairly between
+runs whose main thread isn't saturated (a saturated one runs fewer sim frames, so a speedup shows up as more frames rather than less CPU),
+and render CPU swings with how long the GPU driver spins instead of blocking, so compare World.Update for sim changes. Use frame time
+runs (frame_time_runs.txt) when the main thread is saturated.
+Builds are -c Debug -p:Optimize=true -p:TieredCompilation=false. Machine: the dev's desktop (NVIDIA GPU). Times are local (UTC-5).
+
+2026-12-21 13:30, online host
+  ROYALE2D_DEBUG_SCENARIO = "MatchTest:PerfCrowdedMatch" (2 windows, 28 bots, no lag), host CPU capture (CpuUsageBase.json), no --from
+  Steady state: 379 ms CPU/s all threads (12-07: 336), main thread 206 ms/s (12-07: 170). World.Update 4.0s of the 49.9s window.
+  Bot pathfinding workers 70 ms/s, Lidgren network threads 29 ms/s, relay server thread 8 ms/s, all about 12-07's
+  Main thread up about 20%, in line with the offline runs since the machine's memory changed (see frame_time_runs.txt)
+
+2026-12-21 12:25
+  ROYALE2D_DEBUG_SCENARIO = "CrowdBrawl:99", CPU capture (CpuUsageBase.json) of about 65s, analyzed with no --from
+  Steady state: 677 ms CPU/s all threads, main thread 601 ms/s (not saturated). World.Update 394 ms/s over the whole capture (12-07: 285)
+  Top costs (of 65.3s): GetAllColliders 8.1s, NormalMoveStrategy.ApplyMove 7.1s, FieldItemMoveStrategy.ApplyMove 6.9s, CharMoveStrategy.ApplyMove
+  5.3s, draw order sort (SortNoAlloc) 4.9s, GetSoftPushWallOverlaps 3.6s. Same costs as 12-07, each somewhat higher; cause of the rise not found
+
+2026-12-07 11:44, online host
+  ROYALE2D_DEBUG_SCENARIO = "MatchTest:PerfCrowdedMatch" (2 windows, 28 bots, no lag), host CPU capture (CpuUsageBase.json), no --from
+  Steady state: 336 ms CPU/s all threads, main thread 170 ms/s. World.Update 4.0s of the 34.5s window. Main thread netcode outside the
+  sim (OnlineMatch.Update minus StepFrame) about 4 ms/s once settled. Lidgren network threads 40 ms/s, mostly kernel socket calls.
+  Relay server thread 7 ms/s
+  Top costs: the sim and bot AI (BotUpdater.Update 1.0s), bot pathfinding workers 76 ms/s, render 0.9s
+
+2026-12-07 10:33, with the crowd collision changes (CheckActorCollision reuses the caller's world
+shape, Actor.cachedZComponent, field item spread only searches field item walls, and spreads every 4th frame with 48+ colliders around)
+  ROYALE2D_DEBUG_SCENARIO = "CrowdBrawl:99", CPU capture (CpuUsageBase.json) of about 65s, analyzed with no --from
+  Steady state: 492 ms CPU/s all threads, main thread 440 ms/s (not saturated). World.Update 285 ms/s over the whole capture
+  Top remaining costs (of 64.6s): FieldItemMoveStrategy.ApplyMove 6.7s (its crowd check 1.2s), GetAllColliders 6.3s (mostly characters'
+  hidden drawbox tags), CharMoveStrategy.ApplyMove 5.1s, render draw order sort about 2.5s
+
+2026-12-07 10:16, first baseline
+  ROYALE2D_DEBUG_SCENARIO = "CrowdBrawl:99", CPU capture (CpuUsageBase.json) of about 55s, analyzed with --from 15
+  Steady state: 1,028 ms CPU/s all threads, main thread 974 ms/s (saturated, so the sim ran under 60 Hz). World.Update 755 ms/s
+  Top costs (of 53.4s): FieldItemMoveStrategy.ApplyMove 28.0s (resting items searching a pile with a crowd standing in it),
+  Collider.GetActorWorldShape 13.6s (9s of it GetComponent<ZComponent>), GetAllColliders 10.0s, CharMoveStrategy.ApplyMove 6.0s

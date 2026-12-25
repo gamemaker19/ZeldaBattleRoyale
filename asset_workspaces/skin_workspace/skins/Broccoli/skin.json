@@ -1,0 +1,14 @@
+{
+  "name": "Broccoli",
+  "author": "kan",
+  "file": "broccoli.2.zspr",
+  "version": 2,
+  "vtversion": "29",
+  "tags": [
+    "Legend of Zelda",
+    "ALTTP NPC"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

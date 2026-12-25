@@ -1,0 +1,99 @@
+<div id="root" name="Wide" width="100%" height="224">
+
+  <vdiv id="health-magic" x="2" y="2" spacing="2">
+    <hdiv id="hearts" spacing="2" hidden="true">
+      <image id="heart" sprite="hud_heart"/>
+      <image id="heart" sprite="hud_heart"/>
+      <image id="heart" sprite="hud_heart"/>
+      <image id="heart" sprite="hud_heart"/>
+      <image id="heart" sprite="hud_heart"/>
+      <image id="heart" sprite="hud_heart"/>
+      <image id="heart" sprite="hud_heart"/>
+      <image id="heart" sprite="hud_heart"/>
+      <image id="heart" sprite="hud_heart"/>
+      <image id="heart" sprite="hud_heart"/>
+    </hdiv>
+    <image id="magic-meter" sprite="hud_magic_meter_big" />
+  </vdiv>
+
+  <hdiv x="100%-120" y="2" id="inventory" spacing="2">
+    <image id="item1" sprite="hud_item_box" />
+    <image id="item2" sprite="hud_item_box" />
+    <image id="item3" sprite="hud_item_box" />
+    <image id="item4" sprite="hud_item_box" />
+    <image id="item5" sprite="hud_item_box" />
+  </hdiv>
+
+  <hdiv x="100%-159" y="2">
+    <image id="item6" sprite="hud_item_box" />
+  </hdiv>
+
+  <hdiv x="100%-146" y="30">
+    <image id="deaths" sprite="hud_death" valign="center" hidden="true" />
+    <numbertext id="deaths-text" text="99" valign="center" width="16" hidden="true" />
+  </hdiv>
+
+  <hdiv x="100%-122" y="30">
+    <image id="kills" sprite="hud_kill_sword" valign="center" />
+    <numbertext id="kills-text" text="99" valign="center" width="16" />
+
+    <image id="alive" sprite="hud_remaining" valign="center" width="16" />
+    <numbertext id="alive-text" text="999" valign="center" width="20" />
+
+    <image id="rupees" sprite="hud_rupee" valign="center" />
+    <numbertext id="rupees-text" text="999" valign="center" width="24" />
+
+    <image id="arrows" sprite="hud_arrows" valign="center" />
+    <numbertext id="arrows-text" text="99" valign="center" width="16" />
+  </hdiv>
+
+  <smalltext id="fps-text" text="" x="100%-3" y="37" halign="right" />
+
+  <vdiv id="map-shown" x="100%-2" y="222" halign="right" valign="bottom" hidden="true">
+    <image id="map" sprite="map_small" />
+    <hdiv x="-30" y="-177">
+      <image id="clock" sprite="hud_clock" valign="center" />
+      <smalltext id="clock-text" text="1:30" valign="center" width="24" />
+    </hdiv>
+  </vdiv>
+
+  <vdiv id="map-hidden" x="100%-2" y="222" hidden="true">
+    <hdiv x="-30" y="-7">
+      <image id="clock" sprite="hud_clock" valign="center" />
+      <smalltext id="clock-text" text="1:30" valign="center" width="24" />
+    </hdiv>
+  </vdiv>
+
+  <vdiv id="chatfeed" x="2" y="25">
+    <hdiv id="chatfeed1"></hdiv>
+    <hdiv id="chatfeed2" y="10"></hdiv>
+    <hdiv id="chatfeed3" y="20"></hdiv>
+    <hdiv id="chatfeed4" y="30"></hdiv>
+    <hdiv id="chatfeed5" y="40"></hdiv>
+    <hdiv id="chatinput" y="50"></hdiv>
+  </vdiv>
+
+  <vdiv id="killfeed" x="4" y="177">
+    <hdiv id="killfeed1"></hdiv>
+    <hdiv id="killfeed2" y="10"></hdiv>
+    <hdiv id="killfeed3" y="20"></hdiv>
+    <hdiv id="killfeed4" y="30"></hdiv>
+    <hdiv id="killfeed5" y="40"></hdiv>
+  </vdiv>
+
+  <vdiv id="alerts" x="50%" y="75">
+    <smalltext id="alert1" text="WARNING: Twilight now moving!" halign="center" />
+    <smalltext id="alert2" text="Not enough magic" halign="center" y="5" />
+    <smalltext id="alert3" text="" halign="center" y="10" />
+  </vdiv>
+
+  <smalltext id="match-over-text" text="" halign="center" x="50%" y="180" />
+
+  <image id="text-box-image" sprite="hud_text_box" halign="center" x="50%" y="152" />
+  <vdiv id="text-box" halign="center" hidden="true" x="50%-88" y="159" spacing="2">
+    <text id="line1" />
+    <text id="line2" />
+    <text id="line3" />
+  </vdiv>
+
+</div>

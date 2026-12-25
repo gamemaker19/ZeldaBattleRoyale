@@ -1,0 +1,15 @@
+{
+  "name": "Bewp",
+  "author": "Valechec",
+  "file": "bewp.1.zspr",
+  "version": 1,
+  "vtversion": "27",
+  "tags": [
+    "Animal",
+    "Streamer",
+    "Personality"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

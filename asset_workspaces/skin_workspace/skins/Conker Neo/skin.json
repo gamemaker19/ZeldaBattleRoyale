@@ -1,0 +1,14 @@
+{
+  "name": "Conker Neo",
+  "author": "Erock Kerberos Chew",
+  "file": "conker-neo.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.9",
+  "tags": [
+    "Rare",
+    "Animal"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

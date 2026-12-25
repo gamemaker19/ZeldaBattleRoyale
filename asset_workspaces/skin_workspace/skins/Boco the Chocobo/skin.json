@@ -1,0 +1,16 @@
+{
+  "name": "Boco the Chocobo",
+  "shortName": "Boco",
+  "author": "TarThoron",
+  "file": "boco.2.zspr",
+  "version": 2,
+  "vtversion": "31.0.7",
+  "tags": [
+    "Final Fantasy",
+    "Animal"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

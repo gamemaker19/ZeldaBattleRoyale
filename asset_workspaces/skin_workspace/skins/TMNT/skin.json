@@ -1,0 +1,15 @@
+{
+  "name": "TMNT",
+  "author": "SirCzah",
+  "file": "tmnt.1.zspr",
+  "version": 1,
+  "vtversion": "30",
+  "tags": [
+    "Animal",
+    "Male",
+    "Cartoon"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

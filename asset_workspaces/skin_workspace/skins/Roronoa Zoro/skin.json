@@ -1,0 +1,15 @@
+{
+  "name": "Roronoa Zoro",
+  "shortName": "Zoro",
+  "author": "Drieky",
+  "file": "roronoa-zoro.1.zspr",
+  "version": 1,
+  "vtversion": "31.1",
+  "tags": [
+    "One Piece",
+    "Anime"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

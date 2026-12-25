@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Map Sprites</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-root="../" data-page="map_sprites">
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main>
+    <div class="content">
+      <h1>Map Sprites</h1>
+      <p class="lead">Your map can use any of the game's sprites, and have its own: decorations, characters, or a bush that breaks in your tileset's colors.</p>
+      <p>You only need this page's sprite editor steps for sprites the game doesn't have. To see what it has, open the <code>Official Sprite Workspace</code> in the <a href="../sprite_editor.html">sprite editor</a>. For still scenery, or anything players should bump into, use tiles instead.</p>
+
+      <h2 id="uses">Where maps use sprites</h2>
+      <p>Wherever a map names a sprite, the name can be one of the game's or your own:</p>
+      <table>
+        <tr><th>Use</th><th>Where to set it</th></tr>
+        <tr><td>Animated decoration</td><td>A <code>MapSprite</code> instance's properties, i.e. <code>windmill</code>, or <code>windmill,above</code> to draw it over players.</td></tr>
+        <tr><td>Characters to talk to</td><td>The start of an <code>Npc</code> instance's properties, and its <code>stormSprite</code>.</td></tr>
+        <tr><td>Whirlpools</td><td>A <code>Whirlpool</code> instance's properties.</td></tr>
+        <tr><td>Bushes, rocks and other objects players lift or break</td><td>The <a href="tile_clumps.html#properties">tile clump's properties</a>: <code>liftsprite=</code> for the object while it's carried, and <code>breaksprite=</code> for it breaking, each on its own line.</td></tr>
+        <tr><td>Water and grass effects</td><td>A number tag on the tile. See <a href="#tile-effects">below</a>.</td></tr>
+      </table>
+      <p>See <a href="../map_editor.html#instance-types">Instance Types</a> for each instance's full format.</p>
+
+      <h2 id="making">Making your own</h2>
+      <ol>
+        <li>Create an empty folder named <code>sprite_workspace</code> in your map workspace, next to <code>map.json</code>.</li>
+        <li>In the sprite editor, create a new workspace in that folder. It asks for a spritesheet, a PNG image with your sprite's animation frames.</li>
+        <li>Add a sprite with a name the game doesn't use, i.e. <code>windmill</code>, and add its frames (see <a href="../sprite_editor.html#workflow">General Workflow</a>). Set Wrap mode to loop for decorations and characters, or once for something that plays a single time, like breaking.</li>
+        <li>Save, then <a href="exporting_and_sharing.html#export-sprites">export it</a> to the same folder as your map. This is separate from the map's own export.</li>
+        <li>Use the sprite's name in the map editor, then save and export the map.</li>
+        <li>Restart the game and check it in a test match.</li>
+      </ol>
+      <p>To add more images later, put the PNG files in the sprite workspace's <code>spritesheets</code> folder and reload the workspace.</p>
+      <p>For a working example, open the <code>sprite_workspace</code> folder inside <code>oot_workspace</code>, in the map editor's <code>Official Map Workspaces</code> folder.</p>
+
+      <h2 id="replacing">Replacing a game sprite on your map</h2>
+      <p>If your map has a sprite with the same name as one of the game's, your map uses its own in all the places above. For example, a map with its own <code>bush_break</code> changes how bushes with <code>breaksprite=bush_break</code> break on that map only.</p>
+      <p>This doesn't work for sprites a map never names, like items, weapons and players. Those always use the game's.</p>
+
+      <h2 id="tile-effects">Water and grass effects</h2>
+      <p>The game picks these sprites from the tile a player or object is on. To match a different color of water or grass, make a sprite with the effect's name plus a number from 2 to 9, and give the tiles that number as a <a href="../map_editor.html#tile-tags">tag</a>:</p>
+      <table>
+        <tr><th>Sprite</th><th>Effect</th></tr>
+        <tr><td><code>wade_water</code></td><td>Ripples around a player in shallow water</td></tr>
+        <tr><td><code>wade_grass</code></td><td>Grass around a player's feet</td></tr>
+        <tr><td><code>splash_object</code></td><td>Something landing in water</td></tr>
+        <tr><td><code>splash_swim</code></td><td>A player splashing into water</td></tr>
+        <tr><td><code>grass_break</code></td><td>Grass being cut</td></tr>
+      </table>
+      <p>For example, tall grass tiles tagged <code>2</code> use <code>wade_grass2</code>. If there's no sprite with that number, the normal one is used.</p>
+
+      <h2 id="troubleshooting">My sprite doesn't show up</h2>
+      <p>A sprite name that doesn't exist draws nothing, with no error, and the map export doesn't check for it. Check that:</p>
+      <ul>
+        <li>The name matches exactly, including uppercase and lowercase, and has no <code>.json</code> at the end.</li>
+        <li>You exported from both editors, to the same folder. The exported map should have <code>sprites</code> and <code>spritesheets</code> folders.</li>
+        <li>You restarted the game after exporting.</li>
+        <li>It isn't hidden under tiles. For a <code>MapSprite</code>, try the <code>top</code> z order.</li>
+      </ul>
+    </div>
+  </main>
+</div>
+<script src="../nav.js"></script>
+</body>
+</html>

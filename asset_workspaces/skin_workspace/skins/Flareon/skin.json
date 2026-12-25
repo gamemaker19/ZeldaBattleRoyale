@@ -1,0 +1,13 @@
+{
+  "name": "Flareon",
+  "author": "Drieky",
+  "file": "flareon.1.zspr",
+  "version": 1,
+  "vtversion": "31.1",
+  "tags": [
+    "Pokemon"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

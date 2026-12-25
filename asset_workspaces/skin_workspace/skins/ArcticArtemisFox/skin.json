@@ -1,0 +1,15 @@
+{
+  "name": "ArcticArtemisFox",
+  "shortName": "ArcticFox",
+  "author": "Chew Terr",
+  "file": "arctic-artemis.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.11",
+  "tags": [
+    "Personality"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

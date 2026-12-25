@@ -1,0 +1,15 @@
+{
+  "name": "Kholdstare",
+  "author": "kan",
+  "file": "kholdstare.2.zspr",
+  "version": 2,
+  "vtversion": "30",
+  "tags": [
+    "ALTTP NPC",
+    "Legend of Zelda",
+    "Boss"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

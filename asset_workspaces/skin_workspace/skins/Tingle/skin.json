@@ -1,0 +1,15 @@
+{
+  "name": "Tingle",
+  "author": "Xenobond",
+  "file": "tingle.1.zspr",
+  "version": 1,
+  "vtversion": "27",
+  "tags": [
+    "Legend of Zelda",
+    "Male"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

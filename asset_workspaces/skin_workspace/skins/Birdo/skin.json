@@ -1,0 +1,14 @@
+{
+  "name": "Birdo",
+  "author": "BlackTycoon",
+  "file": "birdo.1.zspr",
+  "version": 1,
+  "vtversion": "31",
+  "tags": [
+    "Female",
+    "Mario"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

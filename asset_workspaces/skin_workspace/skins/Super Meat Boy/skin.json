@@ -1,0 +1,16 @@
+{
+  "name": "Super Meat Boy",
+  "shortName": "Meat Boy",
+  "author": "Achy",
+  "file": "supermeatboy.1.zspr",
+  "version": 1,
+  "vtversion": "29",
+  "tags": [
+    "Male",
+    "Meat Boy"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

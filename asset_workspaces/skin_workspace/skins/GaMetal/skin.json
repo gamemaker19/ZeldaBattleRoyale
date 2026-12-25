@@ -1,0 +1,14 @@
+{
+  "name": "GaMetal",
+  "author": "TheRedMage and Mirby",
+  "file": "gametal.1.zspr",
+  "version": 1,
+  "vtversion": "31.2",
+  "tags": [
+    "Personality",
+    "Male"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

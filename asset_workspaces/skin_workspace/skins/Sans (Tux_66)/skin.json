@@ -1,0 +1,16 @@
+{
+  "name": "Sans (Tux_66)",
+  "shortName": "Sans",
+  "author": "tux_66",
+  "file": "sans-tux.1.zspr",
+  "version": 1,
+  "vtversion": "31.2",
+  "tags": [
+    "Undertale",
+    "Male",
+    "Sans"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

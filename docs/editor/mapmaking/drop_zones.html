@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drop Zones</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-root="../" data-page="drop_zones">
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main>
+    <div class="content">
+      <h1>Drop Zones</h1>
+      <p class="lead">Drop tiles mark where players can land when dropping from the battle bus or flying with the flute bird.</p>
+      <p>You don't paint drop tiles by hand. Instead you place marker instances, and the <code>apd</code> script flood-fills outward from each marker to work out the drop tiles.</p>
+
+      <h2 id="setup">Setting up drop zones</h2>
+      <ol>
+        <li>In Edit Entities mode, place <strong>DropFloodFillMarker</strong> instances in the areas players should be able to land. Each one marks a spot to flood-fill from. The fill is stopped by blocking tile clumps like rocks, but not by ones you can walk through like bushes.</li>
+        <li>Optionally, place <strong>FluteDropFloodFillMarker</strong> instances for areas only the flute bird should drop players at, not the battle bus. Their fill becomes flute-only drop tiles. Moon pearls and storm centers only use the regular drop tiles.</li>
+        <li>Run the <code>apd</code> script. It rebuilds the drop tiles (regular and flute-only) of <strong>every</strong> map section that has markers, then saves and clears undo history.</li>
+        <li>Turn on the <strong>Drop Tiles</strong> checkbox to check the result: cyan for regular drop tiles, purple for flute-only. A tile covered by both kinds of fill counts as regular.</li>
+        <li>Save and export.</li>
+      </ol>
+      <p><strong>Child sections</strong>, ones with a main section child position set in Section Properties (like Death Mountain), take drops from the main map wherever they have drop tiles, so just give them markers too. Sections without a child position never take drops.</p>
+      <div class="note">
+        <p>Export fails if neither the <code>main</code> section nor its child sections have any drop tiles. Otherwise nothing checks your drop zones, so look over the overlay yourself.</p>
+      </div>
+
+      <h2 id="maintenance">Keeping drop zones up to date</h2>
+      <p>Drop tiles aren't recalculated automatically. As your map changes:</p>
+      <ul>
+        <li><strong>Re-run <code>apd</code></strong> after adding, moving or removing anything that changes where players can stand: walls, water, pits, chests, rocks and other blocking clumps, or entrances (tiles next to an entrance aren't droppable). Bushes, pots and doors count too: the fill passes through them, but their tiles themselves aren't droppable. This is the common case.</li>
+        <li><strong>Add, move or delete markers</strong> when a marker no longer sits somewhere that makes sense. This comes up less often.</li>
+      </ul>
+
+      <h2 id="other-tools">Other tools</h2>
+      <p>These are handy for debugging or one-off fixes:</p>
+      <table>
+        <tr><th>Tool</th><th>What it does</th></tr>
+        <tr><td><code>apd</code> with a marker selected</td><td>Adds only that marker's fill to the existing regular or flute-only drop tiles, without replacing the rest. Undoable.</td></tr>
+        <tr><td><code>sff</code></td><td>Flood-fill selects from the current tile selection, to preview what a fill would cover.</td></tr>
+        <tr><td><code>fftd</code></td><td>Flood-fills from the current selection and adds the result as regular drop tiles.</td></tr>
+        <tr><td><kbd>R</kbd> / <kbd>F</kbd> in Edit Tile Data mode</td><td>Adds regular drop tiles to / removes any drop tiles from the selected tiles. Overwritten by the next full <code>apd</code>.</td></tr>
+      </table>
+    </div>
+  </main>
+</div>
+<script src="../nav.js"></script>
+</body>
+</html>

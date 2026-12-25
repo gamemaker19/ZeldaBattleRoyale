@@ -1,0 +1,16 @@
+{
+  "name": "The Professor",
+  "shortName": "Professor",
+  "author": "PlaguedOne",
+  "file": "professor.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.8",
+  "tags": [
+    "Personality",
+    "Rush",
+    "Male"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

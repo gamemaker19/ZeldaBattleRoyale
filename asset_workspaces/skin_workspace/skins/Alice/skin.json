@@ -1,0 +1,13 @@
+{
+  "name": "Alice",
+  "author": "Artheau",
+  "file": "alice.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "Female"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

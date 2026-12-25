@@ -1,0 +1,13 @@
+{
+  "name": "Goemon",
+  "author": "norskmatty",
+  "file": "goemon.1.zspr",
+  "version": 1,
+  "vtversion": "31.1",
+  "tags": [
+    "Goemon"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

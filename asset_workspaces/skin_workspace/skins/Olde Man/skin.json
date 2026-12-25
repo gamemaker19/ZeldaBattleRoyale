@@ -1,0 +1,16 @@
+{
+  "name": "Olde Man",
+  "author": "Justin",
+  "file": "olde-man.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.10",
+  "tags": [
+    "Male",
+    "NPC",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

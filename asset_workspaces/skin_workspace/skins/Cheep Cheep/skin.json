@@ -1,0 +1,16 @@
+{
+  "name": "Cheep Cheep",
+  "shortName": "CheepCheep",
+  "author": "Faw",
+  "file": "cheepcheep.1.zspr",
+  "version": 1,
+  "vtversion": "29",
+  "tags": [
+    "Mario",
+    "Fish"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

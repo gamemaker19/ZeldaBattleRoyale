@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+<script src="preset_viewer.js" defer></script>
+<link rel="shortcut icon" href="icon.png" />
+<title>Preset Viewer - The Legend of Zelda: Battle Royale</title>
+</head>
+<body>
+
+<header id="hero"></header>
+
+<main id="content">
+
+  <section class="panel prose" id="preset-viewer">
+    <h2><span class="gem"></span>Preset Viewer<span class="gem"></span></h2>
+    <p>
+      You can open a preset file here to see a visual representation of it and even export an image of it for sharing with your playerbase. You can also send the json file to others if you want them to run it on their end. This could be useful for tournaments, exhibition matches, etc.
+    </p>
+    <p>
+      Presets are saved in the <code>presets</code> folder of your save folder (see <a href="how_to_play.html#first-time-setup">Basics</a>):
+      <code>presets/custom_settings</code> for Custom Settings and <code>presets/items</code> for spawn items. Each is named after its slot, so the
+      preset in slot 3 is <code>3.json</code>. To use a shared preset, save it into one of these folders under a free slot's number. The file stays on
+      your computer, and nothing is uploaded.
+    </p>
+
+    <label class="preset-drop" id="preset-drop">
+      <input type="file" id="preset-file" accept=".json,application/json">
+      <span class="button">Open Preset</span>
+      <span class="preset-drop-hint">or drop a preset file here</span>
+    </label>
+    <p class="preset-status" id="preset-status" role="status"></p>
+  </section>
+
+  <div id="preset-output"></div>
+
+</main>
+
+<footer></footer>
+
+</body>
+</html>

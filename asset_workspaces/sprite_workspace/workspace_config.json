@@ -1,0 +1,18 @@
+{
+  "spritesheetPaletteVariants": [
+    { "spriteName": "boomerang_throw", "suffix": "red", "colorSwaps": ["5068a8,b02828", "90a8e8,e07070"] },
+    { "spriteName": "stone_break", "suffix": "black", "colorSwaps": ["e8e8e8,7bbd94", "a0a0a0,7bbd94"] },
+    { "spriteName": "arrow_bounce_[DIR]", "suffix": "silver", "colorSwaps": ["ffb552,b8b8c8", "526bad,b02828", "bd6329,787888"] },
+    { "spriteName": "arrow_[DIR]", "suffix": "silver", "colorSwaps": ["ffb552,b8b8c8", "526bad,b02828", "bd6329,787888"] },
+    { "spriteName": "arrow_stuck_[DIR]", "suffix": "silver", "colorSwaps": ["ffb552,b8b8c8", "526bad,b02828", "bd6329,787888"] },
+    { "spriteName": "bush", "suffix": "yellow", "colorSwaps": ["287838,686828", "489848,908040"] },
+    { "spriteName": "bush_break", "suffix": "yellow", "colorSwaps": ["287838,686828", "489848,908040"] }
+  ],
+  "spritesheetsToNotPack": [
+    "char",
+    "char_drawbox",
+    "woods_fog",
+    "woods",
+    "crystal_grow"
+  ]
+}

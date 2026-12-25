@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sprite Editor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-root="" data-page="sprite_editor">
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main>
+    <div class="content">
+      <h1>Sprite Editor</h1>
+      <p class="lead">Create 2D sprite animations from spritesheet images.</p>
+
+      <h2 id="overview">Overview</h2>
+      <p>Each animation is called a <strong>sprite</strong>: anything with one or more animation <strong>frames</strong>. A frame is a rectangle of your spritesheet PNG plus data like its duration and offset. For example, a character's idle, walk and attack animations are each a sprite.</p>
+      <p>Features:</p>
+      <ul>
+        <li>Create and modify sprite animations by adding frames from a spritesheet PNG you provide.</li>
+        <li>Set <strong>hitboxes</strong>, rectangles of interest, either per frame or for the whole sprite.</li>
+        <li>Set <strong>POIs</strong> (points of interest), like the spot a projectile fires from. Like hitboxes, but a single point. A POI tagged <code>anim:&lt;sprite&gt;</code> plays that sprite at its spot when its frame starts, and one tagged <code>sound:&lt;sound&gt;</code> plays that sound. One POI can have both, separated by a comma.</li>
+        <li>Set per-frame <strong>drawboxes</strong>, extra images drawn on top of the sprite. For example, a character's sword, shield or armor can be separate images the game shows or hides, rather than baking every combination into duplicate sprites.</li>
+      </ul>
+      <p>The sprite editor doesn't edit images. Draw your spritesheets in a separate tool, such as Aseprite. After changing a spritesheet's image, press <strong>Reload</strong> above the spritesheet canvas to see it. To pick up new spritesheet files, save your changes, then use <strong>File &gt; Reload Workspace</strong>.</p>
+      <p>The sprite editor is a lot simpler than the map editor and quicker to learn.</p>
+
+      <h2 id="workspace">Workspace Structure</h2>
+      <p>A sprite workspace has two folders:</p>
+      <ul>
+        <li><code>sprites</code>: your sprite JSON files.</li>
+        <li><code>spritesheets</code>: your spritesheet PNG files. You provide these; the editor never creates or changes them.</li>
+      </ul>
+      <p>The game's own sprites are in the <code>Official Sprite Workspace</code> folder that comes with the sprite editor, which you can open to look around. See <a href="workspaces_and_exporting.html">Workspaces and Exporting</a> for how workspaces become game assets.</p>
+
+      <h2 id="interface">The Interface</h2>
+      <figure>
+        <img src="images/sprite_editor_interface.png" alt="The sprite editor window with its numbered areas">
+        <figcaption>The UI may have changed slightly since this screenshot.</figcaption>
+      </figure>
+      <ol>
+        <li><strong>Top Menu:</strong> file menu for opening workspaces, plus the current workspace path.</li>
+        <li><strong>Sprite List:</strong> every sprite in the workspace. Click one to switch to it. A sprite with unsaved changes has a * after its name.</li>
+        <li><strong>Sprite Canvas:</strong> the current frame with its hitboxes and POIs. Zoom with the mouse wheel.</li>
+        <li><strong>Spritesheet Canvas:</strong> the spritesheet the current sprite uses. Supports zoom and pan. Click a clump of pixels to select a box around it, then press <kbd>F</kbd> (or Add Frame) to add it as a frame.</li>
+        <li><strong>General Section:</strong> save, undo, display toggles, sprite-wide settings and more.</li>
+        <li><strong>Hitboxes/Drawboxes/POIs:</strong> manage the sprite's hitboxes, drawboxes and POIs.</li>
+        <li><strong>Frame Management:</strong> play back the animation, add and remove frames, and set frame properties.</li>
+      </ol>
+
+      <h2 id="workflow">General Workflow</h2>
+      <p>Click a clump of pixels in the spritesheet canvas to select the rectangle around it, then press <kbd>F</kbd> to add it as a frame. Set frame durations and press Play to preview the animation. Adjust frame offsets with the hotkeys below (such as <kbd>WASD</kbd>) or the frame controls. Add hitboxes and POIs in the Hitboxes/Drawboxes/POIs section.</p>
+
+      <h2 id="hotkeys">Hotkeys</h2>
+      <p>For speed, keep your left hand on <kbd>WASD</kbd> and your right hand on the mouse, like a first-person shooter.</p>
+      <table>
+        <tr><th>Key</th><th>Action</th></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Undo</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Redo</td></tr>
+        <tr><td><kbd>Q</kbd> / <kbd>E</kbd></td><td>Previous / next frame</td></tr>
+        <tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td><td>Move the current frame up/left/down/right. Hold <kbd>Shift</kbd> to move 10 pixels at a time. If a hitbox or POI is selected, that moves instead.</td></tr>
+        <tr><td>Arrow keys</td><td>Resize the selected hitbox. Hold <kbd>Shift</kbd> to resize from the bottom right corner instead of the top left.</td></tr>
+        <tr><td><kbd>G</kbd></td><td>Set a "ghost" of the current frame, drawn over the sprite canvas. Useful for lining up other frames or sprites with it.</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Deselect the hitbox or POI, remove the ghost, or exit Add POI mode.</td></tr>
+        <tr><td><kbd>F</kbd></td><td>Add the pending frame (the pixels selected in the spritesheet canvas) as a new frame.</td></tr>
+        <tr><td><kbd>R</kbd></td><td>Replace the current frame with the pending frame.</td></tr>
+        <tr><td><kbd>Alt</kbd></td><td>Enter Add POI mode. Click on the sprite canvas to add a POI. <kbd>Esc</kbd> exits.</td></tr>
+        <tr><td>Mouse wheel</td><td>Zoom in/out</td></tr>
+      </table>
+      <p>Some hotkeys only work once a canvas has focus. Left or right click on it first.</p>
+    </div>
+  </main>
+</div>
+<script src="nav.js"></script>
+</body>
+</html>

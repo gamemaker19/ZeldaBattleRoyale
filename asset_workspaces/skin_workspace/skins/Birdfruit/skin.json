@@ -1,0 +1,16 @@
+{
+  "name": "Birdfruit",
+  "author": "karafruit",
+  "file": "birdfruit.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.10",
+  "tags": [
+    "Animal",
+    "Personality",
+    "Bird"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

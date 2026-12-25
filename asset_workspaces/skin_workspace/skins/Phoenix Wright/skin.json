@@ -1,0 +1,16 @@
+{
+  "name": "Phoenix Wright",
+  "shortName": "Phoenix",
+  "author": "SnipSlum",
+  "file": "phoenix-wright.1.zspr",
+  "version": 1,
+  "vtversion": "30",
+  "tags": [
+    "Male",
+    "Ace Attorney"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

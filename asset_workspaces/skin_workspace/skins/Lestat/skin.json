@@ -1,0 +1,14 @@
+{
+  "name": "Lestat",
+  "author": "Ziusudra",
+  "file": "lestat.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.9",
+  "tags": [
+    "Male",
+    "Bahamut Lagoon"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

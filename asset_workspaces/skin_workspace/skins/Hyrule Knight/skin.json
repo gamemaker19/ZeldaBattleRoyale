@@ -1,0 +1,16 @@
+{
+  "name": "Hyrule Knight",
+  "shortName": "Knight",
+  "author": "InTheBeef",
+  "file": "hyruleknight.1.zspr",
+  "version": 1,
+  "vtversion": "29",
+  "tags": [
+    "ALTTP NPC",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

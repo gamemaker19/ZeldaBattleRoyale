@@ -1,0 +1,14 @@
+{
+  "name": "Flavor Guy",
+  "author": "PlaguedOne",
+  "file": "flavor_guy.1.zspr",
+  "version": 1,
+  "vtversion": "31",
+  "tags": [
+    "Personality",
+    "Male"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

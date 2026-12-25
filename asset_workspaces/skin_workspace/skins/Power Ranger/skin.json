@@ -1,0 +1,15 @@
+{
+  "name": "Power Ranger",
+  "shortName": "Ranger",
+  "author": "Zeta Xero",
+  "file": "power-ranger.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.8",
+  "tags": [
+    "Power Ranger"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

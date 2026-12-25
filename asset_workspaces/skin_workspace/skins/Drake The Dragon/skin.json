@@ -1,0 +1,15 @@
+{
+  "name": "Drake The Dragon",
+  "shortName": "Drake",
+  "author": "NO Body The Dragon",
+  "file": "drake.2.zspr",
+  "version": 2,
+  "vtversion": "30.5",
+  "tags": [
+    "Personality",
+    "Male"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

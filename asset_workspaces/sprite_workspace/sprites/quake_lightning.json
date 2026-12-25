@@ -1,0 +1,601 @@
+{
+  "spritesheetName": "quake_lightning.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 138,
+        "y1": 112,
+        "x2": 154,
+        "y2": 124
+      },
+      "duration": 2,
+      "offset": {
+        "x": 18,
+        "y": 6
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 394,
+        "y1": 112,
+        "x2": 410,
+        "y2": 124
+      },
+      "duration": 2,
+      "offset": {
+        "x": 18,
+        "y": 6
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 650,
+        "y1": 103,
+        "x2": 666,
+        "y2": 118
+      },
+      "duration": 2,
+      "offset": {
+        "x": 18,
+        "y": -2
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 906,
+        "y1": 109,
+        "x2": 922,
+        "y2": 124
+      },
+      "duration": 2,
+      "offset": {
+        "x": 18,
+        "y": 4
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 1162,
+        "y1": 101,
+        "x2": 1178,
+        "y2": 117
+      },
+      "duration": 2,
+      "offset": {
+        "x": 18,
+        "y": -3
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 1405,
+        "y1": 107,
+        "x2": 1434,
+        "y2": 123
+      },
+      "duration": 2,
+      "offset": {
+        "x": 11,
+        "y": 3
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 1661,
+        "y1": 101,
+        "x2": 1690,
+        "y2": 117
+      },
+      "duration": 2,
+      "offset": {
+        "x": 11,
+        "y": -3
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 1917,
+        "y1": 107,
+        "x2": 1946,
+        "y2": 123
+      },
+      "duration": 2,
+      "offset": {
+        "x": 11,
+        "y": 3
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 2173,
+        "y1": 101,
+        "x2": 2202,
+        "y2": 117
+      },
+      "duration": 2,
+      "offset": {
+        "x": 11,
+        "y": -3
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 2429,
+        "y1": 107,
+        "x2": 2458,
+        "y2": 134
+      },
+      "duration": 2,
+      "offset": {
+        "x": 11,
+        "y": 8
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 2685,
+        "y1": 101,
+        "x2": 2714,
+        "y2": 128
+      },
+      "duration": 2,
+      "offset": {
+        "x": 11,
+        "y": 2
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 2941,
+        "y1": 107,
+        "x2": 2970,
+        "y2": 134
+      },
+      "duration": 2,
+      "offset": {
+        "x": 11,
+        "y": 8
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 3197,
+        "y1": 101,
+        "x2": 3228,
+        "y2": 130
+      },
+      "duration": 2,
+      "offset": {
+        "x": 12,
+        "y": 3
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 125,
+        "y1": 331,
+        "x2": 156,
+        "y2": 360
+      },
+      "duration": 2,
+      "offset": {
+        "x": 12,
+        "y": 9
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 381,
+        "y1": 325,
+        "x2": 411,
+        "y2": 354
+      },
+      "duration": 2,
+      "offset": {
+        "x": 12,
+        "y": 3
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 637,
+        "y1": 331,
+        "x2": 667,
+        "y2": 360
+      },
+      "duration": 2,
+      "offset": {
+        "x": 12,
+        "y": 9
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 895,
+        "y1": 325,
+        "x2": 936,
+        "y2": 354
+      },
+      "duration": 2,
+      "offset": {
+        "x": 19,
+        "y": 3
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 1151,
+        "y1": 331,
+        "x2": 1192,
+        "y2": 360
+      },
+      "duration": 2,
+      "offset": {
+        "x": 19,
+        "y": 9
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 1394,
+        "y1": 325,
+        "x2": 1463,
+        "y2": 354
+      },
+      "duration": 2,
+      "offset": {
+        "x": 20,
+        "y": 3
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 1650,
+        "y1": 331,
+        "x2": 1719,
+        "y2": 360
+      },
+      "duration": 2,
+      "offset": {
+        "x": 20,
+        "y": 9
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 1890,
+        "y1": 323,
+        "x2": 1993,
+        "y2": 354
+      },
+      "duration": 2,
+      "offset": {
+        "x": 21,
+        "y": 2
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 2146,
+        "y1": 329,
+        "x2": 2249,
+        "y2": 360
+      },
+      "duration": 2,
+      "offset": {
+        "x": 21,
+        "y": 8
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 2385,
+        "y1": 308,
+        "x2": 2521,
+        "y2": 369
+      },
+      "duration": 2,
+      "offset": {
+        "x": 21,
+        "y": 2
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 2641,
+        "y1": 314,
+        "x2": 2777,
+        "y2": 375
+      },
+      "duration": 2,
+      "offset": {
+        "x": 21,
+        "y": 8
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 2883,
+        "y1": 296,
+        "x2": 3048,
+        "y2": 385
+      },
+      "duration": 2,
+      "offset": {
+        "x": 21,
+        "y": 4
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 3139,
+        "y1": 302,
+        "x2": 3304,
+        "y2": 391
+      },
+      "duration": 2,
+      "offset": {
+        "x": 21,
+        "y": 10
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 67,
+        "y1": 520,
+        "x2": 247,
+        "y2": 625
+      },
+      "duration": 2,
+      "offset": {
+        "x": 29,
+        "y": 12
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 323,
+        "y1": 526,
+        "x2": 503,
+        "y2": 631
+      },
+      "duration": 2,
+      "offset": {
+        "x": 29,
+        "y": 18
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 579,
+        "y1": 519,
+        "x2": 759,
+        "y2": 637
+      },
+      "duration": 2,
+      "offset": {
+        "x": 29,
+        "y": 18
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 835,
+        "y1": 525,
+        "x2": 1015,
+        "y2": 643
+      },
+      "duration": 2,
+      "offset": {
+        "x": 29,
+        "y": 24
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 1091,
+        "y1": 504,
+        "x2": 1271,
+        "y2": 651
+      },
+      "duration": 2,
+      "offset": {
+        "x": 29,
+        "y": 17
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 1347,
+        "y1": 510,
+        "x2": 1527,
+        "y2": 657
+      },
+      "duration": 2,
+      "offset": {
+        "x": 29,
+        "y": 23
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 1604,
+        "y1": 490,
+        "x2": 1792,
+        "y2": 666
+      },
+      "duration": 2,
+      "offset": {
+        "x": 34,
+        "y": 18
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 1860,
+        "y1": 496,
+        "x2": 2048,
+        "y2": 672
+      },
+      "duration": 2,
+      "offset": {
+        "x": 34,
+        "y": 24
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 2101,
+        "y1": 475,
+        "x2": 2304,
+        "y2": 672
+      },
+      "duration": 2,
+      "offset": {
+        "x": 26,
+        "y": 13
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 2357,
+        "y1": 481,
+        "x2": 2560,
+        "y2": 672
+      },
+      "duration": 2,
+      "offset": {
+        "x": 26,
+        "y": 16
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 2597,
+        "y1": 461,
+        "x2": 2807,
+        "y2": 672
+      },
+      "duration": 2,
+      "offset": {
+        "x": 14,
+        "y": 6
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "once"
+}

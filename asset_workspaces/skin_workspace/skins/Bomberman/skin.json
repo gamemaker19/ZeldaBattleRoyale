@@ -1,0 +1,13 @@
+{
+  "name": "Bomberman",
+  "author": "H.E.L.P.e.R.Mod2",
+  "file": "bomberman.1.zspr",
+  "version": 1,
+  "vtversion": "31.2",
+  "tags": [
+    "Bomberman"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

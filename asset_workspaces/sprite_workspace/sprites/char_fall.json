@@ -1,0 +1,121 @@
+{
+  "spritesheetName": "char.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 648,
+        "y1": 1,
+        "x2": 672,
+        "y2": 25
+      },
+      "duration": 9,
+      "offset": {
+        "x": -1,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 674,
+        "y1": 1,
+        "x2": 690,
+        "y2": 17
+      },
+      "duration": 10,
+      "offset": {
+        "x": -1,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 692,
+        "y1": 1,
+        "x2": 708,
+        "y2": 17
+      },
+      "duration": 10,
+      "offset": {
+        "x": -1,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 710,
+        "y1": 1,
+        "x2": 718,
+        "y2": 9
+      },
+      "duration": 10,
+      "offset": {
+        "x": -1,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 720,
+        "y1": 1,
+        "x2": 728,
+        "y2": 9
+      },
+      "duration": 10,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 730,
+        "y1": 1,
+        "x2": 738,
+        "y2": 9
+      },
+      "duration": 10,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 217,
+        "y1": 114,
+        "x2": 218,
+        "y2": 115
+      },
+      "duration": 10,
+      "offset": {
+        "x": -8,
+        "y": -12
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "once"
+}

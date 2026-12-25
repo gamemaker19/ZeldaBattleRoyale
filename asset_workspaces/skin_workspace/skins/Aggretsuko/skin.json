@@ -1,0 +1,15 @@
+{
+  "name": "Aggretsuko",
+  "author": "skovacs1",
+  "file": "aggretsuko.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.5",
+  "tags": [
+    "Cartoon",
+    "Animal",
+    "Female"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

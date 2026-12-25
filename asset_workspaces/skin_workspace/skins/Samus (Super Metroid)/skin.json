@@ -1,0 +1,16 @@
+{
+  "name": "Samus (Super Metroid)",
+  "shortName": "Samus",
+  "author": "Ben G",
+  "file": "samus-sm.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.5",
+  "tags": [
+    "Metroid",
+    "Female"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

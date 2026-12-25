@@ -1,0 +1,13 @@
+{
+  "name": "Rash",
+  "author": "Fragger",
+  "file": "rash.1.zspr",
+  "version": 1,
+  "vtversion": "31.1",
+  "tags": [
+    "Battletoads"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

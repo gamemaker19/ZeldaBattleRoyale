@@ -1,0 +1,17 @@
+{
+  "name": "Minish Cap Link",
+  "shortName": "MinishLink",
+  "author": "InTheBeef",
+  "file": "minishcaplink.3.zspr",
+  "version": 3,
+  "vtversion": "30",
+  "tags": [
+    "Link",
+    "Male",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

@@ -1,0 +1,2022 @@
+[
+  {
+    "name": "Bed",
+    "tileIds": [
+      [
+        7728,
+        7729,
+        7730,
+        7731
+      ],
+      [
+        7736,
+        7737,
+        7738,
+        7739
+      ],
+      [
+        7744,
+        7745,
+        7746,
+        7747
+      ]
+    ],
+    "transformTileClumpNameCsv": "BedUsed",
+    "subsections": []
+  },
+  {
+    "name": "BedUsed",
+    "tileIds": [
+      [
+        7724,
+        7725,
+        7726,
+        7727
+      ],
+      [
+        7732,
+        7733,
+        7734,
+        7735
+      ],
+      [
+        7740,
+        7741,
+        7742,
+        7743
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "Bush",
+    "tileIds": [
+      [
+        3294,
+        3295
+      ],
+      [
+        3297,
+        3298
+      ]
+    ],
+    "transformTileClumpNameCsv": "BushBase",
+    "properties": "liftsprite=bush\r\nbreaksprite=bush_break\r\ndamager=bush",
+    "subsections": []
+  },
+  {
+    "name": "Bush2",
+    "tileIds": [
+      [
+        4358,
+        4359
+      ],
+      [
+        4366,
+        4367
+      ]
+    ],
+    "transformTileClumpNameCsv": "Bush2Base",
+    "properties": "liftsprite=bush_yellow\r\nbreaksprite=bush_break_yellow\r\ndamager=bush",
+    "subsections": []
+  },
+  {
+    "name": "Bush2Base",
+    "tileIds": [
+      [
+        6325,
+        6326
+      ],
+      [
+        6333,
+        6334
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "BushBase",
+    "tileIds": [
+      [
+        6349,
+        6350
+      ],
+      [
+        6357,
+        6358
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "CWCaveEntrance",
+    "tileIds": [
+      [
+        5298,
+        5299,
+        5300,
+        5301
+      ],
+      [
+        5305,
+        5306,
+        5307,
+        5308
+      ],
+      [
+        5313,
+        5314,
+        5315,
+        5313
+      ]
+    ],
+    "subsections": [
+      {
+        "name": "AboveLayer",
+        "cells": [
+          {
+            "i": 0,
+            "j": 0
+          },
+          {
+            "i": 0,
+            "j": 1
+          },
+          {
+            "i": 0,
+            "j": 2
+          },
+          {
+            "i": 0,
+            "j": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "CWCaveEntrance2",
+    "tileIds": [
+      [
+        5287,
+        5288,
+        5289,
+        5290
+      ],
+      [
+        5291,
+        5292,
+        5293,
+        5294
+      ],
+      [
+        5295,
+        5296,
+        5297,
+        5295
+      ]
+    ],
+    "subsections": [
+      {
+        "name": "AboveLayer",
+        "cells": [
+          {
+            "i": 0,
+            "j": 0
+          },
+          {
+            "i": 0,
+            "j": 1
+          },
+          {
+            "i": 0,
+            "j": 2
+          },
+          {
+            "i": 0,
+            "j": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "CWCaveEntranceOpen",
+    "tileIds": [
+      [
+        3199,
+        3650,
+        3651,
+        3200
+      ],
+      [
+        3676,
+        2021,
+        2021,
+        3677
+      ],
+      [
+        3700,
+        3783,
+        3784,
+        3703
+      ]
+    ],
+    "subsections": [
+      {
+        "name": "AboveLayer",
+        "cells": [
+          {
+            "i": 0,
+            "j": 0
+          },
+          {
+            "i": 0,
+            "j": 1
+          },
+          {
+            "i": 0,
+            "j": 2
+          },
+          {
+            "i": 0,
+            "j": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "CWCaveIceUpDown",
+    "tileIds": [
+      [
+        7204,
+        7205,
+        7206,
+        7207
+      ],
+      [
+        7212,
+        7213,
+        7214,
+        7215
+      ],
+      [
+        7219,
+        7220,
+        7219,
+        7220
+      ],
+      [
+        7224,
+        7225,
+        7224,
+        7225
+      ],
+      [
+        7230,
+        7231,
+        7232,
+        7233
+      ],
+      [
+        7238,
+        7239,
+        7240,
+        7241
+      ]
+    ],
+    "subsections": [
+      {
+        "name": "AboveLayer",
+        "cells": [
+          {
+            "i": 2,
+            "j": 0
+          },
+          {
+            "i": 2,
+            "j": 1
+          },
+          {
+            "i": 2,
+            "j": 2
+          },
+          {
+            "i": 2,
+            "j": 3
+          },
+          {
+            "i": 3,
+            "j": 0
+          },
+          {
+            "i": 3,
+            "j": 1
+          },
+          {
+            "i": 3,
+            "j": 2
+          },
+          {
+            "i": 3,
+            "j": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "CWCaveIceUpDownOpen",
+    "tileIds": [
+      [
+        1040,
+        1041,
+        1041,
+        1042
+      ],
+      [
+        1051,
+        1006,
+        1006,
+        1052
+      ],
+      [
+        1059,
+        1060,
+        1061,
+        1062
+      ],
+      [
+        1064,
+        1065,
+        1066,
+        1067
+      ],
+      [
+        1070,
+        1006,
+        1006,
+        1071
+      ],
+      [
+        1076,
+        1077,
+        1078,
+        1079
+      ]
+    ],
+    "subsections": [
+      {
+        "name": "AboveLayer",
+        "cells": [
+          {
+            "i": 2,
+            "j": 0
+          },
+          {
+            "i": 2,
+            "j": 1
+          },
+          {
+            "i": 2,
+            "j": 2
+          },
+          {
+            "i": 2,
+            "j": 3
+          },
+          {
+            "i": 3,
+            "j": 0
+          },
+          {
+            "i": 3,
+            "j": 1
+          },
+          {
+            "i": 3,
+            "j": 2
+          },
+          {
+            "i": 3,
+            "j": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "CWCaveLeftRight",
+    "tileIds": [
+      [
+        529,
+        502,
+        503,
+        498,
+        499,
+        526
+      ],
+      [
+        7300,
+        7301,
+        6313,
+        6312,
+        7339,
+        7338
+      ],
+      [
+        7307,
+        7308,
+        503,
+        498,
+        7342,
+        7341
+      ],
+      [
+        514,
+        515,
+        6313,
+        6312,
+        510,
+        511
+      ]
+    ],
+    "subsections": [
+      {
+        "name": "AboveLayer",
+        "cells": [
+          {
+            "i": 0,
+            "j": 2
+          },
+          {
+            "i": 0,
+            "j": 3
+          },
+          {
+            "i": 1,
+            "j": 2
+          },
+          {
+            "i": 1,
+            "j": 3
+          },
+          {
+            "i": 2,
+            "j": 2
+          },
+          {
+            "i": 2,
+            "j": 3
+          },
+          {
+            "i": 3,
+            "j": 2
+          },
+          {
+            "i": 3,
+            "j": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "CWCaveLeftRightOpen",
+    "tileIds": [
+      [
+        7288,
+        7289,
+        7290,
+        7291,
+        7292,
+        7293
+      ],
+      [
+        7296,
+        6308,
+        7297,
+        7298,
+        6308,
+        7299
+      ],
+      [
+        7303,
+        6308,
+        7304,
+        7305,
+        6308,
+        7306
+      ],
+      [
+        7309,
+        7310,
+        7311,
+        7312,
+        7313,
+        7314
+      ]
+    ],
+    "subsections": [
+      {
+        "name": "AboveLayer",
+        "cells": [
+          {
+            "i": 0,
+            "j": 2
+          },
+          {
+            "i": 0,
+            "j": 3
+          },
+          {
+            "i": 1,
+            "j": 2
+          },
+          {
+            "i": 1,
+            "j": 3
+          },
+          {
+            "i": 2,
+            "j": 2
+          },
+          {
+            "i": 2,
+            "j": 3
+          },
+          {
+            "i": 3,
+            "j": 2
+          },
+          {
+            "i": 3,
+            "j": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "CWCaveUpDown",
+    "tileIds": [
+      [
+        632,
+        671,
+        672,
+        631
+      ],
+      [
+        635,
+        685,
+        686,
+        636
+      ],
+      [
+        640,
+        6315,
+        640,
+        6315
+      ],
+      [
+        481,
+        6310,
+        481,
+        6310
+      ],
+      [
+        487,
+        719,
+        720,
+        488
+      ],
+      [
+        495,
+        733,
+        734,
+        496
+      ]
+    ],
+    "subsections": [
+      {
+        "name": "AboveLayer",
+        "cells": [
+          {
+            "i": 2,
+            "j": 0
+          },
+          {
+            "i": 2,
+            "j": 1
+          },
+          {
+            "i": 2,
+            "j": 2
+          },
+          {
+            "i": 2,
+            "j": 3
+          },
+          {
+            "i": 3,
+            "j": 0
+          },
+          {
+            "i": 3,
+            "j": 1
+          },
+          {
+            "i": 3,
+            "j": 2
+          },
+          {
+            "i": 3,
+            "j": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "CWCaveUpDownOpen",
+    "tileIds": [
+      [
+        658,
+        659,
+        660,
+        661
+      ],
+      [
+        675,
+        6308,
+        6308,
+        676
+      ],
+      [
+        689,
+        690,
+        691,
+        692
+      ],
+      [
+        697,
+        698,
+        699,
+        700
+      ],
+      [
+        707,
+        6308,
+        6308,
+        708
+      ],
+      [
+        722,
+        723,
+        724,
+        725
+      ]
+    ],
+    "subsections": [
+      {
+        "name": "AboveLayer",
+        "cells": [
+          {
+            "i": 2,
+            "j": 0
+          },
+          {
+            "i": 2,
+            "j": 1
+          },
+          {
+            "i": 2,
+            "j": 2
+          },
+          {
+            "i": 2,
+            "j": 3
+          },
+          {
+            "i": 3,
+            "j": 0
+          },
+          {
+            "i": 3,
+            "j": 1
+          },
+          {
+            "i": 3,
+            "j": 2
+          },
+          {
+            "i": 3,
+            "j": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "CWHouseLeftRight",
+    "tileIds": [
+      [
+        7316,
+        7317,
+        1213,
+        1202,
+        7318,
+        7319
+      ],
+      [
+        7320,
+        7321,
+        7322,
+        7323,
+        7324,
+        7325
+      ],
+      [
+        7326,
+        7327,
+        7328,
+        7329,
+        7330,
+        7331
+      ],
+      [
+        7332,
+        7333,
+        1213,
+        1202,
+        7334,
+        7335
+      ]
+    ],
+    "subsections": [
+      {
+        "name": "AboveLayer",
+        "cells": [
+          {
+            "i": 0,
+            "j": 2
+          },
+          {
+            "i": 0,
+            "j": 3
+          },
+          {
+            "i": 1,
+            "j": 2
+          },
+          {
+            "i": 1,
+            "j": 3
+          },
+          {
+            "i": 2,
+            "j": 2
+          },
+          {
+            "i": 2,
+            "j": 3
+          },
+          {
+            "i": 3,
+            "j": 2
+          },
+          {
+            "i": 3,
+            "j": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "CWHouseLeftRightOpen",
+    "tileIds": [
+      [
+        1330,
+        1331,
+        7344,
+        7346,
+        1334,
+        1335
+      ],
+      [
+        1346,
+        1184,
+        1332,
+        1333,
+        1184,
+        1347
+      ],
+      [
+        1354,
+        1184,
+        1355,
+        1356,
+        1184,
+        1357
+      ],
+      [
+        1364,
+        1365,
+        7345,
+        7347,
+        1366,
+        1367
+      ]
+    ],
+    "subsections": [
+      {
+        "name": "AboveLayer",
+        "cells": [
+          {
+            "i": 0,
+            "j": 2
+          },
+          {
+            "i": 0,
+            "j": 3
+          },
+          {
+            "i": 1,
+            "j": 2
+          },
+          {
+            "i": 1,
+            "j": 3
+          },
+          {
+            "i": 2,
+            "j": 2
+          },
+          {
+            "i": 2,
+            "j": 3
+          },
+          {
+            "i": 3,
+            "j": 2
+          },
+          {
+            "i": 3,
+            "j": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "CWShed",
+    "tileIds": [
+      [
+        7749,
+        4736,
+        4737,
+        4736
+      ],
+      [
+        7751,
+        4753,
+        4754,
+        4753
+      ]
+    ],
+    "transformTileClumpNameCsv": "CWShedOpen",
+    "subsections": []
+  },
+  {
+    "name": "CWShedOpen",
+    "tileIds": [
+      [
+        3728,
+        2021,
+        2021,
+        3729
+      ],
+      [
+        3754,
+        3755,
+        3756,
+        3757
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "CWTempleGreenUpDown",
+    "tileIds": [
+      [
+        7268,
+        7269,
+        7270,
+        7271
+      ],
+      [
+        7272,
+        7273,
+        7274,
+        7275
+      ],
+      [
+        1942,
+        7276,
+        7277,
+        1942
+      ],
+      [
+        1753,
+        7278,
+        7279,
+        1753
+      ],
+      [
+        7280,
+        7281,
+        7282,
+        7283
+      ],
+      [
+        7284,
+        7285,
+        7286,
+        7287
+      ]
+    ],
+    "subsections": [
+      {
+        "name": "AboveLayer",
+        "cells": [
+          {
+            "i": 2,
+            "j": 0
+          },
+          {
+            "i": 2,
+            "j": 1
+          },
+          {
+            "i": 2,
+            "j": 2
+          },
+          {
+            "i": 2,
+            "j": 3
+          },
+          {
+            "i": 3,
+            "j": 0
+          },
+          {
+            "i": 3,
+            "j": 1
+          },
+          {
+            "i": 3,
+            "j": 2
+          },
+          {
+            "i": 3,
+            "j": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "CWTempleGreenUpDownOpen",
+    "tileIds": [
+      [
+        2014,
+        2015,
+        2016,
+        2017
+      ],
+      [
+        2020,
+        2021,
+        2021,
+        2022
+      ],
+      [
+        2026,
+        2027,
+        2028,
+        2029
+      ],
+      [
+        2030,
+        2031,
+        2032,
+        2033
+      ],
+      [
+        2042,
+        2021,
+        2021,
+        2043
+      ],
+      [
+        2053,
+        2054,
+        2055,
+        2056
+      ]
+    ],
+    "subsections": [
+      {
+        "name": "AboveLayer",
+        "cells": [
+          {
+            "i": 2,
+            "j": 0
+          },
+          {
+            "i": 2,
+            "j": 1
+          },
+          {
+            "i": 2,
+            "j": 2
+          },
+          {
+            "i": 2,
+            "j": 3
+          },
+          {
+            "i": 3,
+            "j": 0
+          },
+          {
+            "i": 3,
+            "j": 1
+          },
+          {
+            "i": 3,
+            "j": 2
+          },
+          {
+            "i": 3,
+            "j": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ChestBig",
+    "tileIds": [
+      [
+        7539,
+        7540,
+        7541,
+        7542
+      ],
+      [
+        7546,
+        7547,
+        7548,
+        7549
+      ],
+      [
+        7553,
+        7554,
+        7555,
+        7556
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "ChestBigOpen",
+    "tileIds": [
+      [
+        7543,
+        7544,
+        7544,
+        7545
+      ],
+      [
+        7550,
+        7551,
+        7551,
+        7552
+      ],
+      [
+        7553,
+        7554,
+        7555,
+        7556
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "ChestSmall",
+    "tileIds": [
+      [
+        7533,
+        7534
+      ],
+      [
+        7537,
+        7538
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "ChestSmallOpen",
+    "tileIds": [
+      [
+        7531,
+        7532
+      ],
+      [
+        7535,
+        7536
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "DoorCastle",
+    "tileIds": [
+      [
+        4475,
+        4476,
+        4477,
+        4478
+      ],
+      [
+        4495,
+        4496,
+        4497,
+        4498
+      ],
+      [
+        4514,
+        4515,
+        4516,
+        4517
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "DoorCastleOpen",
+    "tileIds": [
+      [
+        3718,
+        3719,
+        3719,
+        3720
+      ],
+      [
+        3730,
+        3719,
+        3719,
+        3731
+      ],
+      [
+        3758,
+        3759,
+        3760,
+        3761
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "DoorChurch",
+    "tileIds": [
+      [
+        3908,
+        3909,
+        3910,
+        3911
+      ],
+      [
+        3924,
+        3925,
+        3926,
+        3927
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "DoorChurchOpen",
+    "tileIds": [
+      [
+        3732,
+        2021,
+        2021,
+        3733
+      ],
+      [
+        3762,
+        3763,
+        3763,
+        3764
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "DoorHouse",
+    "tileIds": [
+      [
+        3345,
+        3346
+      ],
+      [
+        3355,
+        3356
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "DoorHouseOpen",
+    "tileIds": [
+      [
+        2021,
+        2021
+      ],
+      [
+        2021,
+        2021
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "Grass",
+    "tileIds": [
+      [
+        4131,
+        4132
+      ],
+      [
+        4147,
+        4148
+      ]
+    ],
+    "transformTileClumpNameCsv": "GrassBase",
+    "subsections": []
+  },
+  {
+    "name": "GrassBase",
+    "tileIds": [
+      [
+        3745,
+        3746
+      ],
+      [
+        3777,
+        3778
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "GroundEntrance",
+    "tileIds": [
+      [
+        3714,
+        3715,
+        3716,
+        3717
+      ],
+      [
+        3726,
+        2021,
+        2021,
+        3727
+      ],
+      [
+        3747,
+        3673,
+        3674,
+        3748
+      ],
+      [
+        6359,
+        6363,
+        6364,
+        6360
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "GroundEntrance2",
+    "tileIds": [
+      [
+        7669,
+        3639,
+        3640,
+        7670
+      ],
+      [
+        7673,
+        2021,
+        2021,
+        7674
+      ],
+      [
+        7677,
+        3673,
+        3674,
+        7678
+      ],
+      [
+        7657,
+        7679,
+        7680,
+        7658
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "Hole",
+    "tileIds": [
+      [
+        4161,
+        4162
+      ],
+      [
+        4164,
+        4165
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "Pot",
+    "tileIds": [
+      [
+        53,
+        54
+      ],
+      [
+        72,
+        73
+      ]
+    ],
+    "transformTileClumpNameCsv": "PotBase",
+    "properties": "liftsprite=pot\r\nbreaksprite=stone_break\r\ndamager=pot",
+    "subsections": []
+  },
+  {
+    "name": "PotBase",
+    "tileIds": [
+      [
+        6807,
+        6808
+      ],
+      [
+        6815,
+        6816
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "RockBig2Base",
+    "tileIds": [
+      [
+        7647,
+        7667,
+        7668,
+        7648
+      ],
+      [
+        7671,
+        3177,
+        3475,
+        7672
+      ],
+      [
+        7675,
+        3197,
+        3178,
+        7676
+      ],
+      [
+        7657,
+        7679,
+        7680,
+        7658
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "RockBigBase",
+    "tileIds": [
+      [
+        6343,
+        6344,
+        6345,
+        6346
+      ],
+      [
+        6347,
+        3177,
+        3475,
+        6348
+      ],
+      [
+        6353,
+        3197,
+        3178,
+        6354
+      ],
+      [
+        6359,
+        6363,
+        6364,
+        6360
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "RockBlackSmall",
+    "tileIds": [
+      [
+        4005,
+        4006
+      ],
+      [
+        4020,
+        4021
+      ]
+    ],
+    "transformTileClumpNameCsv": "RockSmallBase",
+    "properties": "liftsprite=rock_black_small\r\nbreaksprite=stone_break_black\r\ndamager=rockSmallBlack",
+    "subsections": []
+  },
+  {
+    "name": "RockBlackSmall2",
+    "tileIds": [
+      [
+        5957,
+        5958
+      ],
+      [
+        5961,
+        5962
+      ]
+    ],
+    "transformTileClumpNameCsv": "RockSmall2Base",
+    "properties": "liftsprite=rock_black_small\r\nbreaksprite=stone_break_black\r\ndamager=rockSmallBlack",
+    "subsections": []
+  },
+  {
+    "name": "RockGrayBig",
+    "tileIds": [
+      [
+        4026,
+        4027,
+        4028,
+        4029
+      ],
+      [
+        4045,
+        4046,
+        4047,
+        4048
+      ],
+      [
+        4068,
+        4069,
+        4070,
+        4071
+      ],
+      [
+        4086,
+        4087,
+        4088,
+        4089
+      ]
+    ],
+    "transformTileClumpNameCsv": "RockBigBase,GroundEntrance",
+    "properties": "liftsprite=rock_gray_big\r\nbreaksprite=stone_break\r\ndamager=rockBigGray\r\nheavy=true",
+    "subsections": []
+  },
+  {
+    "name": "RockGraySmall",
+    "tileIds": [
+      [
+        3522,
+        3523
+      ],
+      [
+        3535,
+        3536
+      ]
+    ],
+    "transformTileClumpNameCsv": "RockSmallBase",
+    "properties": "liftsprite=rock_gray_small\r\nbreaksprite=stone_break\r\ndamager=rockSmallGray",
+    "subsections": []
+  },
+  {
+    "name": "RockGraySmall2",
+    "tileIds": [
+      [
+        5987,
+        5988
+      ],
+      [
+        5989,
+        5990
+      ]
+    ],
+    "transformTileClumpNameCsv": "RockSmall2Base",
+    "properties": "liftsprite=rock_gray_small\r\nbreaksprite=stone_break\r\ndamager=rockSmallGray",
+    "subsections": []
+  },
+  {
+    "name": "RockPile",
+    "tileIds": [
+      [
+        4066,
+        4067,
+        4066,
+        4067
+      ],
+      [
+        4082,
+        4083,
+        4084,
+        4085
+      ],
+      [
+        4066,
+        4090,
+        4091,
+        4067
+      ],
+      [
+        4082,
+        4085,
+        4082,
+        4085
+      ]
+    ],
+    "transformTileClumpNameCsv": "RockBigBase,GroundEntrance",
+    "properties": "breaksprite=stone_break",
+    "subsections": []
+  },
+  {
+    "name": "RockPile2",
+    "tileIds": [
+      [
+        5934,
+        5935,
+        5934,
+        5935
+      ],
+      [
+        5940,
+        4083,
+        4084,
+        5943
+      ],
+      [
+        5934,
+        4090,
+        4091,
+        5935
+      ],
+      [
+        5940,
+        5943,
+        5940,
+        5943
+      ]
+    ],
+    "transformTileClumpNameCsv": "RockBig2Base,GroundEntrance2",
+    "properties": "breaksprite=stone_break",
+    "subsections": []
+  },
+  {
+    "name": "RockSmall2Base",
+    "tileIds": [
+      [
+        7647,
+        7648
+      ],
+      [
+        7657,
+        7658
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "RockSmall3Base",
+    "tileIds": [
+      [
+        6319,
+        6322
+      ],
+      [
+        6335,
+        6336
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "RockSmallBase",
+    "tileIds": [
+      [
+        6343,
+        6346
+      ],
+      [
+        6359,
+        6360
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "Sign",
+    "tileIds": [
+      [
+        3361,
+        3362
+      ],
+      [
+        3372,
+        3373
+      ]
+    ],
+    "transformTileClumpNameCsv": "SignBase",
+    "properties": "liftsprite=sign\r\nbreaksprite=sign_break\r\ndamager=sign",
+    "subsections": []
+  },
+  {
+    "name": "Sign2",
+    "tileIds": [
+      [
+        6036,
+        6037
+      ],
+      [
+        6039,
+        6040
+      ]
+    ],
+    "transformTileClumpNameCsv": "Sign2Base",
+    "properties": "liftsprite=sign\r\nbreaksprite=sign_break\r\ndamager=sign",
+    "subsections": []
+  },
+  {
+    "name": "Sign2Base",
+    "tileIds": [
+      [
+        7651,
+        7652
+      ],
+      [
+        7661,
+        7662
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "SignBase",
+    "tileIds": [
+      [
+        6351,
+        6352
+      ],
+      [
+        6361,
+        6362
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "Stake",
+    "tileIds": [
+      [
+        4870,
+        4871
+      ],
+      [
+        4875,
+        4876
+      ]
+    ],
+    "transformTileClumpNameCsv": "StakeDown",
+    "subsections": []
+  },
+  {
+    "name": "Stake2Down",
+    "tileIds": [
+      [
+        7649,
+        7650
+      ],
+      [
+        7659,
+        7660
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "StakeDown",
+    "tileIds": [
+      [
+        6355,
+        6356
+      ],
+      [
+        6365,
+        6366
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "TorchLit",
+    "tileIds": [
+      [
+        7089,
+        7090
+      ],
+      [
+        7095,
+        7096
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "TorchLit2",
+    "tileIds": [
+      [
+        7091,
+        7092
+      ],
+      [
+        7095,
+        7096
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "TorchLit3",
+    "tileIds": [
+      [
+        624,
+        625
+      ],
+      [
+        441,
+        442
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "TorchUnlit",
+    "tileIds": [
+      [
+        3114,
+        3115
+      ],
+      [
+        3126,
+        3127
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "Tree1",
+    "tileIds": [
+      [
+        3191,
+        3192,
+        3187,
+        3188,
+        3189,
+        3190
+      ],
+      [
+        3207,
+        3208,
+        3203,
+        3204,
+        3205,
+        3206
+      ],
+      [
+        3216,
+        3214,
+        3212,
+        3213,
+        3214,
+        3215
+      ],
+      [
+        3222,
+        3223,
+        3214,
+        3214,
+        3220,
+        3221
+      ],
+      [
+        3229,
+        3230,
+        3225,
+        3226,
+        3227,
+        3228
+      ],
+      [
+        3252,
+        3232,
+        3229,
+        3228,
+        3232,
+        3233
+      ],
+      [
+        3257,
+        3258,
+        3259,
+        3260,
+        3235,
+        3236
+      ],
+      [
+        3265,
+        3266,
+        3267,
+        3268,
+        3239,
+        3240
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "Tree2",
+    "tileIds": [
+      [
+        3977,
+        3978,
+        3979,
+        3980,
+        3981,
+        3982
+      ],
+      [
+        3997,
+        3998,
+        3999,
+        4000,
+        4001,
+        4002
+      ],
+      [
+        4013,
+        7264,
+        4015,
+        4016,
+        4017,
+        4018
+      ],
+      [
+        4031,
+        4032,
+        7264,
+        7264,
+        4033,
+        4034
+      ],
+      [
+        4050,
+        4051,
+        4052,
+        4053,
+        4054,
+        4055
+      ],
+      [
+        4072,
+        4073,
+        4074,
+        4075,
+        4073,
+        4076
+      ],
+      [
+        3257,
+        3258,
+        3259,
+        3260,
+        3235,
+        3236
+      ],
+      [
+        3265,
+        3266,
+        3267,
+        3268,
+        3239,
+        3240
+      ]
+    ],
+    "subsections": []
+  },
+  {
+    "name": "Tree3",
+    "tileIds": [
+      [
+        4191,
+        4192,
+        4193,
+        4194,
+        4195,
+        4196
+      ],
+      [
+        4206,
+        4207,
+        4208,
+        4209,
+        4210,
+        4211
+      ],
+      [
+        4227,
+        7634,
+        4229,
+        4230,
+        7635,
+        4232
+      ],
+      [
+        4248,
+        4249,
+        7634,
+        7634,
+        4250,
+        4251
+      ],
+      [
+        4267,
+        4268,
+        4269,
+        4270,
+        4271,
+        4272
+      ],
+      [
+        4283,
+        4284,
+        4285,
+        4286,
+        4284,
+        4287
+      ],
+      [
+        3257,
+        3258,
+        3259,
+        3260,
+        3235,
+        3236
+      ],
+      [
+        3265,
+        3266,
+        3267,
+        3268,
+        3239,
+        3240
+      ]
+    ],
+    "subsections": []
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "name": "Kecleon",
+  "author": "Gylergin",
+  "file": "kecleon.1.zspr",
+  "version": 1,
+  "vtversion": "30",
+  "tags": [
+    "Pokemon"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "spritesheetName": "npcs.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 7,
+        "y1": 263,
+        "x2": 23,
+        "y2": 290
+      },
+      "duration": 45,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 29,
+        "y1": 264,
+        "x2": 45,
+        "y2": 291
+      },
+      "duration": 45,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 7,
+        "y1": 263,
+        "x2": 23,
+        "y2": 290
+      },
+      "duration": 45,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 52,
+        "y1": 264,
+        "x2": 68,
+        "y2": 291
+      },
+      "duration": 45,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [
+    {
+      "rect": {
+        "x1": -5,
+        "y1": -2,
+        "x2": 5,
+        "y2": 13
+      }
+    }
+  ],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "loop"
+}

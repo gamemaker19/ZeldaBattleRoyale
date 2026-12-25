@@ -1,0 +1,137 @@
+{
+  "spritesheetName": "char.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 109,
+        "y1": 56,
+        "x2": 125,
+        "y2": 78
+      },
+      "duration": 8,
+      "offset": {
+        "x": 0,
+        "y": 1
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 127,
+        "y1": 56,
+        "x2": 143,
+        "y2": 77
+      },
+      "duration": 8,
+      "offset": {
+        "x": 0,
+        "y": 1
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 145,
+        "y1": 56,
+        "x2": 161,
+        "y2": 76
+      },
+      "duration": 8,
+      "offset": {
+        "x": 0,
+        "y": 2
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 109,
+        "y1": 56,
+        "x2": 125,
+        "y2": 78
+      },
+      "duration": 8,
+      "offset": {
+        "x": 0,
+        "y": 1
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 127,
+        "y1": 56,
+        "x2": 143,
+        "y2": 77
+      },
+      "duration": 8,
+      "offset": {
+        "x": 0,
+        "y": 1
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 109,
+        "y1": 56,
+        "x2": 125,
+        "y2": 78
+      },
+      "duration": 8,
+      "offset": {
+        "x": 0,
+        "y": 1
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 127,
+        "y1": 56,
+        "x2": 143,
+        "y2": 77
+      },
+      "duration": 8,
+      "offset": {
+        "x": 0,
+        "y": 1
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 145,
+        "y1": 56,
+        "x2": 161,
+        "y2": 76
+      },
+      "duration": 8,
+      "offset": {
+        "x": 0,
+        "y": 2
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "loop"
+}

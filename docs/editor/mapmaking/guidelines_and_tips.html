@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guidelines and Tips</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-root="../" data-page="guidelines_and_tips">
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main>
+    <div class="content">
+      <h1>Guidelines and Tips</h1>
+      <p class="lead">For proven examples of these guidelines and other patterns, open any of the game's own map workspaces in the <code>Official Map Workspaces</code> folder that comes with the map editor (i.e. <code>lightworld_workspace</code>).</p>
+
+      <h2 id="guidelines">Technical Guidelines</h2>
+      <ul>
+        <li>Aim for at most about 1000x1000 tiles, and smaller still if you want the map to run well on lower-end machines. The hard limit is much higher, but performance gets worse as maps get bigger, especially on lower-end machines.</li>
+        <li>Keep an interior's indoor mapping (the Indoor Mapping rectangle on the Entrance leading into it) within the building or area it's inside of on the <code>main</code> section. The game places the interior there for the minimap, the storm and things like the Master Sword indicator, so a mapping that sticks out past the building points players to the wrong place. It can also leave two separate safe areas when the storm shrinks, one outdoors and one in the interior, causing a standoff that drags on. Sometimes an interior can't fit exactly, but keep the part sticking out as small as you can.</li>
+        <li>
+          Pad interiors with rows and columns of their outer "ceiling" tile: 1 below the room, and 2 above it and on each side. This balances seeing more of the room's top (the HUD blocks less of it) against seeing further up when spawning at the entrance, without the room looking odd with no padding below.
+          <ul>
+            <li>Only pad above and below when the walls are the standard 3 tiles tall and the ceiling is one consistent tile.</li>
+            <li>These amounts are a good default, not a strict rule. Adjust them where a room calls for it, which is why the official maps aren't always consistent.</li>
+
+            <li>Never make an interior smaller than 28 rows by 32 columns, the SNES's screen size.</li>
+            <li>Wherever the view goes past a section's edges (a bonus Camera Size or Allow Widescreen setting, or a screen shake), the game fills it with one tile from the base layer (unless the section has "Black past edges" on): the first corner that isn't transparent (top-left, top-right, bottom-left, then bottom-right), else the first such edge tile. So keep the corners the ceiling tile.</li>
+            <li><code>NoScroll</code> zones are built for the SNES's view of 256x224 pixels (32 columns by 28 rows), and the game ignores them when those bonus settings show more than it, unless their properties set a wider max view width. Don't rely on them to hide anything in a wider view than that. To check what the classic view shows, press <kbd>B</kbd> on the map canvas for a box that size centered on the selected tiles (or the cursor, with none selected), or <kbd>N</kbd> for one with its top left there. <kbd>Shift</kbd>+<kbd>B</kbd> shows the bigger views centered the same way, labeled with their width: max widescreen in cyan, 2x camera size in yellow, and 2x with max widescreen in red (press again to hide them, not available in Edit Tile Data).</li>
+            <li>The <code>padtop</code>, <code>padbottom</code>, <code>padboth</code>, <code>padleft</code> and <code>padright</code> <a href="../scripts.html">scripts</a> pad the current section, with these amounts by default. Pass a number to pad to a different amount (i.e. <code>padtop 3</code>).</li>
+          </ul>
+        </li>
+        <li>Avoid <code>NoScroll</code> zones in general. Above all, never use one to block the view of one explorable area from another, i.e. two rooms side by side in one section. It hampers visibility, since players can't see a threat in the next area coming. If areas shouldn't be seen from each other, put them in separate sections.</li>
+        <li>Keep hallways between indoor rooms as short as possible. A long hallway is a chokepoint that players can't get around, so whoever holds it (or fires down it) has a big advantage.</li>
+        <li>
+          Pick between a <a href="../map_editor.html#tile-tags">ledge or slope tag</a> by whether players should be able to jump down:
+          <ul>
+            <li><strong>Ledge:</strong> players jump down off it, and projectiles fly off it.</li>
+            <li><strong>Slope:</strong> players can't jump down, but projectiles still fly off it going downhill, like a ramp. Items resting on it slide down.</li>
+          </ul>
+          For example, the tiles beside the top of a staircase (the stair tips) should only be slopes. As ledges, players could jump off right next to the stairs instead of taking them, but as slopes, arrows and other projectiles fired down over them still fly off instead of hitting a wall.
+        </li>
+        <li>Don't give big liftable rocks diagonal collision on their corners. Bots trying to pick one up can get stuck on the diagonals. Use square hitboxes instead. (This is actually more game accurate, too.)</li>
+        <li>When tiles draw over players (with a <a href="../map_editor.html#tile-z-index">z-index field</a> or a layer above), extend the covering area at least 2 tiles to the sides and 3 tiles up where possible, so players and items underneath are well hidden. It's a compromise though: too much, and tiles further to the side can end up drawing over players in places you didn't expect. Use your judgement - different parts of a map may need different decisions for visual clarity and compromise.</li>
+        <li>
+          Where a covering area meets the collision below it (i.e. a wall's top that players walk behind), the top row of collision tiles should draw over players too. From top to bottom, stack it like this:
+<pre><code>[player]
+[draws over players]
+[draws over players + collision]
+[collision]</code></pre>
+          A player's sprite reaches a little lower than their hitbox, so without that overlap row, their feet and shadow can poke out over the wall while the rest of them is hidden behind it.
+        </li>
+        <li>
+          Cave entrances need their upper part (the rock over the doorway) drawn over players walking in. Often those tiles are shared with cliffs elsewhere that shouldn't draw over players, so setting a <a href="../map_editor.html#tile-z-index">z-index field</a> on them would affect every cliff. There are two options:
+          <ul>
+            <li>
+              <strong>Tile variants:</strong> make variants of the upper tiles (<kbd>=</kbd> in Edit Tile Data) and set the z-index field on the variants only.
+              <ul>
+                <li>Pros: everything stays on the base layer, so no layer switching, and copying the entrance elsewhere brings the behavior along.</li>
+                <li>Cons: adds tiles to the tileset, and identical-looking tiles behave differently, which gets confusing. Variants start with no data, so hitboxes and tags have to be set again, and later changes to the original tiles don't carry over.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Layer above:</strong> move the upper tiles to the layer above the base layer (<kbd>Ctrl</kbd>+<kbd>E</kbd>).
+              <ul>
+                <li>Pros: no new tiles, the original tiles stay untouched, and it's easy to see what draws over players from the layer list.</li>
+                <li>Cons: the game ignores data on tiles outside the base layer, so if the moved tiles need collision, put an <code>invisible</code> tile with it in the base layer below them. Copying the entrance means copying both layers, and you'll switch layers more while editing.</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>
+          Never let players into a spot they can't walk back out of, such as a ledge that drops into a walled-off area, or a pit that drops into a room with no exit. Without an item that gets them out, they're stuck until the storm kills them.
+          <ul>
+            <li>Watch for this with <code>hookable</code> tiles in particular. The Hookshot can pull a player onto an island or up a cliff that's otherwise cut off, so give any such spot a way back, like another hookable tile to pull back across to or a ledge to jump down.</li>
+          </ul>
+        </li>
+        <li>Avoid placing chests, tile clumps, etc. directly below ledges. Ledges that read as jumpable should be jumpable most of the time, and these can block the ledge from being jumpable. Some maps do break this rule for game accuracy, but limit occurrences.</li>
+        <li>Try to avoid too many chokepoints and narrow corridors/steps as only paths forward, though again, game accuracy forces this rule to be broken in a lot of places (a standalone map, or a heavily modified official map that's specifically tailored for BR could be more balanced).
+          <ul><li>You may have noticed that even in the official maps, indoor halls have been shortened. This was intentional, to make moving through rooms less risky/tedious.</li></ul>
+        </li>
+      </ul>
+
+      <h2 id="tips">Tips</h2>
+
+      <h3 id="layer-below">Use a layer below the base layer instead of tile variants</h3>
+      <p>Tile data (hitboxes, tags and <a href="../map_editor.html#tile-z-index">z-index fields</a>) belongs to the tile, so every cell using that tile shares it. When one spot needs different data, the usual fix is Add Tile Variant (<kbd>=</kbd> in Edit Tile Data), which makes a copy of the tile with its own data. Lots of variants get slow to make and confusing, since identical-looking tiles behave differently.</p>
+      <p>Often a layer below the base layer (the one marked "(base)" in the layer list) works better. The game only reads tile data from the base layer, and z-index fields only take effect there, so tiles in a layer below are just drawn and their data is ignored.</p>
+      <ul>
+        <li><strong>Different hitbox or tags in one spot:</strong> move the visible tiles to the layer below (<kbd>Ctrl</kbd>+<kbd>Q</kbd>), and paint a tile tagged <code>invisible</code> with the data you want in the base layer above them. Invisible tiles are drawn transparent in-game, and a few of them (i.e. one fully solid, one walkable) can be reused anywhere. Useful for things like a bridge over water.</li>
+        <li><strong>A z-index field that shouldn't apply everywhere:</strong> say a wall tile should draw over players, but the same tile is also used in small fences that shouldn't. Set the field on the tile, then move the fences to the layer below, where the field is ignored. If they still need collision, put an invisible tile in the base layer above them.</li>
+      </ul>
+
+      <h3 id="workspace-shortcuts">Open a workspace in one click with a batch file</h3>
+      <p>If you switch between workspaces often, make a <code>.bat</code> file for each one (i.e. on your desktop) that opens the editor straight into it. Pass the workspace with <code>workspace=</code>, using full paths:</p>
+      <pre><code>@echo off
+start "" "C:\path\to\Map Editor\MapEditor.exe" "workspace=C:\path\to\lightworld_workspace"</code></pre>
+    </div>
+  </main>
+</div>
+<script src="../nav.js"></script>
+</body>
+</html>

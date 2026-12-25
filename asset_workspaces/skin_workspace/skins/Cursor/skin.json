@@ -1,0 +1,13 @@
+{
+  "name": "Cursor",
+  "author": "PlaguedOne",
+  "file": "cursor.2.zspr",
+  "version": 2,
+  "vtversion": "29",
+  "tags": [
+    "Personality"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+<link rel="shortcut icon" href="icon.png" />
+<title>Basics - The Legend of Zelda: Battle Royale</title>
+</head>
+<body>
+
+<header id="hero"></header>
+
+<main id="content">
+
+  <nav class="toc panel">
+    <a href="#first-time-setup">First Time Setup</a>
+    <a href="#first-match">Your First Offline Match</a>
+    <a href="#gameplay-basics">Gameplay Basics</a>
+    <a href="#training">Training</a>
+    <a href="#replays">Replays</a>
+    <a href="#custom-settings">Custom Settings</a>
+    <a href="#errors-and-crashes">Errors and Crashes</a>
+  </nav>
+
+  <section class="panel prose" id="first-time-setup">
+    <h2><span class="gem"></span>First Time Setup<span class="gem"></span></h2>
+    <p>
+      If you haven't installed the game yet, see the <a href="index.html#quick-start">quick start guide</a> on the home page.
+      Menus are navigated with the arrow keys, [MENU_X] to select and [MENU_Z] to go back. These are the default keys, which you can change at any time (see the Controls section below). Certain menus have more inputs, so be sure to read the help text at the bottom of the screen to press the right buttons you need.
+    </p>
+
+    <h3>Save folder</h3>
+    <p>
+      The game saves your settings, controls, logs, replays and presets in a <code>Zelda Battle Royale</code> folder inside your Documents folder. What happens on first launch depends on your OS:
+    </p>
+    <ul>
+      <li><strong>Windows and Linux:</strong> the game asks whether to save in <code>Documents/Zelda Battle Royale</code>. Choose "Yes" to create it, or "No" to save everything in the game folder instead. If <code>Documents/Zelda Battle Royale</code> already exists, it's used without asking.</li>
+      <li><strong>Mac:</strong> the game always uses <code>~/Documents/Zelda Battle Royale</code>, and macOS asks for permission to access your Documents folder. If you deny it, the game saves in its own app folder instead.</li>
+    </ul>
+    <p>
+      The first launch also asks for your player name, which you can change later in the options. Settings are stored in <code>options.txt</code> and controls in <code>controls.txt</code>.
+      Deleting either file resets it to the defaults. Replays go in the <code>replays</code> folder and logs in the <code>logs</code> folder, which are useful to include when reporting a bug.
+    </p>
+
+    <h3>Controls</h3>
+    <p>
+      Zelda Battle Royale supports both keyboard and controller inputs. Select "Controls" from the main menu, choosing "Keyboard" or "Controller" with the left and right keys. If several controllers are plugged in, you'll pick one first.
+      Highlight a control and press [MENU_X], then press the key or button you want for it. If the key is already used by another control, that control is swapped or unbound. The exceptions are Roll and Action, which can share a key (they do by default), and the "menu" prefixed controls, which can share keys with most gameplay controls.
+      [MENU_C] unbinds a control, [MENU_Z] saves and goes back, and [MENU_D] discards your changes. Controls marked [OPT] are optional extras, such as chat and quick item select.
+      There's no reset button, so delete <code>controls.txt</code> to get the defaults back.
+    </p>
+    <table class="keys">
+      <caption>Default keyboard controls</caption>
+      <tr><th>Move</th><td><kbd>Arrow keys</kbd></td></tr>
+      <tr><th>Action</th><td><kbd>X</kbd></td></tr>
+      <tr><th>Roll</th><td><kbd>X</kbd> (shared with Action)</td></tr>
+      <tr><th>Attack/Sword</th><td><kbd>C</kbd></td></tr>
+      <tr><th>Use selected item</th><td><kbd>Z</kbd></td></tr>
+      <tr><th>Previous / next item</th><td><kbd>A</kbd> / <kbd>S</kbd></td></tr>
+      <tr><th>Open Map (in-game)</th><td><kbd>Tab</kbd></td></tr>
+      <tr><th>Open Menu (in-game)</th><td><kbd>Escape</kbd></td></tr>
+    </table>
+    <p>The list above is for the required in-match gameplay controls. It's deliberately a small curated set, so SNES controller users don't miss out on anything. The optional [OPT] controls are listed below, and there are also "menu" prefixed controls that map to main menu navigation buttons. Note that mouse inputs are not supported. Default controller inputs are unlikely to be correct except for the XBOX controller in which a best effort was made for reasonable mappings, so be sure to bind controllers manually before use.</p>
+    <table class="keys">
+      <caption>Default keyboard [OPT] controls</caption>
+      <tr><th>Toss selected item</th><td><kbd>D</kbd></td></tr>
+      <tr><th>Full screen map (in-game)</th><td><kbd>M</kbd></td></tr>
+      <tr><th>Emote (while standing still)</th><td><kbd>G</kbd></td></tr>
+      <tr><th>Item help (hold): the item in front of you, or else the selected item</th><td><kbd>H</kbd></td></tr>
+      <tr><th>Team / all chat</th><td><kbd>T</kbd> / <kbd>Y</kbd></td></tr>
+      <tr><th>Voice commands (team matches)</th><td><kbd>Q</kbd> / <kbd>W</kbd> / <kbd>E</kbd></td></tr>
+      <tr><th>Select item 1-5</th><td><kbd>1</kbd> - <kbd>5</kbd></td></tr>
+      <tr><th>Toss half of selected item (quantity items only)</th><td><kbd>F</kbd></td></tr>
+      <tr><th>Toss extra item slot</th><td><kbd>6</kbd></td></tr>
+      <tr><th>Toss all / half arrows</th><td><kbd>7</kbd> / <kbd>8</kbd></td></tr>
+      <tr><th>Toss all / half rupees</th><td><kbd>9</kbd> / <kbd>0</kbd></td></tr>
+      <tr><th>Bot takeover (a bot plays for you until pressed again)</th><td><kbd>F10</kbd></td></tr>
+      <tr><th>Screenshot (saved to the <code>screenshots</code> folder)</th><td><kbd>F12</kbd></td></tr>
+    </table>
+    <p>If your controller doesn't have enough buttons for all of these, such as an SNES controller, turn on "Game Actions Menu" in the interface options. It adds a "Game Actions" menu to the in-game menu for emoting, opening the full screen map, using voice commands in team matches and toggling bot takeover. The in-game menu reopens where you left it, so repeating an action is quick.</p>
+    <h3>Skins</h3>
+    <p>
+      Select "Skins" from the main menu to pick the character you play as, from hundreds of options. Press [MENU_X] to choose a skin, [MENU_C] to favorite it
+      so it shows near the start of the list, [MENU_D] to sort by name, tag or voices or filter by name, and [MENU_A] / [MENU_S] to flip pages. Skins marked with a small "s" have custom voices/sounds configured.
+      If you'd rather everyone looked like the default Link skin, turn on "Disable Skins" in the graphics options. Note that skins have no effect on gameplay and are purely cosmetic.
+    </p>
+
+    <h3>Options</h3>
+    <p>
+      Select "Options" from the main menu, or from the in-game menu during an offline match or replay. Options come in three groups, and the help text in the menu explains each one as you highlight it.
+    </p>
+    <ul>
+      <li><strong>General:</strong> your player name, volume, and gameplay and network preferences.</li>
+      <li><strong>Graphics:</strong> window size, full screen, and visual quality. See <a href="system_requirements.html#graphics">Graphics and Performance</a> for how to make the game run faster.</li>
+      <li><strong>Interface:</strong> the layout and look of the HUD, what extra info it shows, and extra in-game menu options.</li>
+    </ul>
+  </section>
+
+  <section class="panel prose" id="first-match">
+    <h2><span class="gem"></span>Your First Offline Match<span class="gem"></span></h2>
+    <p>
+      From the main menu, highlight "Battle Royale!" and make sure "Offline" is selected next to it (it is by default), then press [MENU_X].
+      This opens the "Create Offline Match" screen, where you play against bots. A good first match:
+    </p>
+    <ol>
+      <li>Leave "Game Mode" on "Battle Royale" and "Map" on "Light World".</li>
+      <li>Set "Bot Count" to how many opponents you want. The default of 30 is a good start, and you can go up to 99.</li>
+      <li>Optionally, set "Bot Difficulty" to "All Easy" while you learn. By default bots are a mix of easy, medium and hard. The other choices are "All Medium" and "All Hard".</li>
+      <li>Press <kbd>Enter</kbd> to start the match.</li>
+    </ol>
+    <p>
+      You can also turn on "Teams" to play in teams with bot teammates, or turn on "Spectate" to sit back and watch a match of bots.
+    </p>
+    <p>
+      For LAN and Internet options, see the <a href="netplay.html">Netplay</a> page to get started.
+    </p>
+
+    <h3>Game modes</h3>
+    <ul>
+      <li>
+        <strong>Battle Royale:</strong> everyone drops into a large map from the sky. You can choose your landing spot, but only have 30 seconds until it auto-drops you at your current cursor's location. Upon landing, loot chests, houses and caves for weapons and items, and be the last one standing (or the last team with anyone alive).
+        After two minutes the <strong>Twilight</strong> starts closing in. Being caught in it turns you into a helpless form and drains your health, so keep moving towards the safe area.
+        Each circle is smaller and closes faster than the last, until nowhere is safe.
+      </li>
+      <li>
+        <strong>Gladiator:</strong> a quick duel in a small arena. Everyone starts with the same gear (sword, shield, bow, boomerang and bombs), there's a "3, 2, 1, BATTLE!" countdown,
+        and after a minute the Twilight closes in over the whole arena. Like with Battle Royale, you only have one life, so make it count. Choose "1v1", "1v1v1", "1v1v1v1", "2v2", "1v2" or "1v3" against bots with "Team Structure".
+      </li>
+      <li>
+        <strong>Training:</strong> a practice ground on any map, offline only, against a single bot that stands still until you tell it otherwise. See <a href="#training">Training</a> below.
+      </li>
+      All game modes are highly customizable. See Custom Settings section below for more details.
+    </ul>
+
+    <h3>Maps</h3>
+    <ul>
+      <li><strong>Light World:</strong> the classic overworld of Hyrule as it appears in <em>Link to the Past</em>. The <a href="items/swords.html#master_sword">Master Sword</a> rests deep in the Lost Woods, if you can get to it first.</li>
+      <li><strong>Dark World:</strong> The Light World's twisted mirror image, which plays in Moon Pearl Mode by default (see below). There's no pedestal here, so the Master Sword can turn up anywhere, unless you disable it with Master Sword Mode in Custom Settings.</li>
+      <li><strong>Ocarina of Time:</strong> An SNES pixel-art styled reimagining of Hyrule from <em>The Legend of Zelda: Ocarina of Time</em>, with the Master Sword in the Temple of Time, complete with 16 bit remixes of the music from the N64 title. It defaults to a wider view, with a 1.5x Camera Size and Allow Widescreen on (see Bonus Settings below).</li>
+      <li><strong>Gladiator arenas:</strong> small maps made for Gladiator mode. Usually a single room or a small scrolling area, these are often just sections taken from the bigger Battle Royale maps.</li>
+    </ul>
+
+    <h3 id="moon-pearl-mode">Moon Pearl Mode</h3>
+    <p>
+      The Dark World's twisted atmosphere covers the whole map from the start, and there's no shrinking Twilight. Instead, everyone starts with a <a href="items/moon_pearl.html">Moon Pearl</a> that protects you
+      for 99 seconds by default, and its time keeps ticking down. To survive, keep collecting the Moon Pearls that fall from the sky every 30 seconds. The minimap shows where they'll land.
+      Fewer pearls fall as the match goes on, so expect fights over them. Moon Pearl Mode can be turned off in Custom Settings to play the Dark World with the standard Twilight,
+      or turned on for any other map.
+    </p>
+
+    <h3 id="crystal-drops">Crystal Drops</h3>
+    <p>
+      In Battle Royale, crystals full of treasure fall from the sky once the first Twilight circle has closed. These are much like supply drops in other BR games like PUBG and Fortnite. An exclamation mark on the minimap and a glowing blue diamond
+      on the ground mark where each one will land well before it drops, and an alert and sound let everyone know when one is coming and when it drops. Once it lands, it blinks on the minimap until someone claims it.
+      Press [X] next to a crystal to activate it: you hold it overhead as it swells up and bursts, scattering 200 rupees, 50 arrows, 3 hearts, a large magic jar and one
+      <span class="rarity-uncommon">uncommon</span>, one <span class="rarity-rare">rare</span> and one <span class="rarity-very-rare">very rare</span> item.
+      Hits won't stop you, but if you're defeated or transformed before it bursts, the crystal falls back to the ground for anyone to take. Fewer crystals fall as the Twilight closes in, and none in its final circles.
+    </p>
+  </section>
+
+  <section class="panel prose" id="gameplay-basics">
+    <h2><span class="gem"></span>Gameplay Basics<span class="gem"></span></h2>
+    <p>
+      Once you've dropped into Hyrule, playing feels a lot like the 2D top-down Zelda games, especially <em>A Link to the Past</em>. Walk around, swing your sword,
+      and press [X] to interact with the world. The difference is everyone else is out to get you, and you only get one life.
+    </p>
+
+    <h3>Getting around</h3>
+    <ul>
+      <li>Walk with the arrow keys. Some ledges are one-way: keep walking into one for half a second to hop down, but you can't climb back up the same way.</li>
+      <li>If rolling is enabled, press [ROLL] while walking to roll forward for a quick burst of speed. This works a lot like the roll in <em>The Legend of Zelda: Ocarina of Time</em> and other later Zeldas, and can be used to move around faster, and to knock pickups out of trees, but hitting a wall or object knocks you back and leaves you vulnerable for a bit. In addition, rolling lets you dodge most attacks: you flash and sparkle while a roll can dodge. Rolling over and over in quick succession wears this off, so spamming rolls in a fight leaves you open. Hold [ROLL] to keep rolling as soon as you can.</li>
+      <li>Houses, caves and other entrances lead to separate indoor areas, often with loot inside.</li>
+      <li>Press [TAB] to show or hide the minimap. Press [M] to open the full screen map instead, to see where you are and where the Twilight is heading. You can also place markers on the full screen map to lead you to points of interest. Press [M] or [ESC] to close it.</li>
+    </ul>
+
+    <h3>Interacting with the world</h3>
+    <ul>
+      <li><strong>Chests:</strong> press Action facing a chest to open it. Small chests hold one random item, and big chests hold two, one of which is always <span class="rarity-uncommon">uncommon</span> or better.</li>
+      <li><strong>Picking up items:</strong> press Action on an item on the ground to pick it up. If your inventory is full, your selected item is tossed to make room, unless you turn off "Swap When Full" in the options. While Roll and Action share a key, stand still to pick up an item, since pressing it while walking rolls over the item instead. Defeated players drop their items on the ground.</li>
+      <li><strong>Lifting:</strong> press Action to lift bushes and rocks, then again to throw them. Heavier rocks need the <a href="items/gloves.html#power_glove">Power Glove</a>, and the heaviest need the <a href="items/gloves.html#titans_mitt">Titan's Mitt</a>. Some hide a pickup underneath.</li>
+      <li><strong>Talking:</strong> press Action next to people to talk to them, including shopkeepers. See the <a href="map_features.html">Map Features</a> page for shops and other places of interest.</li>
+    </ul>
+
+    <h3>Using the Sword</h3>
+    <ul>
+      <li>
+        [C] always swings the best sword you own, from the <a href="items/swords.html#fighters_sword">Fighter's Sword</a> (half a heart of damage)
+        up to the <a href="items/swords.html#golden_sword">Golden Sword</a> (2 hearts). It doesn't need to be selected in your item slots.
+      </li>
+      <li>
+        If you don't have a sword yet, you punch instead. Punches do no damage, but knock the other player back, which can buy you time to escape or grab an item.
+      </li>
+      <li>Keep holding [C] after a swing for about a second to charge a spin attack, then release it to spin.</li>
+      <li>With the <a href="items/swords.html#master_sword">Master Sword</a> or better, swinging at full health also fires a sword beam.</li>
+      <li>
+        Swords also cut grass and bushes, which can drop pickups like hearts, rupees, magic and arrows. Punches can't cut them, but you can still lift bushes with [X].
+      </li>
+    </ul>
+
+    <h3>Items and inventory</h3>
+    <ul>
+      <li>You have 5 item slots. Switch between them with [A] and [S], or jump straight to one with <kbd>1</kbd>-<kbd>5</kbd>, then press [Z] to use the selected item. (Not all items are used with [Z]. Some provide passive abilities only.)</li>
+      <li>Press [D] to toss the selected item on the ground, i.e. to make room for something better or to give it to a teammate.</li>
+      <li>Rupees are the currency for shops and other services, and arrows are ammo for the bow. Neither takes up an item slot.</li>
+    </ul>
+    <p>
+      Select "Inventory" in the in-game menu to see your rupees, arrows and items, with a short description of each. In team matches, it also shows your teammates' items, arrows and rupees. You can also manage your own there:
+    </p>
+    <ul>
+      <li>To rearrange items, press [MENU_X] on an item, then on the slot to move it to, which swaps the two.</li>
+      <li>To toss something, highlight it and press [MENU_D]. Press up to reach your rupees and arrows. For a stack, rupees or arrows, you can pick the amount to toss.</li>
+    </ul>
+    <p>
+      See the <a href="items.html">Items</a> page for the full details of what each item does.
+    </p>
+
+    <h3>The HUD</h3>
+    <figure class="screenshot">
+      <img src="images/help_hud.png" alt="The in-game HUD">
+      <figcaption>The in-game HUD</figcaption>
+    </figure>
+    <ul>
+      <li><strong>1. Hearts:</strong> your health. When they run out, you're out of the match.</li>
+      <li><strong>2. Magic meter:</strong> used up by magic items, such as the rods and medallions. Like in the real games, it doesn't recharge, so watch it carefully!</li>
+      <li><strong>3. Item slots:</strong> your 5 items, with the selected one highlighted, and a count for items that stack, like bombs.</li>
+      <li><strong>4. Counters:</strong> your kills, how many players are still alive, your rupees and your arrows. In team matches, the dots under the players count are your team, grayed out for those who are out. With "Respawn if Bots Remain" on, your deaths show to the left of your kills.</li>
+      <li><strong>5. Twilight timer:</strong> a clock while the Twilight is waiting, and a storm icon while it's closing in.</li>
+      <li><strong>6. Minimap:</strong> shows your location (white dot) and surroundings, as well as the Twilight's progress, allies, legendary item positions, and other points of interest depending on the game mode.</li>
+      <li><strong>7. Event feed:</strong> reports who defeated whom, and who left the match. Also reports a few miscellanous events like who claimed the <a href="items/swords.html#master_sword">Master Sword</a> from its pedastel, etc.</li>
+    </ul>
+
+    <h3 id="voice-commands">Voice commands</h3>
+    <p>
+      In team matches, you can call out to your team without typing. Press [Q] for nav, [W] for needs or [E] for combat to open a list of callouts,
+      then press its number to send one. You can also move through the list with up and down and send with [MENU_X] or <kbd>Enter</kbd>. Press [MENU_Z] to close it,
+      and another of the three keys (or left and right) to switch lists.
+    </p>
+    <ul>
+      <li><strong>Nav:</strong> regroup, or go up, down, left or right. For 15 seconds after a regroup, while you're off your teammates' screens, a light green arrow on the edge of theirs points the way to you.</li>
+      <li><strong>Needs:</strong> need arrows, rupees, a weapon, a heart piece, healing or magic.</li>
+      <li><strong>Combat:</strong> incoming, help, or an enemy forward, below, left or right. A call for help shows the way to you like a regroup, with an orange arrow.</li>
+    </ul>
+    <p>
+      A callout shows in a speech bubble over your head and as a team message in chat marked "[V]", even when the host has turned chat off. Only your teammates see these.
+      If your skin has a voice for it, everyone close enough hears that, enemies included. You can send one every 2 seconds.
+    </p>
+    <p>
+      Bot teammates answer needs. The closest one nearby that can spare it tosses it to you: half its arrows or rupees, a potion, bottled fairy or bottled fish for healing,
+      a green or blue potion for magic, its least useful weapon if it has two or more, or a heart piece. Your bot teammates leave it for you for 10 seconds before they'll pick it up themselves.
+    </p>
+  </section>
+
+  <section class="panel prose" id="training">
+    <h2><span class="gem"></span>Training<span class="gem"></span></h2>
+    <p>
+      Pick "Training" as the game mode, the last one in the list, to practice on any map with no pressure. Choose a map,
+      optionally change the <a href="#custom-settings">Custom Settings</a>, and start.
+    </p>
+    <ul>
+      <li>There's always exactly one bot, which starts out doing nothing at all.</li>
+      <li>On a Battle Royale map there's no time limit to pick your landing spot, and the bot drops in right next to you.</li>
+      <li>You start with 500 rupees and 50 arrows. With Moon Pearl Mode on, your <a href="items/moon_pearl.html">Moon Pearl</a> starts with 999 seconds.</li>
+      <li>No one is ever defeated: dying respawns you 5 seconds later where you landed (or the center of the circle, if that's in the Twilight), with full health and your spawn items. The bot respawns too, so the match never ends. Leave from the in-game menu when you're done.</li>
+      <li>The Twilight starts out paused. Once it moves, every circle closes in on where you landed (or where you started, in a Gladiator arena).</li>
+    </ul>
+    <p>
+      Select "Training Menu" at the top of the in-game menu to set up what you want to practice:
+    </p>
+    <ul>
+      <li><strong>Spawn Item:</strong> pick any item to have it tossed out in front of you, ignoring the Item Switch. This closes the menu, and opening it again brings you back to the item you just spawned. Only works once you've landed.</li>
+      <li><strong>Twilight Circle:</strong> jump straight to any Twilight circle, as if the ones before it had already closed in. Available once you've landed, and not in Moon Pearl Mode.</li>
+      <li><strong>Twilight Speed:</strong> "Paused" (the default) stops the Twilight, "Normal" runs it like a real match, and "16x" runs it 16 times as fast.</li>
+      <li><strong>Bot Behavior:</strong> "Idle" leaves the bot standing still unless you control it with the numpad (see below), "Loot" has it only collect items, and "Attack" has it only fight.</li>
+    </ul>
+    <p>
+      A few keyboard shortcuts also work in training. Any of these keys you've bound to a control in "Controls" only does that control instead.
+    </p>
+    <ul>
+      <li><kbd>Page Up</kbd> and <kbd>Page Down</kbd> swap your whole inventory to the next or previous of a few preset item sets, to try many items quickly.</li>
+      <li>While the bot is idle, the numpad (with Num Lock on) controls it: <kbd>8</kbd> <kbd>5</kbd> <kbd>4</kbd> <kbd>6</kbd> to walk, <kbd>1</kbd> to swing its sword, <kbd>2</kbd> for action, <kbd>3</kbd> to use its item, <kbd>0</kbd> to toss its item, and <kbd>7</kbd> / <kbd>9</kbd> to switch items.</li>
+    </ul>
+    <p>
+      Training is never recorded as a replay.
+    </p>
+  </section>
+
+  <section class="panel prose" id="replays">
+    <h2><span class="gem"></span>Replays<span class="gem"></span></h2>
+    <p>
+      Every match is recorded automatically, except <a href="#training">Training</a>. The latest one is kept as <code>lastreplay.bin</code> in the <code>replays</code> folder, and is replaced by your next match.
+      To keep a replay, select "Save Replay" from the in-game menu (under "Match Options" in online matches), or press [MENU_C] on the screen at the end of the match, and give it a name.
+    </p>
+    <p>
+      To watch a replay, select "Replays" from the main menu and pick one from the list. While watching:
+    </p>
+    <ul>
+      <li>[MENU_D] pauses and resumes.</li>
+      <li>[A] and [S] slow down and speed up playback, from 1x up to 16x.</li>
+      <li>The left and right keys switch which player you're following, and [MENU_X] switches to free look. Hold [MENU_C] in free look to move faster.</li>
+      <li>The up and down keys zoom in and out, starting from the match's camera size, and once zoomed out the view widens to your screen even if the match doesn't allow widescreen. Once you're out of a match with no teammate left alive, this works while spectating too. Both need the Spectate Wide View option, which is on by default.</li>
+    </ul>
+    <p>
+      Replays are single <code>.bin</code> files, so you can share them by copying them into someone else's <code>replays</code> folder. A replay only plays on the same major version of the game
+      it was recorded on (bug fix updates are fine, but bigger updates aren't), and with the same maps and sprites.
+    </p>
+  </section>
+
+  <section class="panel prose" id="custom-settings">
+    <h2><span class="gem"></span>Custom Settings<span class="gem"></span></h2>
+    <p>
+      The "Custom Settings" option on the create match screen lets you change the rules of the match. It shows as modified when anything differs from the defaults.
+      Change values with the left and right keys, and press [MENU_C] to reset everything to default.
+    </p>
+    <p>"Rolling" comes first, on by default. When off, nobody can roll, bots included, for purists who want combat closer to the original game. The first time you create a match, you're asked whether to keep it on.</p>
+    <p>Then "Game Mode Settings":</p>
+    <ul>
+      <li><strong>Moon Pearl Mode:</strong> see <a href="#first-match">above</a>.</li>
+      <li><strong>Pearl Drops:</strong> Moon Pearl Mode only. How many <a href="items/moon_pearl.html">Moon Pearls</a> fall at a time: "Low", "Normal" (the default) or "High".</li>
+      <li><strong>Pearl Start Energy:</strong> Moon Pearl Mode only, not in training. How much energy the Moon Pearl everyone starts with has, from 50 to 300 in steps of 25 (100 by default). It starts a second under the number shown, so 100 gives you 99 seconds. Above 100, the first pearl drop comes later by the extra time. Picking up pearls still only tops yours up to 99.</li>
+      <li><strong>Twilight Speed:</strong> not in Moon Pearl Mode. How fast the Twilight closes in, from the map's own presets. The built-in maps have "Default", "Fast" (its waits and shrinks take half as long) and "Slow" (they take 1.5 times as long).</li>
+      <li><strong>Twilight Start Circle:</strong> Battle Royale only, not in Moon Pearl Mode. Starts the Twilight on a later circle, though you can still land in the Twilight if you dare. Good if you want a smaller sized playing field for a smaller player count.</li>
+      <li><strong>Crystal Drops:</strong> Battle Royale only, not in Moon Pearl Mode. How often <a href="#crystal-drops">crystals</a> fall: "Off", "Low", "Normal" (the default) or "High".</li>
+    </ul>
+    <p>"Master Sword Settings" comes next:</p>
+    <ul>
+      <li><strong>Master Sword Mode:</strong> whether the <a href="items/swords.html#master_sword">Master Sword</a> waits in its pedestal ("Singular", only on maps with one), is "Randomized" into chest loot, or is "Disabled", which removes it and its upgraded variants entirely.</li>
+      <li><strong>Master Sword Growth:</strong> only when the Master Sword is in its pedestal. How far it can be upgraded, by kills, the <a href="map_features.html#smithy">smithy</a> or <a href="map_features.html#upgrade-fountain">fairy fountains</a>: "Default" (all the way), "L2 Only" (up to level 2, the Tempered Sword) or "Disabled".</li>
+      <li><strong>Master Sword Growth Rate:</strong> only when the Master Sword is in its pedestal and can be upgraded. How fast it grows: "0.5x" (its upgrades take twice the kills), "1x" (the default) or "2x" (half the kills, rounded up).</li>
+    </ul>
+    <p>Then:</p>
+    <ul>
+      <li><strong>Item Switch:</strong> how often each item appears, from <span class="rarity-very-common">Very Common</span> to <span class="rarity-very-rare">Very Rare</span>. Set an item to "Off" to remove it, or "Spawn Only" so it can only be a starting item. The <a href="items/swords.html#master_sword">Master Sword</a> and its upgrades only show here when Master Sword Mode is randomized. An item set to "Off" can't be made mid-match either: <a href="items/magic_powder.html">Magic Powder</a>, <a href="map_features.html#upgrade-fountain">item upgrade fairy fountains</a> and the <a href="map_features.html#smithy">smithy</a> won't turn anything into it, and the <a href="items/net.html">Net</a> won't catch a fairy, bee or fish if its bottled version is set to "Off". A "Spawn Only" item still can be.</li>
+      <li><strong>Pickup Switch:</strong> how often hearts, magic jars, fairies, bees, arrows and rupees drop.</li>
+      <li><strong>Spawn Settings:</strong> what everyone starts with. Give everyone a fixed set of items, let each player choose their own items before the match (up to a limit and rarity you set), or in Gladiator, give each player a random loadout of 5 items. Also the starting and max hearts, and in Battle Royale, whether players start with an extra item slot.</li>
+    </ul>
+    <p>"Bonus Settings" holds the rest:</p>
+    <ul>
+      <li><strong>Respawn if Bots Remain:</strong> online only, off by default. While any bot is still alive, players who die respawn 5 seconds later where they landed, with full health and their spawn items. Once the last bot falls, the kill feed says so, everyone left is refilled to full health and magic to prepare them for the final showdown, and deaths are for good. In Moon Pearl Mode, anyone still holding a <a href="items/moon_pearl.html">Moon Pearl</a> also has it refilled to its starting energy.</li>
+      <li><strong>Camera Size:</strong> how much of the world everyone sees, "1x" (the default on most maps, the original SNES view), "1.5x" or "2x", which shows twice as far in each direction. Zoomed out views always draw with Fill scaling. Players with High Fidelity off, or playing in a window at 1x Window Scale, always see 1x.</li>
+      <li><strong>Allow Widescreen:</strong> off by default, except on Ocarina of Time. When on, the view of the world widens to each player's window or monitor shape, up to 21:9, so wider screens see further to the sides. When off, everyone sees the classic 8:7 shape. Players with High Fidelity off always see the classic shape.</li>
+      <li><strong>Mono-skin:</strong> off by default. When on, everyone uses the same skin: yours offline, or the host's online. Want even more goofy chaos? Set spawn item and/or restrict item switch to one that fits the skin. Sonic the Hedgehog would be perfect with some Pegasus Boots. Normal Mario is fit with a Mushroom, while Paper Mario begs to be spawned with a Hammer.</li>
+      <li><strong>Limit One Triforce:</strong> only when the Triforce isn't "Off" in the Item Switch or is one of the fixed Spawn Items, on by default. Only one <a href="items/triforce.html">Triforce</a> can be found in a match, and if several players would start with one as a spawn item, only one of them gets it: the first player on the lowest numbered team (Team 1 if everyone would). When off, everyone keeps their spawn item Triforce, any number can be found, and finding one is no longer announced.</li>
+      <li><strong>Disable Bow Charge:</strong> off by default. When on, holding the item button after a shot no longer draws a <a href="items/bows.html">charged shot</a>, so every arrow is a normal one. Also for purists, since the original SNES game's bows couldn't charge.</li>
+    </ul>
+    <div class="tip">
+      <strong>Heads up!</strong> Bonus Settings are fun, but some options can make the game less balanced or more buggy.
+      A bigger widescreen view and especially camera size can also lag the game on weaker machines.
+    </div>
+    <p>
+      Your settings are remembered automatically. Battle Royale shares one set across all its maps, and Gladiator shares one across all arenas. If a map has its own special default for a setting, like Moon Pearl Mode in the Dark World, that setting is remembered separately for that map.
+      <a href="#training">Training</a> remembers its own settings the same way, kept apart from real matches, so experimenting there doesn't change your next match.
+      To keep several setups, use "Presets" to save to and load from 9 named slots, which work on every map. Presets are saved as files in the <code>presets</code> folder of your save folder. To share one, like the rules of a tournament, open it in the <a href="presets.html">Preset Viewer</a> for a full summary to post, and send the file along.
+    </p>
+  </section>
+
+  <section class="panel prose" id="errors-and-crashes">
+    <h2><span class="gem"></span>Errors and Crashes<span class="gem"></span></h2>
+    <p>
+      When something goes wrong, the game writes what happened to a few text files. If you're reporting a bug, include the ones below that match when it happened, along with the replay if it happened in a match.
+    </p>
+
+    <h3>Log files</h3>
+    <p>
+      Errors and warnings, such as failing to connect to a server or player, or failing to save your settings, are written to the <code>logs</code> folder of your <a href="#first-time-setup">save folder</a>.
+      Each time you run the game gets its own file, named after the date and time you launched it (i.e. <code>2026-11-14_20-15-03.txt</code>), so pick the one from the session that had the problem.
+      If nothing went wrong, no file is created. The game never deletes logs from past sessions, so feel free to clear out the folder whenever you like.
+    </p>
+    <p>
+      IP addresses in the log are partly hidden (i.e. <code>203.0.x.x</code>), and so is the name of your user folder, so logs are safer to share.
+    </p>
+    <p>
+      On Mac and Linux, the same messages are also printed to the terminal if you launched the game from one.
+    </p>
+
+    <h3>Crashes</h3>
+    <p>
+      If the game crashes, it shows a popup with the error and the path to the log file where the full details were saved, then closes. On Linux there's no popup, but the error is printed to the terminal if you launched the game from one, and still goes to the log file.
+      The log is saved before the popup appears, so it's there even if you close the game from the task manager instead.
+    </p>
+    <p>
+      Some crashes can't be caught by the game, such as ones inside the graphics, audio or input libraries it uses, or running out of memory. These close the game instantly with no popup and nothing in the log file.
+      If the game just disappears, first check the log file, since some crashes close the game without a popup but are still logged. If there's nothing there, check the system's crash records and include this info in your bug report:
+    </p>
+    <ul>
+      <li><strong>Windows:</strong> open Event Viewer, go to Windows Logs &gt; Application, and look for an "Application Error" or ".NET Runtime" entry at the time of the crash.</li>
+      <li><strong>Mac:</strong> open the Console app and look under Crash Reports.</li>
+      <li><strong>Linux:</strong> check the terminal you launched the game from, or your system journal.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer></footer>
+
+</body>
+</html>

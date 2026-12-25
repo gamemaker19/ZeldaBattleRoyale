@@ -1,0 +1,15 @@
+{
+  "name": "Bavarian Link",
+  "shortName": "Bavarian",
+  "author": "The_Nalox",
+  "file": "bavarian-link.1.zspr",
+  "version": 1,
+  "vtversion": "31.2",
+  "tags": [
+    "ALTTP",
+    "Link"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

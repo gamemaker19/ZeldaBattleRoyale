@@ -1,0 +1,16 @@
+{
+  "name": "Soda Can",
+  "author": "Zarby89",
+  "file": "sodacan.1.zspr",
+  "version": 1,
+  "vtversion": "27",
+  "tags": [
+    "Sprite",
+    "Tasty",
+    "IRL"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

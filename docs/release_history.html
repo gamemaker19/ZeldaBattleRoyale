@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+<link rel="shortcut icon" href="icon.png" />
+<title>Release History - The Legend of Zelda: Battle Royale</title>
+</head>
+<body>
+
+<header id="hero"></header>
+
+<main id="content">
+
+  <nav class="toc panel">
+    <a href="#game">Game</a>
+    <a href="#relay-server">Relay Server</a>
+    <a href="#editors">Editors</a>
+  </nav>
+
+  <section class="panel prose" id="game">
+    <h2><span class="gem"></span>Game Releases<span class="gem"></span></h2>
+    <p>
+      Versions have two numbers. The first part, if incremented, breaks netcode and replay compat. The second part won't. So players with the same first number can play <a href="netplay.html">online</a> together and watch each other's replays, i.e. 12.0 and 12.3 can, but 12.3 and 13.0 can't.
+    </p>
+    <p>
+      The game has no plans for any content updates, so there is no number reserved for indicating "major updates" (though a fork of the game can add that if it wants with a third number in the beginning, i.e. 2.0.0)
+    </p>
+
+    <p class="web-only">Every release is also on the <a data-github="releases">GitHub releases page</a>.</p>
+
+    <h3 id="v1.0">v1.0</h3>
+    <p class="web-only"><a data-github="releases/tag/v1.0">Download v1.0</a></p>
+    <ul>
+      <li>The initial release.</li>
+    </ul>
+  </section>
+
+  <section class="panel prose" id="relay-server">
+    <h2><span class="gem"></span>Relay Server Releases<span class="gem"></span></h2>
+    <p>
+      The <a href="netplay.html#relay-server">relay server</a> has its own releases. Its first, left number must match that of the game, for compatibility, but the second, right number can be different. So 1.1 of game can play with 1.0 of relay, but 2.0 of game can't.
+    </p>
+
+    <h3 id="relay-v1.0">v1.0</h3>
+    <p class="web-only"><a data-github="releases/tag/relay-v1.0">Download v1.0</a></p>
+    <ul>
+      <li>The initial release.</li>
+    </ul>
+  </section>
+
+  <section class="panel prose" id="editors">
+    <h2><span class="gem"></span>Editor Releases<span class="gem"></span></h2>
+    <p>
+      The <a href="modding_and_tools.html#custom-maps">map and sprite editors</a> have their own releases, separate from the game's. Maps exported with editors of the same first number keep loading in the game, while a new first number means maps need to be exported again.
+    </p>
+
+    <h3 id="editors-v1.0">v1.0</h3>
+    <p class="web-only"><a data-github="releases/tag/editors-v1.0">Download v1.0</a></p>
+    <ul>
+      <li>The initial release.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer></footer>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "Kore8",
+  "author": "Skewer",
+  "file": "kore8.1.zspr",
+  "version": 1,
+  "vtversion": "27",
+  "tags": [
+    "Personality"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

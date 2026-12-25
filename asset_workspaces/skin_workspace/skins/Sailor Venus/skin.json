@@ -1,0 +1,16 @@
+{
+  "name": "Sailor Venus",
+  "shortName": "S. Venus",
+  "author": "Sharpefern",
+  "file": "sailor-venus.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.10",
+  "tags": [
+    "Sailor Moon",
+    "Female"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

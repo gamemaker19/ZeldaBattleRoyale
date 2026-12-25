@@ -1,0 +1,15 @@
+{
+  "name": "Tanooki Mario",
+  "shortName": "Tanooki",
+  "author": "Nocturnesthesia",
+  "file": "mario_tanooki.2.zspr",
+  "version": 2,
+  "vtversion": "30.5",
+  "tags": [
+    "Mario",
+    "Male"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

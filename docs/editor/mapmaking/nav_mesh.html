@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bot Nav Mesh</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-root="../" data-page="nav_mesh">
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main>
+    <div class="content">
+      <h1>Bot Nav Mesh</h1>
+      <p class="lead">The nav mesh is a network of nodes and links that bots use to find their way around a map.</p>
+      <h3>High level design/architecture</h3>
+      <p>Nav mesh nodes are the guidelights of bot navigation. Though bots are capable of pathfinding by directly checking tile collision, it's not feasible from a performance perspective to do this over long distances. Nav mesh nodes can be metaphorically thought of as distant glowing guidelights in a dark night sky that bots use to make a general course around the map over long distances. As they move from one guidelight to another, they'll navigate the local terrain (with a flashlight, in our analogy above). They're designed to ground and steer bots over long distances, because individual tile pathfinding would take forever for long distances. From node to node, it'll do the more detailed collision checks on a per-tile basis. As such, your node connections do NOT need to be clear of obstacles in-between as bots will still nav around them, but do try to limit detours between nodes (see the guidelines section further down for more info).</p>
+      <h3>Getting started</h3>
+      <p>You place <strong>manual nodes</strong> (colored yellow in editor) and connect them yourself to lay out the main routes. Scripts then add <strong>autogen nodes</strong> (colored orange) for every entrance, chest, fairy fountain and whirlpool and link them into your network, so don't create nodes manually on top of those, but putting a manual node close by is often a good bet. At export, the nav meshes of all sections are merged into one, and matching entrance nodes are linked across sections, so you never connect entrance pairs by hand.</p>
+
+      <h2 id="manual-nodes">1. Place manual nodes</h2>
+      <p>In Edit Entities mode:</p>
+      <ul>
+        <li><kbd>W</kbd> adds a node.</li>
+        <li><kbd>C</kbd> / <kbd>V</kbd> connect nodes.</li>
+        <li>Drag a node to move it.</li>
+      </ul>
+      <div class="warning">
+        <p>Any map section with more than one entrance (not counting <code>land</code> entrances) needs at least one manual node, or step 3 will fail.</p>
+      </div>
+
+      <h2 id="blocked-links">2. Mark manual links that pass through obstacles</h2>
+      <p>If a link between two manual nodes passes through a blocking tile clump (a big rock, a cracked wall and so on), select those two nodes and run <code>agn4</code> on them. Otherwise export fails.</p>
+      <p>This is deliberately manual: it makes you confirm that a link really should go through an obstacle, rather than one ending up there by accident.</p>
+
+      <h2 id="generate">3. Generate the rest</h2>
+      <p>Deselect all nodes and run <code>aga</code>. It runs these four scripts in order. The first time you set up a map, it's worth running them one at a time and checking the result of each.</p>
+      <table>
+        <tr><th>Script</th><th>What it does</th></tr>
+        <tr><td><code>agn1</code></td><td>Creates an autogen node for every entrance, chest, fairy fountain and whirlpool.</td></tr>
+        <tr><td><code>agn2</code></td><td>Links each autogen node to the nearest manual node. Fall entrances get a one-way link from the nearest manual node. Fails if there's no manual node within 1024 tiles.</td></tr>
+        <tr><td><code>agn3</code></td><td>Pathfinds each autogen link in both directions, allowing passage through bushes, rocks and similar clumps. Any direction that fails is removed.</td></tr>
+        <tr><td><code>agn4</code></td><td>Marks the clumps that block a link (big rocks, cracked walls and so on), so bots know to clear them first.</td></tr>
+      </table>
+
+      <h2 id="water">Water</h2>
+      <p>A link can cross water only if at least one of its two nodes is in water (any of the node's 2x2 tiles is deep water). Bots only take links into water if they can swim (they have flippers and aren't a bunny).</p>
+      <p>Two land nodes linked across water <strong>aren't supported</strong>. Every nav script and the export treat water as a wall between them, so <code>agn3</code> removes such links and export fails on them. To give bots a swim route, place manual nodes in the water, i.e. one in the middle of a pond, linked to nodes on each shore.</p>
+
+      <h2 id="rerun">When to re-run</h2>
+      <p>Nothing recalculates the nav mesh automatically. Re-run <code>aga</code> after:</p>
+      <ul>
+        <li>moving or adding entrances, chests or manual nodes</li>
+        <li>changing tiles or clumps along links</li>
+      </ul>
+
+      <h2 id="validation">Checking your nav mesh</h2>
+      <p>Saving doesn't check the nav mesh, and these checks only run when you run them:</p>
+      <table>
+        <tr><th>Script</th><th>What it checks</th></tr>
+        <tr><td><code>vnn</code></td><td>Reports stacked nodes (more than one node on the same tile).</td></tr>
+        <tr><td><code>vmn</code></td><td>Pathfinds every link between manual nodes. Links marked by <code>agn4</code> may pass through their blocking clumps; other links may pass through bushes, pots, doors and other clumps you can walk through. Also reports manual nodes with no outgoing links. It skips sections with more than 2 layers from the base layer up (nodes have no layer), so check those by eye.</td></tr>
+      </table>
+
+      <h2>Guidelines</h2>
+      <p>It's important to understand the pathfinding design in the high-level design section conceptually so you can know how to place nodes optimally. In general, nodes should be spread out across any traversable area of the map, with as much coverage as possible. Any area you want walkable should have a node reasonably close by. Otherwise, a bot that lands there could get stuck. More nodes can make the pathfinding algorithm in-game more performant, but it's possible to have too many nodes, which could hurt perf too, so don't overdo it. Don't put nodes too far apart. If nodes are connected, try to make sure they have some semblance of an easy route in between, i.e. don't connect two nodes that require winding detours to go from one to the other. When in doubt, look at the official map workspaces for guidance.</p>
+      <p>Nav mesh mistakes or bad node placements/connections can make bots get stuck. So be sure to test your map with bots to see how well they can maneuver around.</p>
+
+      <h2 id="export">At export</h2>
+      <p>Export pathfinds every link again and stores the tile path bots follow. If any link has no path, the export stops and lists the failing links (section: from &rarr; to) with a reason: either there's no path and no blocking clump data, or no path even through the recorded clumps. In practice this usually means <code>agn4</code> data is out of date, or tiles were edited after the last <code>aga</code>. Re-running <code>aga</code> usually fixes it.</p>
+    </div>
+  </main>
+</div>
+<script src="../nav.js"></script>
+</body>
+</html>

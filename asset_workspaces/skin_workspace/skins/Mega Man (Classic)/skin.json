@@ -1,0 +1,15 @@
+{
+  "name": "Mega Man (Classic)",
+  "shortName": "Mega Man",
+  "author": "CrebleStar",
+  "file": "megaman.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.9",
+  "tags": [
+    "Male",
+    "Megaman"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

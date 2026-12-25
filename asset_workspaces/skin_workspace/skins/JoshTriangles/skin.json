@@ -1,0 +1,16 @@
+{
+  "name": "JoshTriangles",
+  "shortName": "Josh",
+  "author": "RaylaRabbit",
+  "file": "josh-triangles.1.zspr",
+  "version": 1,
+  "vtversion": "31.1",
+  "tags": [
+    "Personality",
+    "Cat",
+    "Animal"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

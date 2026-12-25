@@ -1,0 +1,15 @@
+{
+  "name": "Kirby",
+  "author": "KHRoxas",
+  "file": "kirby-meta.1.zspr",
+  "version": 1,
+  "vtversion": "26",
+  "tags": [
+    "Male",
+    "Kirby"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

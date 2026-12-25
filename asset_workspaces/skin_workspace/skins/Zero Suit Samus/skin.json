@@ -1,0 +1,15 @@
+{
+  "name": "Zero Suit Samus",
+  "shortName": "Zero Suit",
+  "author": "Fish_waffle64",
+  "file": "zerosuitsamus.2.zspr",
+  "version": 2,
+  "vtversion": "30",
+  "tags": [
+    "Metroid",
+    "Female"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

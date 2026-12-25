@@ -1,0 +1,16 @@
+{
+  "name": "Ninten",
+  "author": "Plouni",
+  "file": "ninten.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.10",
+  "tags": [
+    "Mother",
+    "Male",
+    "Earthbound"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

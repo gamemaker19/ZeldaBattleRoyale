@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exporting and Sharing</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-root="../" data-page="exporting_and_sharing">
+<div class="layout">
+  <nav class="sidebar" id="sidebar"></nav>
+  <main>
+    <div class="content">
+      <h1>Exporting and Sharing</h1>
+      <p class="lead">How to get your map into the game, test it, and share it with others.</p>
+
+      <h2 id="finished-map">What a finished map needs</h2>
+      <p>Besides the map itself, a battle royale map needs:</p>
+      <ul>
+        <li><strong>A <code>main</code> map section:</strong> the outdoor section players drop into.</li>
+        <li><strong><a href="minimaps.html">Minimaps</a>:</strong> the full-screen map and the small HUD minimap.</li>
+        <li><strong><a href="drop_zones.html">Drop zones</a>:</strong> where players can land from the battle bus and the flute bird.</li>
+        <li><strong>A <a href="nav_mesh.html">bot nav mesh</a>:</strong> the paths bots use to get around.</li>
+      </ul>
+      <p>A Gladiator map is simpler. It needs:</p>
+      <ul>
+        <li><strong>Only a <code>main</code> map section:</strong> the arena. Gladiator maps can't have other sections.</li>
+        <li><strong><code>SpawnPoint</code> instances</strong> in <code>main</code>, named in the spawn configs in <a href="../map_editor.html#properties">Map Properties</a>.</li>
+        <li><strong>A <a href="nav_mesh.html">bot nav mesh</a></strong>, like any map.</li>
+      </ul>
+      <p>Gladiator maps need minimaps too, since the lobby shows them as a map preview. On an arena that fits on one screen, the in-game minimap is turned off, since the whole arena is always in view. The flute only works on a Gladiator map with drop zones.</p>
+      <p>Export refuses a map that's missing something it needs, has invalid minimaps, or has nav mesh links bots can't follow, and tells you what's wrong. A map with no nav mesh still exports, with a warning, but bots won't work on it. As your tileset grows, see <a href="tile_cleanup.html">Tileset Cleanup</a> to keep it tidy.</p>
+
+      <h2 id="checklist">Export checklist</h2>
+      <p>Drop zones, the nav mesh and generated minimaps are built by scripts and never update on their own, so they go stale as you edit the map. Before exporting, re-run whichever of these your changes affect:</p>
+      <table>
+        <tr><th>Script</th><th>Re-run after</th></tr>
+        <tr><td><code>apd</code></td><td>Adding, moving or removing anything that changes where players can stand: walls, water, pits, chests, bushes, pots, doors, rocks and other blocking clumps, or entrances. Also after adding, moving or deleting drop markers. Rebuilds every section's <a href="drop_zones.html">drop tiles</a>. Saves and clears undo history.</td></tr>
+        <tr><td><code>aga</code></td><td>Moving or adding entrances, chests or manual nav nodes, or changing tiles or clumps along links. Deselect all nodes first. Rebuilds the <a href="nav_mesh.html">bot nav mesh</a>'s autogen nodes and links.</td></tr>
+        <tr><td><code>gmm</code></td><td>Visible changes to the <code>main</code> section, if your <a href="minimaps.html">minimaps</a> are generated rather than hand-made. Overwrites the files in <code>minimaps</code> after asking.</td></tr>
+      </table>
+      <p>Then:</p>
+      <ol>
+        <li>Optionally run <code>vnn</code> and <code>vmn</code> to <a href="nav_mesh.html#validation">check the nav mesh</a>.</li>
+        <li>Save, and export the map (below).</li>
+        <li>If you changed your map's sprites, <a href="#export-sprites">export them</a> too.</li>
+        <li>Restart the game and check the map in a test match.</li>
+      </ol>
+      <p>When in doubt, run all three. They're quick, and an export that fails on the nav mesh usually just needs <code>aga</code> again.</p>
+
+      <h3 id="checklist-gladiator">Gladiator considerations</h3>
+      <ul>
+        <li><code>apd</code>: not needed, since Gladiator has no battle bus. Without drop tiles, the flute doesn't work on your map.</li>
+        <li><code>aga</code>: not needed unless your map has chests, since a Gladiator map's only section has no entrances. None of the official Gladiator maps have chests, and they don't really fit the mode, but are technically supported if you want them.</li>
+        <li><code>gmm</code>: needed, like any map.</li>
+      </ul>
+
+      <h2 id="export-map">Exporting your map</h2>
+      <p>When your map is ready to try in the game, press <strong>Export</strong> in the map editor (separate from Save). This converts the workspace into the format the game loads, in a folder you pick.</p>
+      <p>Pick the game's <code>custom_assets/maps</code> folder and check the <strong>Map name</strong>, i.e. <code>mymap</code> for <code>mymap_workspace</code>. The export goes in a folder with that name. The game creates <code>custom_assets</code> in its save folder (<code>Documents/Zelda Battle Royale</code>, or the game folder if you chose not to use Documents).</p>
+      <p>Restart the game, and your map shows up in the map list when creating a match.</p>
+      <p>See <a href="../workspaces_and_exporting.html">Workspaces and Exporting</a> for the rules every export follows.</p>
+
+      <h2 id="export-sprites">Exporting your map's sprites</h2>
+      <p>You only need the sprite editor if your map uses sprites the game doesn't already have. Those go in a sprite workspace inside the map workspace, at <code>X_workspace/sprite_workspace</code>. See <a href="map_sprites.html">Map Sprites</a> for making them.</p>
+      <p>Export them separately from the sprite editor:</p>
+      <ol>
+        <li>Open the map's sprite workspace (i.e. <code>mymap_workspace/sprite_workspace</code>) in the sprite editor.</li>
+        <li>Press <strong>Export</strong> and pick the same <code>custom_assets/maps</code> folder and map name as the map.</li>
+      </ol>
+      <p>This adds the <code>sprites</code> and <code>spritesheets</code> folders, packing your spritesheet images into one optimized texture, and leaves the rest of the map's export alone.</p>
+      <div class="note">
+        <p>The map export doesn't check that the sprites your map places exist. A map sprite whose sprite isn't in the game's or your map's sprites just doesn't show up in the game, so check them in a test match.</p>
+      </div>
+
+      <h2 id="exported-folder">What an exported map looks like</h2>
+<pre><code>custom_assets/maps/mymap/
+  map.json.bin       the map's settings, i.e. its display name, game mode, storm presets and tips
+  map_sections/      the overworld and each house, cave and dungeon
+  tileset/           the tile images and data
+  minimaps/          the map screen images
+  navmesh.json.bin   paths bots use to get around
+  music/             (optional) the map's own <a href="music.html">music</a>
+  sprites/           (optional) the map's own sprites, from its sprite workspace
+  spritesheets/      (optional) the packed images for those sprites</code></pre>
+      <p>Exported JSON and PNG files are encoded and end in <code>.bin</code>, so they can't be opened directly (see <a href="../workspaces_and_exporting.html#exporting">Workspaces and Exporting</a>).</p>
+      <div class="warning">
+        <p>Don't edit the exported files by hand, or keep your own files in the folders listed above. Exporting again wipes and rewrites them, so make your changes in the workspace instead.</p>
+      </div>
+
+      <h2 id="sharing">Sharing your map</h2>
+      <p>To share a map, send the exported folder, and have others copy it into their own <code>custom_assets/maps</code> folder.</p>
+      <div class="note">
+        <p>The exported folder is all players need. Your workspace is separate and the game doesn't use it. Sharing it is optional, for others who want to edit or learn from your map. If you do, zip it into the exported folder (see below) or share it as a separate download, so players don't copy the wrong folder into the game.</p>
+      </div>
+      <p>To play a custom map online, everyone in the match needs the exact same map files, or they can't join. Replays of matches on your map also need the same files to play back. If you update your map, everyone needs the new version.</p>
+      <p>To tell players which release of your map they have, you could put a version in its display name in Map Properties, i.e. <code>My Map v1.2</code>, and bump it each time you share an update.</p>
+      <p>You can also add your own files directly in the exported folder (not inside its subfolders), i.e. a <code>readme.txt</code> with credits and a version, or a zip of your workspace. The game ignores them, they don't affect online play or replays, and exporting again keeps them.</p>
+      <p>An export also records the editor version it was made with. When a new editor's first number goes up (i.e. 1.x to 2.x), the game can no longer load maps exported with the old one, so re-export your map with the new editor and share it again.</p>
+    </div>
+  </main>
+</div>
+<script src="../nav.js"></script>
+</body>
+</html>

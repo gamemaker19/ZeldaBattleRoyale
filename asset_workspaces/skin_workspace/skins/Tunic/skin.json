@@ -1,0 +1,15 @@
+{
+  "name": "Tunic",
+  "author": "tosh",
+  "file": "tunic.2.zspr",
+  "version": 2,
+  "vtversion": "31.1",
+  "tags": [
+    "Tunic",
+    "Fox",
+    "Animal"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

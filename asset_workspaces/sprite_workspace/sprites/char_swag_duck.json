@@ -1,0 +1,73 @@
+{
+  "spritesheetName": "char.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 786,
+        "y1": 56,
+        "x2": 802,
+        "y2": 80
+      },
+      "duration": 4,
+      "offset": {
+        "x": -1,
+        "y": -8
+      },
+      "hitboxes": [],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 0,
+            "y": -30
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 19,
+            "y1": 125,
+            "x2": 35,
+            "y2": 138
+          },
+          "tags": "duck",
+          "zIndex": 0
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 786,
+        "y1": 56,
+        "x2": 802,
+        "y2": 80
+      },
+      "duration": 8,
+      "offset": {
+        "x": -1,
+        "y": -8
+      },
+      "hitboxes": [],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 0,
+            "y": -29
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 1,
+            "y1": 125,
+            "x2": 17,
+            "y2": 137
+          },
+          "tags": "duck",
+          "zIndex": 0
+        }
+      ],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "loop"
+}

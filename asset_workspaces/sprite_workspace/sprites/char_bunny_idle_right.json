@@ -1,0 +1,25 @@
+{
+  "spritesheetName": "char.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 236,
+        "y1": 1,
+        "x2": 253,
+        "y2": 25
+      },
+      "duration": 10000,
+      "offset": {
+        "x": -2,
+        "y": -1
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "once"
+}

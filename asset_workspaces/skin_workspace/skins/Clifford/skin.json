@@ -1,0 +1,14 @@
+{
+  "name": "Clifford",
+  "author": "PlaguedOne",
+  "file": "clifford.2.zspr",
+  "version": 2,
+  "vtversion": "30",
+  "tags": [
+    "Animal",
+    "Dog"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "spritesheetName": "char.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 37,
+        "y1": 83,
+        "x2": 53,
+        "y2": 107
+      },
+      "duration": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 6,
+            "y": -5
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 91,
+            "y1": 293,
+            "x2": 99,
+            "y2": 301
+          },
+          "tags": "swimstroke",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": -14,
+            "y": -5
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 61,
+            "y1": 293,
+            "x2": 69,
+            "y2": 301
+          },
+          "tags": "swimstroke",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 19,
+        "y1": 83,
+        "x2": 35,
+        "y2": 107
+      },
+      "duration": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 5,
+            "y": 1
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 51,
+            "y1": 293,
+            "x2": 59,
+            "y2": 301
+          },
+          "tags": "swimstroke",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": -13,
+            "y": 1
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 31,
+            "y1": 293,
+            "x2": 39,
+            "y2": 301
+          },
+          "tags": "swimstroke",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 37,
+        "y1": 83,
+        "x2": 53,
+        "y2": 107
+      },
+      "duration": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 55,
+        "y1": 83,
+        "x2": 71,
+        "y2": 107
+      },
+      "duration": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [
+        {
+          "pos": {
+            "x": 2,
+            "y": -10
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 21,
+            "y1": 293,
+            "x2": 29,
+            "y2": 301
+          },
+          "tags": "swimstroke",
+          "zIndex": -1
+        },
+        {
+          "pos": {
+            "x": -10,
+            "y": -10
+          },
+          "spritesheetName": "char_drawbox.png",
+          "rect": {
+            "x1": 11,
+            "y1": 293,
+            "x2": 19,
+            "y2": 301
+          },
+          "tags": "swimstroke",
+          "zIndex": -1
+        }
+      ],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "loop"
+}

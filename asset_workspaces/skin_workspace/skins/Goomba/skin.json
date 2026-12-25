@@ -1,0 +1,13 @@
+{
+  "name": "Goomba",
+  "author": "SirCzah",
+  "file": "goomba.1.zspr",
+  "version": 1,
+  "vtversion": "30",
+  "tags": [
+    "Mario"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

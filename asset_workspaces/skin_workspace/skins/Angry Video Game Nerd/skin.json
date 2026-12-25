@@ -1,0 +1,16 @@
+{
+  "name": "Angry Video Game Nerd",
+  "shortName": "AVGN",
+  "author": "ABOhiccups",
+  "file": "angry-video-game-nerd.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.5",
+  "tags": [
+    "Personality",
+    "Male"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

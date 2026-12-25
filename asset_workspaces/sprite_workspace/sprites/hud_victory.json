@@ -1,0 +1,25 @@
+{
+  "spritesheetName": "victory.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 14,
+        "y1": 71,
+        "x2": 176,
+        "y2": 122
+      },
+      "duration": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "center",
+  "wrapMode": "once"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Static Link",
+  "shortName": "StaticLink",
+  "author": "kan",
+  "file": "staticlink.2.zspr",
+  "version": 2,
+  "vtversion": "27",
+  "tags": [
+    "Link",
+    "Male",
+    "Legend of Zelda",
+    "Randomizer"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

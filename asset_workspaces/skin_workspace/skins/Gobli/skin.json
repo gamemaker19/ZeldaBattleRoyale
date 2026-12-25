@@ -1,0 +1,13 @@
+{
+  "name": "Gobli",
+  "author": "Lantis",
+  "file": "gobli.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "Male"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

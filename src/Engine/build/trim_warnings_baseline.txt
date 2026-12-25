@@ -1,0 +1,31 @@
+# Trim warnings that were reviewed and are fine with partial trimming, which keeps the game's own assemblies and packages whole.
+# build.ps1 fails a trimmed build on any warning not listed here. One per line: the warning code, then the method (or package) it's in
+
+# Summaries for warnings inside packages, which aren't trimmed
+IL2104 protobuf-net
+IL2104 protobuf-net.Core
+IL2104 SpaceWizards.Lidgren.Network
+
+# protobuf-net serializing the game's own netcode and replay types
+IL2091 Royale2D.Helpers.Deserialize<T>(Byte[])
+IL2091 Royale2D.Helpers.Serialize<T>(T)
+IL2091 Royale2D.NetcodeSerialization.Deserialize<T>(ReadOnlySpan<Byte>)
+IL2091 Royale2D.NetcodeSerialization.Serialize<T>(T)
+IL2091 Royale2D.ReplayFiles.LoadFromFile<T>(FilePath, T&)
+IL2091 Royale2D.ReplayFiles.SaveToFile<T>(FilePath, T)
+
+# Reflection over the game's own polish data fields
+IL2075 Royale2D.PolishTweakable.GetField()
+
+# System.Text.Json with the game's own models
+IL2026 Shared.Int2DArrayConverter.Read(Utf8JsonReader&, Type, JsonSerializerOptions)
+IL2026 Shared.Int2DArrayConverter.Write(Utf8JsonWriter, Int32[,], JsonSerializerOptions)
+IL2026 Shared.JsonHelpers..cctor()
+IL2026 Shared.JsonHelpers.DeserializeJson<T>(String)
+IL2026 Shared.JsonHelpers.SerializeToJson<T>(T)
+
+# DataContractSerializer, only used by the editors
+IL2026 Shared.SharedHelpers.DeepCloneBinary<T>(T)
+IL2026 Shared.SharedHelpers.DeepCloneBinary<T>(T, Byte[]&)
+IL2026 Shared.SharedHelpers.DeserializeFromBinary<T>(Byte[])
+IL2026 Shared.SharedHelpers.SerializeToBinary<T>(T)

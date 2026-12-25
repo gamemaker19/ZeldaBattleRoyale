@@ -1,0 +1,361 @@
+{
+  "spritesheetName": "medallions.png",
+  "frames": [
+    {
+      "rect": {
+        "x1": 3,
+        "y1": 136,
+        "x2": 16,
+        "y2": 152
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": -101
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 26,
+        "y1": 134,
+        "x2": 40,
+        "y2": 166
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": -86
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 50,
+        "y1": 134,
+        "x2": 66,
+        "y2": 166
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": -84
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 78,
+        "y1": 135,
+        "x2": 94,
+        "y2": 183
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": -69
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 103,
+        "y1": 137,
+        "x2": 117,
+        "y2": 201
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": -54
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 125,
+        "y1": 136,
+        "x2": 139,
+        "y2": 216
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": -38
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 148,
+        "y1": 139,
+        "x2": 164,
+        "y2": 219
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": -40
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 169,
+        "y1": 139,
+        "x2": 201,
+        "y2": 258
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 209,
+        "y1": 138,
+        "x2": 241,
+        "y2": 259
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 248,
+        "y1": 153,
+        "x2": 280,
+        "y2": 258
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 286,
+        "y1": 155,
+        "x2": 318,
+        "y2": 258
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 324,
+        "y1": 170,
+        "x2": 356,
+        "y2": 257
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 362,
+        "y1": 170,
+        "x2": 394,
+        "y2": 259
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 400,
+        "y1": 187,
+        "x2": 432,
+        "y2": 260
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 438,
+        "y1": 188,
+        "x2": 470,
+        "y2": 259
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 7,
+        "y1": 251,
+        "x2": 39,
+        "y2": 308
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 43,
+        "y1": 253,
+        "x2": 75,
+        "y2": 308
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 81,
+        "y1": 267,
+        "x2": 113,
+        "y2": 306
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 117,
+        "y1": 268,
+        "x2": 149,
+        "y2": 309
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 153,
+        "y1": 276,
+        "x2": 185,
+        "y2": 307
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 190,
+        "y1": 273,
+        "x2": 222,
+        "y2": 308
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    },
+    {
+      "rect": {
+        "x1": 240,
+        "y1": 275,
+        "x2": 272,
+        "y2": 308
+      },
+      "duration": 1,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": []
+    }
+  ],
+  "hitboxes": [],
+  "loopStartFrame": 0,
+  "alignment": "botmid",
+  "wrapMode": "once"
+}

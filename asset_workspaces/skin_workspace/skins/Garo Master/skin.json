@@ -1,0 +1,15 @@
+{
+  "name": "Garo Master",
+  "shortName": "Garo",
+  "author": "Herowho",
+  "file": "garomaster.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

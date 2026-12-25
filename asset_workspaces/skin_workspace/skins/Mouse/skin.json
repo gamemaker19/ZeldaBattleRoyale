@@ -1,0 +1,14 @@
+{
+  "name": "Mouse",
+  "author": "Malthaez",
+  "file": "mouse.1.zspr",
+  "version": 1,
+  "vtversion": "28",
+  "tags": [
+    "Link",
+    "Animal"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Buttercup",
+  "author": "Artheau",
+  "file": "buttercup.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "Female",
+    "Superhero",
+    "Powerpuff Girls",
+    "Cartoon Network"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

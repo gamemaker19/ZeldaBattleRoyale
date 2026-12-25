@@ -1,0 +1,15 @@
+{
+  "name": "Hardhat Beetle",
+  "shortName": "Hardhat",
+  "author": "Artheau",
+  "file": "hardhat_beetle.1.zspr",
+  "version": 1,
+  "vtversion": "30.5",
+  "tags": [
+    "ALTTP NPC",
+    "Legend of Zelda"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

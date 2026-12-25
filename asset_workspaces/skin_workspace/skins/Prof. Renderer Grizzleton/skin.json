@@ -1,0 +1,14 @@
+{
+  "name": "Prof. Renderer Grizzleton",
+  "shortName": "Grizzleton",
+  "author": "Professor Renderer",
+  "file": "prof-renderer-grizzleton.2.zspr",
+  "version": 2,
+  "vtversion": "31.0.9",
+  "tags": [
+    "Personality"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}

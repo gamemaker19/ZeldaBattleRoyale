@@ -1,0 +1,4 @@
+* text=auto eol=crlf
+# Shell scripts run on Mac/Linux, where Windows line endings break them
+*.sh text eol=lf
+*.command text eol=lf

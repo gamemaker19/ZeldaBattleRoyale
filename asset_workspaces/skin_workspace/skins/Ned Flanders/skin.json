@@ -1,0 +1,17 @@
+{
+  "name": "Ned Flanders",
+  "shortName": "Flanders",
+  "author": "JJ0033LL",
+  "file": "ned-flanders.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.6",
+  "tags": [
+    "Male",
+    "Cartoon",
+    "Simpsons"
+  ],
+  "usage": [
+    "smz3",
+    "commercial"
+  ]
+}

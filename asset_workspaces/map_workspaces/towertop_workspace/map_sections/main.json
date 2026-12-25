@@ -1,0 +1,187 @@
+{
+  "layers": [
+    {
+      "tileGrid": "IAAcAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAgADAAQABQAFAAUABQADAAQABQAFAAUABQADAAQABgABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQACAAcACAAJAAEAAQABAAEACAAJAAEAAQABAAEACAAJAAoABgABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAIABwALAAwADQAOAA4ADgAOAAwADQAOAA4ADgAOAAwADQAPAAoABgABAAEAAQABAAEAAQABAAEAAQABAAEAAgAHAAsAEAARABIAEwATABMAEwARABIAEwATABMAEwARABIAFAAPAAoABgABAAEAAQABAAEAAQABAAEAAQACAAcACwAQABUAFgAXABYAFwAWABcAFgAXABYAFwAWABcAFgAXABgAFAAPAAoABgABAAEAAQABAAEAAQABAAIABwALABAAFQAZABoAGwAcAB0AHgAfAB4AGwAcAB0AHgAfAB4AGwAcABgAFAAPAAoABgABAAEAAQABAAEAAgAHAAsAEAAVABYAIAAhACIAIwAXACQAIgAhACIAIwAXACQAIgAhACIAIwAXABgAFAAPAAoABgABAAEAAQABACUAJgAnACgAGQAaAB8AHgAfACkAGQAcABkAHAAZABwAGQAcABkAHAAZABwAGQAcACoAKwAsAC0AAQABAAEAAQAuAC8AMAAxABcAJAAiACEAMgAWABcAFgAXABYAFwAWABcAFgAXABYAFwAWABcAFgAzADQANQA2AAEAAQABAAEANwABADgAOQAZABwAHQApABkAHAAZABwAGQAcABkAHAAZABwAGQAcABkAHAAZABwAOgA7AAEAPAABAAEAAQABADcAAQA4ADkAFwAjABcAFgAXABYAFwAWABcAFgAXABYAFwAWABcAFgAXABYAFwAWADoAOwABADwAAQABAAEAAQA3AAEAOAA5ABkAHgAbABwAGQAcABkAHAAZABwAGQAcABkAHAAZABwAGQAcABkAHAA6ADsAAQA8AAEAAQABAAEANwABADgAOQAXACEAIgAWABcAFgAXABYAFwAWABcAFgAXABYAFwAWABcAFgAXABYAOgA7AAEAPAABAAEAAQABACUAJgAnACgAGQAeAB8AHAAZABwAGQAcABkAHAAZABwAGQAcABkAHAAZABwAGQAcACoAKwAsAC0AAQABAAEAAQAuAC8AMAAxABcAJAAiABYAFwAWABcAFgAXABYAFwAWABcAFgAXABYAFwAWABcAFgAzADQANQA2AAEAAQABAAEANwABADgAOQAZABwAHQAcABkAHAAZABwAGQAcABkAHAAZABwAGQAcABkAHAAZABwAOgA7AAEAPAABAAEAAQABADcAAQA4ADkAFwAjABcAFgAXABYAFwAWABcAFgAXABYAFwAWABcAFgAXABYAFwAWADoAOwABADwAAQABAAEAAQA3AAEAOAA5ABkAHgAbABwAGQAcABkAHAAZABwAGQAcABkAHAAZABwAGQAcABkAHAA6ADsAAQA8AAEAAQABAAEANwABADgAOQAXACEAIgAWABcAFgAXABYAFwAWABcAFgAXABYAFwAWABcAFgAXABYAOgA7AAEAPAABAAEAAQABACUAJgAnACgAGQAeAB8AHAAZABwAGQAcABkAHAAZABwAGQAcABkAHAAZABwAGQAcACoAKwAsAC0AAQABAAEAAQAuAC8AMAAxABcAJAAiABYAFwAWABcAFgAXABYAFwAWABcAFgAXABYAFwAWABcAFgAzADQANQA2AAEAAQABAAEAPQA+AD8AOQAZABwAHQAcABkAHAAZABwAGQAcABkAHAAZABwAGQAcABkAHAAZABwAOgBAAEEAQgABAAEAAQABAD0APgA/AEMARABFAEQARQBEAEUARABFAEQARQBEAEUARABFAEQARQBEAEUARABFAEYAQABBAEIAAQABAAEAAQA9AEcASABJAEoASQBKAEkASgBJAEoASQBLAEwATQBOAEoASQBKAEkASgBJAEoASQBKAE8AUABCAAEAAQABAAEAPQBRAFIAUwBSAFMAUgBTAFIAUwBSAFMAVABVAFYAVwBSAFMAUgBTAFIAUwBSAFMAUgBTAFgAQgABAAEAAQABAFkAWgBaAFoAWgBaAFoAWgBaAFoAWgBaAFsAXABdAF4AWgBaAFoAWgBaAFoAWgBaAFoAWgBaAF8AAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQABAAEAAQA="
+    }
+  ],
+  "instances": [
+    {
+      "name": "d",
+      "properties": "up",
+      "pos": {
+        "x": 56,
+        "y": 176
+      },
+      "instanceType": "SpawnPoint"
+    },
+    {
+      "name": "f",
+      "properties": "up",
+      "pos": {
+        "x": 200,
+        "y": 176
+      },
+      "instanceType": "SpawnPoint"
+    },
+    {
+      "name": "a",
+      "properties": "down",
+      "pos": {
+        "x": 72,
+        "y": 56
+      },
+      "instanceType": "SpawnPoint"
+    },
+    {
+      "name": "c",
+      "properties": "down",
+      "pos": {
+        "x": 184,
+        "y": 56
+      },
+      "instanceType": "SpawnPoint"
+    },
+    {
+      "name": "e",
+      "properties": "up",
+      "pos": {
+        "x": 128,
+        "y": 176
+      },
+      "instanceType": "SpawnPoint"
+    },
+    {
+      "name": "b",
+      "pos": {
+        "x": 128,
+        "y": 56
+      },
+      "instanceType": "SpawnPoint"
+    }
+  ],
+  "zones": [],
+  "defaultMusicName": "boss",
+  "navMesh": {
+    "nodes": [
+      {
+        "id": 0,
+        "type": 0,
+        "coords": {
+          "i": 8,
+          "j": 9
+        },
+        "neighbors": [
+          1,
+          3
+        ]
+      },
+      {
+        "id": 1,
+        "type": 0,
+        "coords": {
+          "i": 8,
+          "j": 16
+        },
+        "neighbors": [
+          0,
+          2,
+          4
+        ]
+      },
+      {
+        "id": 2,
+        "type": 0,
+        "coords": {
+          "i": 8,
+          "j": 23
+        },
+        "neighbors": [
+          1,
+          5
+        ]
+      },
+      {
+        "id": 3,
+        "type": 0,
+        "coords": {
+          "i": 14,
+          "j": 9
+        },
+        "neighbors": [
+          0,
+          4,
+          6
+        ]
+      },
+      {
+        "id": 4,
+        "type": 0,
+        "coords": {
+          "i": 14,
+          "j": 16
+        },
+        "neighbors": [
+          1,
+          3,
+          5,
+          7
+        ]
+      },
+      {
+        "id": 5,
+        "type": 0,
+        "coords": {
+          "i": 14,
+          "j": 23
+        },
+        "neighbors": [
+          2,
+          4,
+          8
+        ]
+      },
+      {
+        "id": 6,
+        "type": 0,
+        "coords": {
+          "i": 20,
+          "j": 9
+        },
+        "neighbors": [
+          3,
+          7
+        ]
+      },
+      {
+        "id": 7,
+        "type": 0,
+        "coords": {
+          "i": 20,
+          "j": 16
+        },
+        "neighbors": [
+          4,
+          6,
+          8
+        ]
+      },
+      {
+        "id": 8,
+        "type": 0,
+        "coords": {
+          "i": 20,
+          "j": 23
+        },
+        "neighbors": [
+          5,
+          7
+        ]
+      }
+    ]
+  },
+  "dropData": {
+    "dropTileCoordHashes": [],
+    "fluteDropTileCoordHashes": []
+  },
+  "allowsFlute": true
+}

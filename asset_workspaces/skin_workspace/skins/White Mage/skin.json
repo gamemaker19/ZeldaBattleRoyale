@@ -1,0 +1,13 @@
+{
+  "name": "White Mage",
+  "author": "TheRedMage",
+  "file": "whitemage.1.zspr",
+  "version": 1,
+  "vtversion": "31.0.8",
+  "tags": [
+    "Final Fantasy"
+  ],
+  "usage": [
+    "smz3"
+  ]
+}
