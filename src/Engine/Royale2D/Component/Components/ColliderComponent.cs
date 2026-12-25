@@ -90,6 +90,17 @@ namespace Royale2D
             moveStrategy = new NormalMoveStrategy(this);
         }
 
+        // Colliders from sprite hitboxes are shared by every actor with that sprite (see Hitbox.ToCollider). An actor that changes their flags after
+        // being created must call this first, or it changes them for all the others too, i.e. one boomerang turning back let the rest fly through walls.
+        // Only done by the actors that need it, to not touch how every other actor collides
+        public void UnshareColliders()
+        {
+            for (int i = 0; i < globalColliders.Count; i++)
+            {
+                globalColliders[i] = globalColliders[i].Clone();
+            }
+        }
+
         // Percentage of the wall collider's height/width treated as the actor's "base"/feet for tile-tag checks
         // (water/pit/tall grass/stairs/etc, see surfaceColliderInset* below). Applies to every actor with a
         // ColliderComponent - shared constants for now, not tuned per actor.

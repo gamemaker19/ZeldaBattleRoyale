@@ -35,6 +35,8 @@ namespace Royale2D
             returnDir = (vel * -1).Normalized();
 
             colliderComponent = AddComponent(new ColliderComponent(this, false, true));
+            // Turning back stops it from hitting walls, which must not affect others in flight
+            colliderComponent.UnshareColliders();
             colliderComponent.ChangeMoveStrategy(new ProjMoveStrategy(colliderComponent, Debug.main?.projFlyAboveOffLedges == true));
             damagerComponent = AddComponent(new DamagerComponent(this, DamagerType.boomerang, owner));
             velComponent = AddComponent(new VelComponent(this, vel));

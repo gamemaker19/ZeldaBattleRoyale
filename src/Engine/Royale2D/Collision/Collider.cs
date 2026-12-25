@@ -27,6 +27,8 @@ namespace Royale2D
             this.isWallCollider = isWallCollider;
         }
 
+        public Collider Clone() => (Collider)MemberwiseClone();
+
         public bool EqualTo(Collider other)
         {
             return shape.EqualTo(other.shape) &&

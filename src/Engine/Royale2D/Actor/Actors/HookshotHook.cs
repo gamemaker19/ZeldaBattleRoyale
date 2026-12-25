@@ -37,6 +37,8 @@ namespace Royale2D
             velComponent = AddComponent(new VelComponent(this, vel));
 
             colliderComponent = AddComponent(new ColliderComponent(this, false, true));
+            // Turning back stops it from hitting walls, which must not affect others in flight
+            colliderComponent.UnshareColliders();
             damagerComponent = AddComponent(new DamagerComponent(this, DamagerType.hookshot, owner));
             shieldableComponent = AddComponent(new ShieldableComponent(this, owner, false, velComponent));
             
