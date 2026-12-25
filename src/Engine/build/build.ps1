@@ -108,7 +108,7 @@ $osStr = $os.Replace('-','_')
 # Mac has a separate build per CPU, since a universal (both CPUs in one) app can't be made from Windows
 # The Apple Silicon zip can't be uploaded as is, since it has to be signed on a Mac first (see sign_mac_app.command), so its name says so
 # Zips are tagged with their platform so they can sit side by side for download, but what Mac zips unzip to isn't
-$platformName = switch ($os) { 'linux-x64' {"Linux"} 'osx-x64' {"Mac Intel"} 'osx-arm64' {"Mac"} 'win-x86' {"x86"} default {""} }
+$platformName = switch ($os) { 'linux-x64' {"Linux"} 'osx-x64' {"Mac Intel"} 'osx-arm64' {"Mac"} 'win-x86' {"Windows x86"} default {"Windows"} }
 function Get-OutputName([string]$baseName, [string]$platform, [string]$version, [bool]$noSpaces) {
     $name = (@($baseName, $platform, "v$version") | Where-Object { $_ }) -join ' '
     if ($noSpaces) { $name = $name.Replace(' ', '_') }

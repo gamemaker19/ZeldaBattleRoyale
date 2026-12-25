@@ -453,8 +453,8 @@ function Get-GameZipNames([string]$version) {
     $exeName = Get-VersionsConst 'ExeName'
     $baseName = Get-ZipBaseName $exeName
     return [ordered]@{
-        'game-windows' = "${baseName}_v$version.zip"
-        'game-windows-x86' = "${baseName}_x86_v$version.zip"
+        'game-windows' = "${baseName}_Windows_v$version.zip"
+        'game-windows-x86' = "${baseName}_Windows_x86_v$version.zip"
         'game-mac' = "${baseName}_Mac_v$version.zip"
         'game-mac-intel' = "${baseName}_Mac_Intel_v$version.zip"
         'game-linux' = "$($exeName.Replace(' ', ''))_Linux_v$version.zip"
@@ -554,7 +554,7 @@ function Get-GameBuildZipNames([string]$version) {
 function Get-RelayZipNames([string]$version) {
     $baseName = Get-ZipBaseName "$(Get-VersionsConst 'ShortGameName') Relay Server"
     return [ordered]@{
-        'relay-windows' = "${baseName}_v$version.zip"
+        'relay-windows' = "${baseName}_Windows_v$version.zip"
         'relay-linux' = "${baseName}_Linux_v$version.zip"
     }
 }
