@@ -135,8 +135,7 @@ function Get-ZipName([string]$folderName) {
 function Get-ZipPath([string]$folderPath) {
     return "$(Split-Path $folderPath -Parent)\$(Get-ZipName (Split-Path $folderPath -Leaf)).zip"
 }
-$gameBaseName = If ($isLinuxBuild) {$exeName.Replace(' ', '')} Else {$exeName}
-$gameFolderName = Get-OutputName $gameBaseName $(If ($os -eq 'osx-arm64') {"$platformName unsigned"} Else {$platformName}) $engineVersion $isLinuxBuild
+$gameFolderName = Get-OutputName $exeName $(If ($os -eq 'osx-arm64') {"$platformName unsigned"} Else {$platformName}) $engineVersion $isLinuxBuild
 $gameOutputPath = "$baseOutputPath\$gameFolderName"
 $relayServerBaseName = "$(Get-StringConst 'ShortGameName') Relay Server"
 $relayServerOutputPath = "$baseOutputPath\$(Get-OutputName $relayServerBaseName $platformName $relayServerVersion $true)"

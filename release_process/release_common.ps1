@@ -457,7 +457,7 @@ function Get-GameZipNames([string]$version) {
         'game-windows-x86' = "${baseName}_Windows_x86_v$version.zip"
         'game-mac' = "${baseName}_Mac_v$version.zip"
         'game-mac-intel' = "${baseName}_Mac_Intel_v$version.zip"
-        'game-linux' = "$($exeName.Replace(' ', ''))_Linux_v$version.zip"
+        'game-linux' = "${baseName}_Linux_v$version.zip"
     }
 }
 

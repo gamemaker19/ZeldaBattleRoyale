@@ -10,7 +10,7 @@ namespace Shared
         // If forking the code into your own repo/mod/edition, I suggest changing this to something likely to be unique
         public const string AppId = ShortGameName;
 
-        // The game's name as players see it, its short form (which names the relay server and editor builds, and the Linux exe), and the name of the exe, Mac app and game build (Linux builds drop its spaces).
+        // The game's name as players see it, its short form (which names the relay server and editor builds, and the Linux exe), and the name of the exe, Mac app and game build (Linux builds use underscores for its spaces).
         // Royale2D.csproj and the engine and editor build.ps1 scripts read these lines by regex, so keep them plain string literals
         public const string GameName = "Zelda Battle Royale";
         public const string ShortGameName = "ZBR";
