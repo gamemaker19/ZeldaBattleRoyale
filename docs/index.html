@@ -45,31 +45,34 @@
     </svg>
     <p class="web-only latest-version"><span class="game-version">v1.0</span> is the latest version. See <a href="release_history.html">Release History</a> for past versions and changelogs.</p>
     <div class="downloads">
-      <div class="download-group">
-        <a class="button" data-download="game-windows" data-github="releases/download/v1.0/Zelda_Battle_Royale_v1.0.zip"><span class="os-label"><svg class="os-icon" aria-hidden="true"><use href="#os-windows"/></svg>Windows (64-bit)</span><span class="version game-version">v1.0</span></a>
-        <details class="download-more">
-          <summary>Other versions</summary>
-          <div class="download-more-list">
-            <a data-download="game-windows-x86" data-github="releases/download/v1.0/Zelda_Battle_Royale_x86_v1.0.zip">Windows 32-bit</a>
-          </div>
-        </details>
-      </div>
-      <div class="download-group">
-        <a class="button" data-download="game-mac" data-github="releases/download/v1.0/Zelda_Battle_Royale_Mac_v1.0.zip"><span class="os-label"><svg class="os-icon" aria-hidden="true"><use href="#os-apple"/></svg>Mac (Silicon)</span><span class="version game-version">v1.0</span></a>
-        <details class="download-more">
-          <summary>Other versions</summary>
-          <div class="download-more-list">
-            <a data-download="game-mac-intel" data-github="releases/download/v1.0/Zelda_Battle_Royale_Mac_Intel_v1.0.zip">Mac Intel</a>
-          </div>
-        </details>
-      </div>
-      <div class="download-group">
-        <a class="button" data-download="game-linux" data-github="releases/download/v1.0/ZeldaBattleRoyale_Linux_v1.0.zip"><span class="os-label"><svg class="os-icon" aria-hidden="true"><use href="#os-linux"/></svg>Linux</span><span class="version game-version">v1.0</span></a>
-      </div>
+      <a class="button" data-download="game-windows" data-github="releases/download/v1.0/Zelda_Battle_Royale_v1.0.zip"><span class="os-label"><svg class="os-icon" aria-hidden="true"><use href="#os-windows"/></svg>Windows (64-bit)</span><span class="version game-version">v1.0</span></a>
+      <a class="button" data-download="game-mac" data-github="releases/download/v1.0/Zelda_Battle_Royale_Mac_v1.0.zip"><span class="os-label"><svg class="os-icon" aria-hidden="true"><use href="#os-apple"/></svg>Mac (Silicon)</span><span class="version game-version">v1.0</span></a>
+      <a class="button" data-download="game-linux" data-github="releases/download/v1.0/ZeldaBattleRoyale_Linux_v1.0.zip"><span class="os-label"><svg class="os-icon" aria-hidden="true"><use href="#os-linux"/></svg>Linux</span><span class="version game-version">v1.0</span></a>
+    </div>
+    <div class="downloads-other web-only">
+      <details class="download-more">
+        <summary>Other versions</summary>
+        <div class="download-more-list">
+          <a data-download="game-windows-x86" data-github="releases/download/v1.0/Zelda_Battle_Royale_x86_v1.0.zip">Windows 32-bit</a>
+          <a data-download="game-mac-intel" data-github="releases/download/v1.0/Zelda_Battle_Royale_Mac_Intel_v1.0.zip">Mac Intel</a>
+        </div>
+      </details>
     </div>
     <p>
       Runs on Windows 10 or 11, macOS 14 or newer, and most 64-bit Linux distros. See <a href="system_requirements.html">System Requirements</a> for details and performance tips.
     </p>
+    <details class="antivirus-help web-only" id="antivirus">
+      <summary>Having antivirus issues?</summary>
+      <p>
+        Windows Defender or another antivirus program may flag the Windows version as malware. This is likely a false positive: the game is new and its exe isn't code signed, and antivirus programs tend to be suspicious of programs like that. If you downloaded it from this website, you can allow the exe in your antivirus settings, or try the 32-bit version (under "Other versions" above), which may be less likely to be flagged.
+      </p>
+      <p>
+        If you have a Mac or Linux machine, you can also use those versions, which are much less likely to run into this.
+      </p>
+      <p>
+        Alternatively, you can build the game from source yourself, which may avoid the warnings. The source code is on <a data-github="">GitHub</a>.
+      </p>
+    </details>
   </section>
 
   <section class="panel prose" id="quick-start">
