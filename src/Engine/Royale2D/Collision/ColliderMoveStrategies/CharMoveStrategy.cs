@@ -137,7 +137,7 @@ namespace Royale2D
                         {
                             // The jump freezes the current sprite, which would still be the roll's
                             character.RefreshSprite();
-                            ledgeJumpState = new LedgeJumpState(character, lastLedgeHit.Value, ledgeJumpState.ledgeHeight, character.charState);
+                            ledgeJumpState = new LedgeJumpState(character, lastLedgeHit.Value, ledgeJumpState.ledgeHeight, character.charState) { destPos = ledgeJumpState.destPos };
                         }
                         character.ChangeState(ledgeJumpState);
                     }
