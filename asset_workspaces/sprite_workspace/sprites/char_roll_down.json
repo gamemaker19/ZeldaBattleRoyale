@@ -4,42 +4,8 @@
     {
       "rect": {
         "x1": 574,
-        "y1": 84,
+        "y1": 83,
         "x2": 590,
-        "y2": 104
-      },
-      "duration": 4,
-      "offset": {
-        "x": 0,
-        "y": 0
-      },
-      "hitboxes": [],
-      "drawboxes": [],
-      "POIs": [],
-      "tags": "flipY"
-    },
-    {
-      "rect": {
-        "x1": 520,
-        "y1": 86,
-        "x2": 536,
-        "y2": 104
-      },
-      "duration": 4,
-      "offset": {
-        "x": 0,
-        "y": 0
-      },
-      "hitboxes": [],
-      "drawboxes": [],
-      "POIs": [],
-      "tags": "flipY"
-    },
-    {
-      "rect": {
-        "x1": 538,
-        "y1": 86,
-        "x2": 554,
         "y2": 105
       },
       "duration": 4,
@@ -54,10 +20,44 @@
     },
     {
       "rect": {
+        "x1": 520,
+        "y1": 83,
+        "x2": 536,
+        "y2": 107
+      },
+      "duration": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": [],
+      "tags": "flipY"
+    },
+    {
+      "rect": {
+        "x1": 538,
+        "y1": 83,
+        "x2": 554,
+        "y2": 107
+      },
+      "duration": 4,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "hitboxes": [],
+      "drawboxes": [],
+      "POIs": [],
+      "tags": "flipY"
+    },
+    {
+      "rect": {
         "x1": 592,
-        "y1": 84,
+        "y1": 83,
         "x2": 608,
-        "y2": 102
+        "y2": 103
       },
       "duration": 2,
       "offset": {
@@ -73,12 +73,12 @@
         "x1": 556,
         "y1": 83,
         "x2": 572,
-        "y2": 102
+        "y2": 103
       },
       "duration": 2,
       "offset": {
         "x": 0,
-        "y": 0
+        "y": -1
       },
       "hitboxes": [],
       "drawboxes": [],
@@ -88,9 +88,9 @@
     {
       "rect": {
         "x1": 574,
-        "y1": 84,
+        "y1": 83,
         "x2": 590,
-        "y2": 104
+        "y2": 105
       },
       "duration": 4,
       "offset": {
