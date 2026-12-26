@@ -20,7 +20,7 @@ public class InstanceTypes
         "First line: <sprite name>[,<role>][,stormImmune][,stormSprite=<sprite name>]\n" +
         "stormImmune: keeps its form and can be talked to in the storm\n" +
         "stormSprite: the sprite shown in the storm (default npc_dark_world)\n" +
-        "Dialog goes on the lines after, and can use {price}\n" +
+        "Dialog goes on the lines after, and can use {price}. Write the yes/no line exactly as \"X: Yes, C: No\" to show the player their own keys\n" +
         "The itemSalesman role also takes item=<ItemType enum name>,price=<rupees>, and its dialog can use {item}");
     public static readonly InstanceType DropFloodFillMarker = new InstanceType("DropFloodFillMarker", new BitmapDrawer(Resources.DefaultInstanceImageUri), "Auto-populate drop coords flood-fill marker");
     public static readonly InstanceType FluteDropFloodFillMarker = new InstanceType("FluteDropFloodFillMarker", new BitmapDrawer(Resources.DefaultInstanceImageUri), "Auto-populate flute-only drop coords flood-fill marker (flute bird can drop here, battle bus can't)");
