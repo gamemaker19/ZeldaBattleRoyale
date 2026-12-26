@@ -22,7 +22,9 @@ namespace Royale2D
         // Skipped once full, so the refill sound doesn't play for nothing
         protected override void OnPageRead()
         {
+            // Sorry Link, I can't give credit. Come back when you're a little, mmm, RICHER!
             if (tip == Tips.MorshuAdTip) return;
+
             Stat magic = character.magic;
             int refill = tip == Tips.FullMagicTip ? magic.maxValue : MagicRefillPerPage;
             if (magic.GetTargetValue() < magic.maxValue) magic.AddOverTime(refill);

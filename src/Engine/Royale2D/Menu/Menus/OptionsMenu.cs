@@ -110,7 +110,7 @@ namespace Royale2D
                 helpText = "Picking up or buying an item with a full inventory tosses your selected item. Takes effect next match."
             });
             menuOptions.Add(new BoolMenuOption("Skin Voices: ", () => Options.main.skinVoices, (value) => { Options.main.skinVoices = value; }) { helpText = "Plays the voices skins come with instead of the usual ones." });
-            menuOptions.Add(new BoolMenuOption("Emote Sword: ", () => !Options.main.emoteHidesSword, (value) => { Options.main.emoteHidesSword = !value; }) { helpText = "Homage setting to show sword during the spin emote's spin. Off by default so it's not mistaken for a spin attack." });
+            menuOptions.Add(new BoolMenuOption("Emote Sword: ", () => !Options.main.emoteHidesSword, (value) => { Options.main.emoteHidesSword = !value; }) { helpText = "Homage setting to show sword during the emote's spin. Off by default so it's not mistaken for a spin attack." });
             menuOptions.Add(new ListMenuOption("Online Chat: ", Options.OnlineChatOptions, () => (int)Options.main.onlineChat, (index) => { Options.main.onlineChat = (OnlineChatSetting)index; }, wrap: true)
             {
                 helpText = "Hides text chat, or text chat and voice commands, from you in online matches. You also can't send what's hidden."
