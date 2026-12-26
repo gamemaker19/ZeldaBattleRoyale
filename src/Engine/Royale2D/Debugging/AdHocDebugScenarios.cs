@@ -9,6 +9,7 @@ namespace Royale2D
     {
         void RunDebugScenario()
         {
+            // Leave uncommented if you don't want to quick-start. Comment it out if you do.
             ignoreDebugInDebug = true;
 
             disableMusic = false;
