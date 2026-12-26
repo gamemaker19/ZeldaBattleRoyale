@@ -6,6 +6,10 @@ namespace Royale2D
     {
         public const int FortuneRevealedStormPhase = 3;
 
+        // How maps write an offer's controls, by their default keys
+        const string MapYesNoText = "X: Yes, C: No";
+        const string YesNoText = $"{Control.Action}: Yes, {Control.Attack}: No";
+
         public List<string> pages;
         public int pageNum;
         // Whose offer is still to be answered once the pages run out. Cleared after, so pages added by the answer just end the dialog
@@ -21,9 +25,9 @@ namespace Royale2D
         int line2Progress;
         int line3Progress;
 
-        public string line1 => fullLine1?.Substring(0, line1Progress) ?? "";
-        public string line2 => fullLine2?.Substring(0, line2Progress) ?? "";
-        public string line3 => fullLine3?.Substring(0, line3Progress) ?? "";
+        public string line1 => GetShownText(fullLine1, line1Progress);
+        public string line2 => GetShownText(fullLine2, line2Progress);
+        public string line3 => GetShownText(fullLine3, line3Progress);
         bool isPageFullyShown => line1Progress >= (fullLine1?.Length ?? 0) && line2Progress >= (fullLine2?.Length ?? 0) && line3Progress >= (fullLine3?.Length ?? 0);
         Actor? dialogSourceActor => dialogSourceComponent?.actor;
 
@@ -214,6 +218,14 @@ namespace Royale2D
 
             character.rupees.DeductOverTime(price);
             return true;
+        }
+
+        // The player's own keys are only swapped in for display. The pages and progress are synced, so they can't depend on local bindings
+        static string GetShownText(string? fullLine, int progress)
+        {
+            if (string.IsNullOrEmpty(fullLine)) return "";
+            string text = fullLine.Replace(MapYesNoText, Game.input.GetInputText(YesNoText));
+            return text.Substring(0, text.Length * progress / fullLine.Length);
         }
 
         public void NextPage()
