@@ -12161,7 +12161,8 @@
 							0,
 							8
 						],
-						"size": "FULL"
+						"size": "FULL",
+						"isEquipment": true
 					}
 				],
 				"length": 3,
@@ -12283,7 +12284,8 @@
 							0,
 							8
 						],
-						"size": "FULL"
+						"size": "FULL",
+						"isEquipment": true
 					}
 				],
 				"length": 3,
