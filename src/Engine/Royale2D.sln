@@ -7,6 +7,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Royale2D", "Royale2D\Royale
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Netcode", "Netcode\Netcode.csproj", "{F159C683-4932-49CA-BADD-431543680718}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MasterServer", "MasterServer\MasterServer.csproj", "{9E1FBD45-AE83-404B-B7B3-9BEF4C1AEE51}"
+EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Shared", "..\Shared\Shared.csproj", "{C84AE58C-0BCF-4EDE-BFE6-9DD7FF4F3588}"
 EndProject
 Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "Pathfinding", "..\Pathfinding\Pathfinding.shproj", "{34F0E530-6A32-451B-8FF8-95BEB2034626}"
@@ -38,6 +40,10 @@ Global
 		{F159C683-4932-49CA-BADD-431543680718}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F159C683-4932-49CA-BADD-431543680718}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F159C683-4932-49CA-BADD-431543680718}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9E1FBD45-AE83-404B-B7B3-9BEF4C1AEE51}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9E1FBD45-AE83-404B-B7B3-9BEF4C1AEE51}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9E1FBD45-AE83-404B-B7B3-9BEF4C1AEE51}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9E1FBD45-AE83-404B-B7B3-9BEF4C1AEE51}.Release|Any CPU.Build.0 = Release|Any CPU
 		{BE02DBF0-6EED-4878-8811-3E12D81FC88C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{BE02DBF0-6EED-4878-8811-3E12D81FC88C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BE02DBF0-6EED-4878-8811-3E12D81FC88C}.Release|Any CPU.ActiveCfg = Release|Any CPU

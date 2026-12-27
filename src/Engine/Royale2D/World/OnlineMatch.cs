@@ -75,7 +75,7 @@ namespace Royale2D
         {
             PlayerRequestData playerRequestData = Options.main.getPlayerRequestData();
             playerRequestData.joinToken = JoinToken;
-            var udpClient = new RelayServerUdpClient(localContext.relayServerIp, RelayServer.UdpPort, Options.main.GetConnectTimeoutSeconds(), Options.main.GetRequestTimeoutSeconds());
+            var udpClient = new RelayServerUdpClient(localContext.relayServerIp, RelayServer.UdpPort, Options.main.GetConnectTimeoutSeconds(), Options.main.GetRequestTimeoutSeconds(), localContext.CreateIntroducer());
             try
             {
                 return new OnlineMatch(localContext, udpClient.Connect(playerRequestData), udpClient, relayServer);
@@ -99,19 +99,25 @@ namespace Royale2D
             RelayServer? relayServer = existingRelayServer;
             if (relayServer == null || relayServer.disconnected)
             {
-                relayServer = new RelayServer(matchSettings, JoinToken);
+                MatchRegistration? registration = localContext.masterServerHost == null ? null
+                    : new MatchRegistration(MasterServerClient.Resolve(localContext.masterServerHost), Helpers.GetLocalIpv4Address());
+                relayServer = new RelayServer(matchSettings, JoinToken, registration);
             }
             else
             {
                 relayServer.RestartMatch(matchSettings, JoinToken);
             }
 
+            OnlineMatch? match = null;
             try
             {
-                return Connect(localContext, relayServer);
+                match = Connect(localContext, relayServer);
+                relayServer.registration?.WaitUntilRegistered(Options.main.GetRequestTimeoutSeconds());
+                return match;
             }
             catch
             {
+                match?.Disconnect("error", false);
                 relayServer.Disconnect("error");
                 throw;
             }

@@ -14,6 +14,8 @@ namespace Royale2D
         public Action<string> disconnectCallback = _ => { };
         Stopwatch heartbeatStopwatch;
         int lastRequestId;
+        // Finds the host through a master server. Null when its address is already known
+        readonly HostIntroducer? introducer;
 
         // Read while blocking on a reply, and kept for UpdateReceive, since dropping them would lose reliable messages
         readonly List<IUdpMessage> deferredMessages = new();
@@ -23,8 +25,9 @@ namespace Royale2D
         readonly float connectTimeoutSeconds;
         readonly float requestTimeoutSeconds;
 
-        public RelayServerUdpClient(string relayServerIp, int relayServerUdpPort, float connectTimeoutSeconds, float requestTimeoutSeconds)
+        public RelayServerUdpClient(string relayServerIp, int relayServerUdpPort, float connectTimeoutSeconds, float requestTimeoutSeconds, HostIntroducer? introducer = null)
         {
+            this.introducer = introducer;
             this.relayServerIp = relayServerIp;
             this.relayServerUdpPort = relayServerUdpPort;
             this.connectTimeoutSeconds = connectTimeoutSeconds;
@@ -37,6 +40,13 @@ namespace Royale2D
             config.PingInterval = NetcodeConfig.PingIntervalSeconds;
             config.ConnectionTimeout = NetcodeConfig.RelayConnectionTimeoutSeconds;
             config.AcceptIncomingConnections = true;
+            if (introducer != null)
+            {
+                config.EnableMessageType(NetIncomingMessageType.UnconnectedData);
+                config.EnableMessageType(NetIncomingMessageType.NatIntroductionSuccess);
+            }
+            // A lost handshake packet only costs one short attempt
+            config.ResendHandshakeInterval = 1;
             // Keep resending a lost handshake packet for the whole timeout, rather than Lidgren giving up after its default attempt count
             config.MaximumHandshakeAttempts = Math.Max(config.MaximumHandshakeAttempts, (int)Math.Ceiling(connectTimeoutSeconds / config.ResendHandshakeInterval));
 #if DEBUG
@@ -53,6 +63,8 @@ namespace Royale2D
         // Connects and joins the match in one step. Blocks, and throws if it couldn't join
         public ServerToClientJoinAcceptedUM Connect(PlayerRequestData playerRequestData)
         {
+            if (introducer != null) FindHost(introducer);
+
             NetOutgoingMessage hailMessage = client.CreateMessage(NetcodeSerialization.SerializeBase64(playerRequestData));
             try
             {
@@ -64,7 +76,40 @@ namespace Royale2D
             }
 
             ServerToClientJoinAcceptedUM? joinAccepted = WaitForMessage<ServerToClientJoinAcceptedUM>(_ => true, connectTimeoutSeconds, out bool connected);
-            return joinAccepted ?? throw new Exception(RelayErrorMessages.ForConnectFailure(deferredDisconnectReason, connected, relayServerIp, relayServerUdpPort));
+            return joinAccepted ?? throw new Exception(RelayErrorMessages.ForConnectFailure(deferredDisconnectReason, connected, relayServerIp, relayServerUdpPort, introducer != null));
+        }
+
+        // Has the master server introduce this socket to the host, then waits for Lidgren to punch through to it
+        void FindHost(HostIntroducer introducer)
+        {
+            bool introduced = false;
+            Stopwatch stopwatch = Stopwatch.StartNew();
+            while (stopwatch.Elapsed.TotalSeconds < (introduced ? connectTimeoutSeconds : requestTimeoutSeconds))
+            {
+                introducer.Update(client);
+                NetIncomingMessage? im;
+                while ((im = client.ReadMessage()) != null)
+                {
+                    if (im.MessageType == NetIncomingMessageType.NatIntroductionSuccess && im.SenderEndPoint != null && im.ReadString() == introducer.token)
+                    {
+                        relayServerIp = im.SenderEndPoint.Address.ToString();
+                        relayServerUdpPort = im.SenderEndPoint.Port;
+                        Logger.LogRelease($"Punched through to the host at {im.SenderEndPoint}");
+                        client.Recycle(im);
+                        return;
+                    }
+
+                    IMasterMessage? message = im.MessageType == NetIncomingMessageType.UnconnectedData && introducer.masterEndPoint.Equals(im.SenderEndPoint)
+                        ? MasterServerProtocol.TryRead(im) : null;
+                    client.Recycle(im);
+                    if (message is not MasterJoinReply reply) continue;
+
+                    if (!string.IsNullOrEmpty(reply.error)) throw new Exception(reply.error);
+                    introduced = true;
+                }
+                Thread.Sleep(5);
+            }
+            throw new Exception(introduced ? RelayErrorMessages.PunchFailedError : MasterServerClient.NoResponseError);
         }
 
         // Blocks until the relay server answers, which freezes the game for that long, so it's only for menus. Throws if the request was refused
@@ -117,6 +162,8 @@ namespace Royale2D
             }
             return null;
         }
+
+        public HostIntroducer? CreateIntroducerForOtherSocket() => introducer?.CreateForOtherSocket();
 
         public void UpdateSend()
         {

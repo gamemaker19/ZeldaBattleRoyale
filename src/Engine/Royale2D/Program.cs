@@ -22,6 +22,7 @@ namespace Royale2D
             try
             {
                 UseAppBundleResourcesAsWorkingDirectory();
+                InternetServersMenu.CreateDefaultServersFileIfMissing();
                 EngineLaunchArgs? engineLaunchArgs = GetEngineLaunchArgs(args);
 #if DEBUG
                 var debug = new Debug(engineLaunchArgs);
