@@ -9,7 +9,6 @@ namespace Royale2D
         [ProtoMember(1)] public List<SyncedPlayerData> playerDatas;
         [ProtoMember(2)] public bool matchStarted;
         [ProtoMember(3)] public bool desyncDetected;
-        [ProtoMember(4)] public bool isRestarting;
         [ProtoMember(5)] public MatchSettings settings;
         [ProtoMember(6)] public int desyncFrameNum = -1;
         [ProtoMember(7)] public bool isPaused;
@@ -30,7 +29,7 @@ namespace Royale2D
             settings = new MatchSettings();
         }
 
-        public ServerToClientMatchSyncUM(List<SyncedPlayerData> playerDatas, MatchSettings settings, bool matchStarted, bool choosingSpawnItems, bool desyncDetected, bool isRestarting, int desyncFrameNum, bool isPaused, byte? botInputOwnerPlayerId)
+        public ServerToClientMatchSyncUM(List<SyncedPlayerData> playerDatas, MatchSettings settings, bool matchStarted, bool choosingSpawnItems, bool desyncDetected, int desyncFrameNum, bool isPaused, byte? botInputOwnerPlayerId)
         {
             this.botInputOwnerPlayerId = botInputOwnerPlayerId;
             this.choosingSpawnItems = choosingSpawnItems;
@@ -38,7 +37,6 @@ namespace Royale2D
             this.settings = settings;
             this.matchStarted = matchStarted;
             this.desyncDetected = desyncDetected;
-            this.isRestarting = isRestarting;
             this.desyncFrameNum = desyncFrameNum;
             this.isPaused = isPaused;
         }

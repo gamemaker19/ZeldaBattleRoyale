@@ -1,6 +1,5 @@
 using Lidgren.Network;
 using Shared;
-using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Security.Cryptography;
 
@@ -11,24 +10,19 @@ namespace Royale2D
         public const int MaxPlayerCount = 16;
         public const string MatchFullError = "Match is full. Max 16 players.";
 
-        // IMPORTANT THREAD SAFETY NOTE:
-        // Everything in this class (players, settings, matchStarted, ...) is owned by this match's own thread (Work). Other threads, e.g. the
-        // TCP server handlers, must not read or write it; they Post() a command and the match thread runs it. This invariant avoids lock spam
-        // Exception: matchStarted/choosingSpawnItems/isRestarting are volatile because RelayServer reads them from the TCP thread to find and list matches.
+        // Match state is owned by the match thread, which also handles every message, so no other thread may touch it
         public RelayServer relayServer;
         public MatchSettings settings;
-        public volatile bool matchStarted;
+        public bool matchStarted;
         // Player choice spawn items: the host started it, and it starts for real once every player has picked. Settings and players are locked
-        public volatile bool choosingSpawnItems;
+        public bool choosingSpawnItems;
         // No more joining, team changes or settings changes
         public bool lobbyClosed => matchStarted || choosingSpawnItems;
-        public volatile bool isRestarting;
         public bool desyncDetected;
         public int desyncFrameNum = -1;
         public bool isPaused;
         // Picked once at start and sent to every client, so they all agree on it even if the host disconnects around then
         public byte? botInputOwnerPlayerId;
-        public int udpPort;
         public NetServer server;
         public List<ServerPlayer> players = new List<ServerPlayer>();
         public List<ServerPlayerSyncedInputs> playerSyncedInputs => players.Select(p => p.syncedInputs).ToList();
@@ -48,29 +42,17 @@ namespace Royale2D
         public float timeWithNoPlayers;
 
         Thread? thread;
-        readonly ConcurrentQueue<(Action run, Action abort)> commands = new ConcurrentQueue<(Action run, Action abort)>();
 
-        public RelayServerMatch(RelayServer relayServer, MatchSettings settings, int udpPort)
+        // Only this player can join first, since the first player in is the host
+        readonly string hostJoinToken;
+        bool hostJoined;
+
+        public RelayServerMatch(RelayServer relayServer, MatchSettings settings, string hostJoinToken, NetServer server)
         {
             this.relayServer = relayServer;
             this.settings = settings;
-            this.udpPort = udpPort;
-
-            NetPeerConfiguration config = new NetPeerConfiguration(Versions.BackCompatId);
-            config.MaximumConnections = NetcodeConfig.MaxConnections * 2;
-            config.MaximumTransmissionUnit = NetcodeConfig.MaxUdpPacketBytes;
-            config.Port = udpPort;
-            config.AutoFlushSendQueue = false;
-            config.PingInterval = NetcodeConfig.PingIntervalSeconds;
-            config.ConnectionTimeout = NetcodeConfig.RelayConnectionTimeoutSeconds;
-            config.AcceptIncomingConnections = true;
-#if DEBUG
-            config.SimulatedMinimumLatency = NetcodeConfig.SimulatedMinimumLatency;
-            config.SimulatedLoss = NetcodeConfig.SimulatedLoss;
-            config.SimulatedDuplicatesChance = NetcodeConfig.SimulatedDuplicatesChance;
-#endif
-            server = new NetServer(config);
-            server.Start();
+            this.hostJoinToken = hostJoinToken;
+            this.server = server;
         }
 
         public void Start()
@@ -78,26 +60,6 @@ namespace Royale2D
             thread = new Thread(Work);
             thread.IsBackground = true;
             thread.Start();
-        }
-
-        // The only way for another thread (e.g. a TCP handler) to act on this match: the command runs on the match thread at the start of its next Update().
-        // If the match shuts down first, abort runs instead (on any thread), so it must never throw
-        public void Post(Action run, Action abort)
-        {
-            commands.Enqueue((run, abort));
-            // Queued after the match thread's final drain, it would otherwise never be answered
-            if (disconnected)
-            {
-                AbortQueuedCommands();
-            }
-        }
-
-        void AbortQueuedCommands()
-        {
-            while (commands.TryDequeue(out (Action run, Action abort) command))
-            {
-                command.abort();
-            }
         }
 
         public void Work()
@@ -124,16 +86,6 @@ namespace Royale2D
                 deltaTime = (float)stopwatch.Elapsed.TotalSeconds;
                 //Log("Sleep time: " + sleepTime.ToString());
             }
-
-            AbortQueuedCommands();
-
-            // Lidgren closes the socket later on its own thread, so the port stays reserved until then or a new match could fail to bind it
-            stopwatch.Restart();
-            while (server.Status != NetPeerStatus.NotRunning && stopwatch.ElapsedMilliseconds < 5000)
-            {
-                Thread.Sleep(10);
-            }
-            relayServer.closingUdpPorts.TryRemove(udpPort, out _);
         }
 
         void ShutDownAfterException(Exception ex)
@@ -160,11 +112,6 @@ namespace Royale2D
 
         public void Update()
         {
-            while (commands.TryDequeue(out (Action run, Action abort) command))
-            {
-                command.run();
-            }
-
             NetIncomingMessage? im;
             while ((im = server.ReadMessage()) != null)
             {
@@ -214,6 +161,10 @@ namespace Royale2D
                         {
                             ProcessHostCommand(hostCommandUM, im.SenderConnection);
                         }
+                        else if (udpMessage is IRequestUM request)
+                        {
+                            ProcessRequest(request, im.SenderConnection);
+                        }
                         else if (udpMessage is ClientToServerSetPausedUM setPausedUM)
                         {
                             if (GetHostFromConnection(im.SenderConnection) == null) break;
@@ -228,44 +179,29 @@ namespace Royale2D
                         if (status == NetConnectionStatus.Connected)
                         {
                             NetConnection connection = im.SenderConnection!;
-                            if (!TryParseHailMessage(connection, out bool isNatPunchthruConnection, out string ipv6, out string localIpv4, out byte playerId, out string joinToken))
+                            if (!TryParseHailMessage(connection, out PlayerRequestData? joinRequest, out string ipv6, out string localIpv4, out byte playerId, out string joinToken))
                             {
                                 Log($"Invalid hail message from {im.SenderEndPoint}, disconnecting sender.", true);
                                 connection.Disconnect("Invalid hail message.");
                                 break;
                             }
 
-                            Log($"Client connected to server: {im.SenderEndPoint}, player id {playerId}" + (isNatPunchthruConnection ? ", NAT punchthrough registration" : ""), true);
+                            if (joinRequest != null)
+                            {
+                                ProcessJoin(joinRequest, connection);
+                                break;
+                            }
 
                             ServerPlayer? player = players.FirstOrDefault(p => p.data.id == playerId);
-                            if (player != null && !player.HasJoinToken(joinToken))
+                            if (player == null || !player.HasJoinToken(joinToken))
                             {
-                                // Otherwise anyone could take over another player's connection, i.e. the host's, by claiming their id
-                                Log($"Wrong join token for player id {playerId} from {im.SenderEndPoint}, disconnecting sender.", true);
-                                connection.Disconnect("Invalid join token.");
-                            }
-                            else if (player != null)
-                            {
-                                if (isNatPunchthruConnection)
-                                {
-                                    RegisterNatPunchthruConnection(player, connection, im.SenderEndPoint, ipv6, localIpv4);
-                                }
-                                else if (player.data.disconnected)
-                                {
-                                    // Clients never reconnect, and its drop would skip the disconnected player, leaving the connection set and the match never shutting down
-                                    Log($"Connection for disconnected player id {playerId} from {im.SenderEndPoint}, disconnecting sender.", true);
-                                    connection.Disconnect("Player already disconnected.");
-                                }
-                                else
-                                {
-                                    player.udpConnection = im.SenderConnection;
-                                }
-                            }
-                            else
-                            {
-                                Log($"Unknown player id {playerId} from {im.SenderEndPoint}, disconnecting sender.", true);
+                                // Otherwise anyone could give another player's direct connections their own address, by claiming that player's id
+                                Log($"NAT punchthrough registration for unknown player id {playerId} or with a wrong join token from {im.SenderEndPoint}, disconnecting sender.", true);
                                 connection.Disconnect("Unknown player.");
+                                break;
                             }
+
+                            RegisterNatPunchthruConnection(player, connection, im.SenderEndPoint, ipv6, localIpv4);
                         }
                         else if (status == NetConnectionStatus.Disconnected)
                         {
@@ -294,11 +230,7 @@ namespace Royale2D
                 server.Recycle(im);
             }
 
-            if (!matchStarted && !choosingSpawnItems) RemoveUnconnectedPlayers();
-
-            // Before the match starts, players still connecting keep it alive until RemoveUnconnectedPlayers gives up on them,
-            // so a creator with a slow handshake (or a raised UDP timeout) isn't shut down first
-            if (!HasPlayer() || (matchStarted && !HasConnectedPlayer()))
+            if (!HasConnectedPlayer())
             {
                 timeWithNoPlayers += deltaTime;
                 if (timeWithNoPlayers > NetcodeConfig.NoPlayersDisconnectSeconds)
@@ -335,7 +267,7 @@ namespace Royale2D
                 foreach (ServerPlayer recipient in players)
                 {
                     if (recipient.udpConnection == null) continue;
-                    var matchSync = new ServerToClientMatchSyncUM(playerDatas, settings, matchStarted, choosingSpawnItems, desyncDetected, isRestarting, desyncFrameNum, isPaused, botInputOwnerPlayerId);
+                    var matchSync = new ServerToClientMatchSyncUM(playerDatas, settings, matchStarted, choosingSpawnItems, desyncDetected, desyncFrameNum, isPaused, botInputOwnerPlayerId);
                     matchSync.p2pKeys = GetP2PKeys(recipient);
                     UdpHelper.Send(server, recipient.udpConnection, matchSync);
                 }
@@ -764,11 +696,6 @@ namespace Royale2D
             SendServerDisconnectFrameChunkWithRealSizeFallback(recipientConnection, recipientId, disconnectingPlayerId, secondChunk, totalInputCount);
         }
 
-        bool HasPlayer()
-        {
-            return players.Count > 0;
-        }
-
         bool HasConnectedPlayer()
         {
             for (int i = 0; i < players.Count; i++)
@@ -832,7 +759,7 @@ namespace Royale2D
             return null;
         }
 
-        // A player whose UDP connect hasn't finished would never send inputs, stalling everyone
+        // A player whose connection is closing would never send inputs, stalling everyone
         public bool AreAllPlayersConnected()
         {
             for (int i = 0; i < players.Count; i++)
@@ -841,24 +768,6 @@ namespace Royale2D
                 if (!player.data.isBot && !player.data.disconnected && player.udpConnection?.Status != NetConnectionStatus.Connected) return false;
             }
             return true;
-        }
-
-        // Players whose UDP connect failed (TCP joined, UDP blocked or timed out) are never disconnected by Lidgren, so they're removed here
-        void RemoveUnconnectedPlayers()
-        {
-            for (int i = players.Count - 1; i >= 0; i--)
-            {
-                ServerPlayer player = players[i];
-                if (player.data.isBot || player.udpConnection != null) continue;
-
-                player.secondsWithoutUdp += deltaTime;
-                if (player.secondsWithoutUdp > NetcodeConfig.UnconnectedPlayerTimeoutSeconds)
-                {
-                    Log("Player " + player.data.id + " never connected over UDP, removing them from match " + settings.matchId, true);
-                    player.natPunchthruConnection?.Disconnect("Never connected.");
-                    players.RemoveAt(i);
-                }
-            }
         }
 
         public bool TryPrepareP2PPlayerData()
@@ -886,9 +795,10 @@ namespace Royale2D
         }
 
         // The hail message comes straight from the client, so it must never throw on bad input.
-        static bool TryParseHailMessage(NetConnection connection, out bool isNatPunchthruConnection, out string ipv6, out string localIpv4, out byte playerId, out string joinToken)
+        // Joins give joinRequest. NAT punchthrough registrations leave it null and give the rest
+        static bool TryParseHailMessage(NetConnection connection, out PlayerRequestData? joinRequest, out string ipv6, out string localIpv4, out byte playerId, out string joinToken)
         {
-            isNatPunchthruConnection = false;
+            joinRequest = null;
             ipv6 = "";
             localIpv4 = "";
             playerId = 0;
@@ -900,17 +810,20 @@ namespace Royale2D
                 return false;
             }
 
-            isNatPunchthruConnection = hailMessage.StartsWith(NetcodeConfig.NatPunchthruHailPrefix, StringComparison.Ordinal);
-            string playerIdStr = isNatPunchthruConnection ? GetNatPunchthruPlayerIdStr(hailMessage, out ipv6, out localIpv4, out joinToken) : GetPlayerIdStr(hailMessage, out joinToken);
-            return byte.TryParse(playerIdStr, out playerId);
-        }
+            if (hailMessage.StartsWith(NetcodeConfig.NatPunchthruHailPrefix, StringComparison.Ordinal))
+            {
+                return byte.TryParse(GetNatPunchthruPlayerIdStr(hailMessage, out ipv6, out localIpv4, out joinToken), out playerId);
+            }
 
-        // Format: player id + separator + join token
-        static string GetPlayerIdStr(string hailMessage, out string joinToken)
-        {
-            string[] parts = hailMessage.Split(NetcodeConfig.HailSeparator);
-            joinToken = parts.Length > 1 ? parts[1] : "";
-            return parts[0];
+            try
+            {
+                joinRequest = NetcodeSerialization.DeserializeBase64<PlayerRequestData>(hailMessage);
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
         }
 
         // Format: prefix + player id + separator + ipv6 + separator + local ipv4 + separator + join token, where the addresses may be empty
@@ -967,17 +880,43 @@ namespace Royale2D
             Log("Registered NAT punchthrough endpoint for player " + player.data.id + ": " + player.data.ip + ":" + player.data.natPunchthruPort, true);
         }
 
+        void ProcessJoin(PlayerRequestData joinRequest, NetConnection connection)
+        {
+            string joinIp = connection.RemoteEndPoint.Address.ToString();
+            string refuseReason = GetJoinRefuseReason(joinRequest.joinToken ?? "", joinIp);
+            if (refuseReason != "")
+            {
+                Log($"Refused a join from {joinIp}: {refuseReason}", true);
+                connection.Disconnect(refuseReason);
+                return;
+            }
+
+            ServerPlayer player = AddPlayer(joinRequest, joinIp);
+            NetConnection? replacedConnection = player.udpConnection;
+            player.udpConnection = connection;
+            replacedConnection?.Disconnect("Replaced by a newer connection.");
+            hostJoined = true;
+            Log($"Player {player.data.id} joined from {connection.RemoteEndPoint}", true);
+            UdpHelper.Send(server, connection, new ServerToClientJoinAcceptedUM(settings, player.data, players.Select(p => p.data).ToList()));
+        }
+
+        // Empty if they can join
+        string GetJoinRefuseReason(string joinToken, string joinIp)
+        {
+            if (!hostJoined && joinToken != hostJoinToken) return "The host is still setting up the match. Try again in a moment.";
+            if (lobbyClosed) return "The match has already started.";
+            if (IsBanned(joinToken, joinIp)) return "You can't join this match.";
+            if (isFull) return MatchFullError;
+            return "";
+        }
+
         // Skins are named after their folders, so this is just far past any real one. An empty skin shows the default
         const int MaxSkinNameLength = 128;
 
         public ServerPlayer AddPlayer(PlayerRequestData playerRequestData, string joinIp)
         {
-            // CreateMatchRequest/JoinMatchRequest aren't guaranteed-once (the response can get lost after this side
-            // effect already ran, e.g. a TCP timeout during a burst of near-simultaneous local connects), and a
-            // caller that never got a response has no way to tell "the server actually added me" from "it didn't" -
-            // so it retries. Re-attach to the existing player from the original attempt instead of adding a
-            // duplicate. Empty tokens never match each other, so requests that predate this field (or a client bug
-            // that leaves it blank) just fall through to the normal add-new-player path below.
+            // A client that gave up waiting for the reply can retry before its old connection times out, so re-attach it to the player
+            // it already has instead of adding a duplicate
             if (!string.IsNullOrEmpty(playerRequestData.joinToken))
             {
                 ServerPlayer? existingPlayer = players.FirstOrDefault(p => p.joinToken == playerRequestData.joinToken);
@@ -1005,51 +944,91 @@ namespace Royale2D
                 swapItemsWhenFull = playerRequestData.swapItemsWhenFull
             };
 
-            var player = new ServerPlayer(syncedPlayerData) { joinToken = playerRequestData.joinToken, joinIp = joinIp };
+            var player = new ServerPlayer(syncedPlayerData) { joinToken = playerRequestData.joinToken ?? "", joinIp = joinIp };
             players.Add(player);
             return player;
         }
 
-        public TcpResponse<bool> ChangePlayerAlliance(byte playerId, int alliance)
+        void ProcessRequest(IRequestUM request, NetConnection? senderConnection)
         {
-            ServerPlayer? player = players.FirstOrDefault(p => p.data.id == playerId);
-            if (player == null)
-            {
-                return new TcpResponse<bool>("That player is no longer in the match.");
-            }
+            ServerPlayer? sender = GetPlayerFromConnection(senderConnection);
+            if (sender == null || sender.data.disconnected) return;
 
-            if (!IsValidAlliance(playerId, alliance))
+            string error;
+            try
             {
-                return new TcpResponse<bool>("That team isn't available.");
+                error = request switch
+                {
+                    ClientToServerStartMatchUM => ProcessStartMatch(sender),
+                    ClientToServerChangeAllianceUM changeAlliance => ProcessChangeAlliance(changeAlliance, sender),
+                    ClientToServerChangeMatchSettingsUM changeSettings => ProcessChangeMatchSettings(changeSettings.settings, sender),
+                    ClientToServerSetSpawnItemsUM setSpawnItems => ProcessSetSpawnItems(setSpawnItems.spawnItems, sender),
+                    _ => throw new Exception("Unhandled request type " + request.GetType().Name)
+                };
             }
-
-            player.data.alliance = alliance;
-            return new TcpResponse<bool>(true);
+            catch (Exception ex)
+            {
+                // Escaping would shut the whole match down
+                relayServer.LogRequestException($"Exception when processing {request.GetType().Name} from player {sender.data.id}: {ex}");
+                error = "The server ran into an error handling that request.";
+            }
+            UdpHelper.Send(server, senderConnection!, new ServerToClientRequestReplyUM(request.requestId, error));
         }
 
-        public TcpResponse<bool> SetPlayerSpawnItems(byte playerId, List<Shared.SpawnItem> spawnItems)
+        // The request handlers return an error for the player, or empty if the request succeeded
+
+        string ProcessStartMatch(ServerPlayer sender)
         {
-            ServerPlayer? player = players.FirstOrDefault(p => p.data.id == playerId);
-            if (player == null)
+            if (sender.data.id != currentHostPlayerId) return "Only the host can start the match.";
+            if (lobbyClosed) return "The match has already started.";
+            if (!AreAllPlayersConnected() || settings.isP2P && !TryPrepareP2PPlayerData()) return "Some players are still connecting. Try again in a moment.";
+
+            // Update starts it once everyone has picked
+            if (settings.gameModeSettings.spawnItemMode == Shared.SpawnItemMode.PlayerChoice)
             {
-                return new TcpResponse<bool>("That player is no longer in the match.");
+                Log("Waiting for players to pick their spawn items");
+                choosingSpawnItems = true;
+                return "";
             }
+
+            Log("Starting match");
+            StartMatch();
+            return "";
+        }
+
+        string ProcessChangeAlliance(ClientToServerChangeAllianceUM request, ServerPlayer sender)
+        {
+            if (lobbyClosed) return "The match has already started.";
+            if (sender.data.id != currentHostPlayerId) return "Only the host can change teams.";
+
+            ServerPlayer? player = players.FirstOrDefault(p => p.data.id == request.playerId);
+            if (player == null) return "That player is no longer in the match.";
+            if (!IsValidAlliance(request.playerId, request.alliance)) return "That team isn't available.";
+
+            player.data.alliance = request.alliance;
+            return "";
+        }
+
+        // Players only send their own picks
+        string ProcessSetSpawnItems(List<Shared.SpawnItem> spawnItems, ServerPlayer sender)
+        {
+            if (!choosingSpawnItems || matchStarted) return "Spawn items can't be picked right now.";
 
             bool validSlots = spawnItems.All(s => s.slot >= 0 && s.slot < Shared.GameModeSettings.MaxSpawnItems) && spawnItems.Select(s => s.slot).Distinct().Count() == spawnItems.Count;
-            if (!validSlots)
-            {
-                return new TcpResponse<bool>("Invalid spawn item slots.");
-            }
+            if (!validSlots) return "Invalid spawn item slots.";
 
-            player.data.spawnItems = spawnItems;
-            player.data.pickedSpawnItems = true;
-            return new TcpResponse<bool>(true);
+            sender.data.spawnItems = spawnItems;
+            sender.data.pickedSpawnItems = true;
+            return "";
         }
 
-        public TcpResponse<bool> ChangeMatchSettings(MatchSettings newSettings)
+        string ProcessChangeMatchSettings(MatchSettings newSettings, ServerPlayer sender)
         {
+            if (lobbyClosed) return "The match has already started.";
+            if (sender.data.id != currentHostPlayerId) return "Only the host can change match settings.";
+
             newSettings.matchId = settings.matchId;
-            // Can't change after creation, since the id was picked for it
+            // Can't change after creation
             newSettings.isPrivate = settings.isPrivate;
             newSettings.matchName = MatchSettings.SanitizeMatchName(newSettings.matchName);
             settings = newSettings;
@@ -1057,7 +1036,7 @@ namespace Royale2D
             {
                 SetNonSpectatorAlliancesToPlayerIds();
             }
-            return new TcpResponse<bool>(true);
+            return "";
         }
 
         void SetNonSpectatorAlliancesToPlayerIds()
@@ -1207,18 +1186,6 @@ namespace Royale2D
             return keys;
         }
 
-        // A TCP request's claimed player id is only trusted with that player's join token, which no other client knows
-        public bool IsCurrentHost(byte playerId, string joinToken)
-        {
-            return playerId == currentHostPlayerId && IsPlayer(playerId, joinToken);
-        }
-
-        public bool IsPlayer(byte playerId, string joinToken)
-        {
-            ServerPlayer? player = players.FirstOrDefault(p => p.data.id == playerId);
-            return player != null && player.HasJoinToken(joinToken);
-        }
-
         byte? GetCurrentHostPlayerId()
         {
             byte? hostPlayerId = null;
@@ -1243,11 +1210,23 @@ namespace Royale2D
         {
             if (Interlocked.Exchange(ref disconnectedFlag, 1) == 0)
             {
-                relayServer.closingUdpPorts[udpPort] = 0;
                 Log("Shutting down match: " + message);
-                relayServer.RemoveMatch(this);
-                server?.Shutdown(message);
+                server.Shutdown(message);
             }
+        }
+
+        // Ends this match but keeps its socket open for a restarted one to take over, telling every player to rejoin there.
+        // Returns false if the match was already shut down, which closes the socket
+        public bool TryRetire()
+        {
+            if (Interlocked.Exchange(ref disconnectedFlag, 1) != 0) return false;
+
+            thread?.Join();
+            foreach (NetConnection connection in server.Connections)
+            {
+                connection.Disconnect(MatchDisconnectMessages.RestartingMatchReason);
+            }
+            return true;
         }
 
         void Log(string message, bool logInRelease = false)

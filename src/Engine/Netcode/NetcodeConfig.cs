@@ -37,9 +37,6 @@ namespace Royale2D
         public static int RelayConnectionTimeoutSeconds => DebugInfiniteTimeouts ? InfiniteConnectionTimeoutSeconds : DefaultRelayConnectionTimeoutSeconds;
         public static long ConnectionLagTimeoutMilliseconds => DebugInfiniteTimeouts ? InfiniteConnectionLagTimeoutMilliseconds : DefaultConnectionLagTimeoutMilliseconds;
         public static float NoPlayersDisconnectSeconds => DebugInfiniteTimeouts ? InfiniteNoPlayersDisconnectSeconds : DefaultNoPlayersDisconnectSeconds;
-        // Above the client's max UDP connect timeout, so only players whose connect already failed are given up on
-        public const float DefaultUnconnectedPlayerTimeoutSeconds = 30;
-        public static float UnconnectedPlayerTimeoutSeconds => DebugInfiniteTimeouts ? InfiniteNoPlayersDisconnectSeconds : DefaultUnconnectedPlayerTimeoutSeconds;
 
         // Local/debug settings
         public static bool DebugInfiniteTimeouts;

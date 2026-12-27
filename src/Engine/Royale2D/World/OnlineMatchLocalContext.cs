@@ -6,12 +6,6 @@ namespace Royale2D
         Internet
     }
 
-    public enum LanRelayServerMode
-    {
-        Embedded,
-        External
-    }
-
     public class OnlineMatchLocalContext
     {
         const string LocalRelayServerIp = "localhost";
@@ -31,16 +25,11 @@ namespace Royale2D
 
         public static OnlineMatchLocalContext CreateForLanHost()
         {
-            return CreateForLanHost(LanRelayServerMode.Embedded);
-        }
-
-        public static OnlineMatchLocalContext CreateForLanHost(LanRelayServerMode relayServerMode)
-        {
             string localDisplayIp = Helpers.GetLocalIpv4AddressForDisplay();
             return new OnlineMatchLocalContext
             {
                 mode = CreateOrJoinMenuMode.Lan,
-                inProcRelayServer = relayServerMode == LanRelayServerMode.Embedded,
+                inProcRelayServer = true,
                 relayServerIp = LocalRelayServerIp,
                 lobbyServerText = GetIpText(localDisplayIp)
             };
@@ -54,28 +43,6 @@ namespace Royale2D
                 inProcRelayServer = false,
                 relayServerIp = relayServerIp,
                 lobbyServerText = GetIpText(relayServerIp)
-            };
-        }
-
-        public static OnlineMatchLocalContext CreateForInternetHost(InternetServerInfo server)
-        {
-            return new OnlineMatchLocalContext
-            {
-                mode = CreateOrJoinMenuMode.Internet,
-                inProcRelayServer = false,
-                relayServerIp = server.host,
-                lobbyServerText = "Server: " + server.displayName
-            };
-        }
-
-        public static OnlineMatchLocalContext CreateForInternetJoin(InternetServerInfo server)
-        {
-            return new OnlineMatchLocalContext
-            {
-                mode = CreateOrJoinMenuMode.Internet,
-                inProcRelayServer = false,
-                relayServerIp = server.host,
-                lobbyServerText = "Server: " + server.displayName
             };
         }
     }

@@ -1,4 +1,3 @@
-using System.Net.Sockets;
 using Shared;
 
 namespace Royale2D
@@ -9,71 +8,31 @@ namespace Royale2D
         // Lidgren's own reject reason when the client and server app identifiers (game versions) differ
         const string WrongApplicationIdentifierReason = "Wrong application identifier!";
 
-        public static string ForTcpConnectFailure(Exception e, string host)
+        public static string ForAddressFailure(Exception e, string host)
         {
-            Logger.LogRelease($"TCP connect to relay server {host}:{RelayServer.baseTcpPort} failed: {e}");
-
-            SocketError socketError = e is SocketException socketException ? socketException.SocketErrorCode : SocketError.Success;
-            if (e is TimeoutException || socketError == SocketError.TimedOut)
-            {
-                return $"No response from the server. Check the address, and that its firewall allows TCP port {RelayServer.baseTcpPort}.";
-            }
-
-            switch (socketError)
-            {
-                case SocketError.ConnectionRefused:
-                    return "The server refused the connection. Make sure the relay server is running and the address is right.";
-                case SocketError.HostNotFound:
-                case SocketError.NoData:
-                case SocketError.TryAgain:
-                    return "Couldn't find that server address.";
-                case SocketError.NetworkUnreachable:
-                case SocketError.HostUnreachable:
-                case SocketError.NetworkDown:
-                    // Mac's Local Network privacy setting fails LAN connects as unreachable, even when the network is fine
-                    if (OperatingSystem.IsMacOS())
-                    {
-                        return "Couldn't reach the server. Check your connection, and that the game is allowed in System Settings > Privacy & Security > Local Network.";
-                    }
-                    return "Couldn't reach the server. Check your internet connection.";
-                default:
-                    return "Couldn't connect to the server: " + e.Message;
-            }
+            Logger.LogRelease($"Couldn't start connecting to {host}: {e}");
+            return "Couldn't find that address.";
         }
 
-        public static string ForTcpRequestFailure(Exception e)
+        // disconnectReason is null/empty if the host never responded. Once connected, it's the match's own reason for refusing the join
+        public static string ForConnectFailure(string? disconnectReason, bool connected, string host, int port)
         {
-            Logger.LogRelease($"Relay server TCP request failed: {e}");
+            Logger.LogRelease($"UDP connect to {host}:{port} failed. Connected: {connected}, reason: {(string.IsNullOrEmpty(disconnectReason) ? "none" : disconnectReason)}");
 
-            if (e is IOException { InnerException: SocketException { SocketErrorCode: SocketError.TimedOut } })
+            if (disconnectReason == WrongApplicationIdentifierReason)
             {
-                return "The server took too long to respond.";
+                return "You and the host are on incompatible game versions.";
             }
 
-            if (e is IOException or SocketException or ObjectDisposedException)
+            if (!string.IsNullOrEmpty(disconnectReason))
             {
-                return "Lost connection to the server.";
+                return connected ? disconnectReason : "The host rejected the connection: " + disconnectReason;
             }
 
-            return e.Message;
-        }
-
-        // rejectReason is the disconnect reason the server sent back, or null/empty if it never responded
-        public static string ForUdpConnectFailure(string? rejectReason, string host, int port)
-        {
-            Logger.LogRelease($"UDP connect to relay server {host}:{port} failed. Reject reason: {(string.IsNullOrEmpty(rejectReason) ? "none" : rejectReason)}");
-
-            if (rejectReason == WrongApplicationIdentifierReason)
-            {
-                return "Client and server versions are incompatible with each other.";
-            }
-
-            if (!string.IsNullOrEmpty(rejectReason))
-            {
-                return "The server rejected the connection: " + rejectReason;
-            }
-
-            return $"The server didn't respond over UDP. Check that its firewall allows UDP port {port}.";
+            string message = $"No response from the host. Check the address, that the match is still open, and that the host's firewall allows UDP port {port}.";
+            // Mac's Local Network privacy setting silently blocks LAN connects, even when the network is fine
+            if (OperatingSystem.IsMacOS()) message += " Also check that the game is allowed in System Settings > Privacy & Security > Local Network.";
+            return message;
         }
     }
 }

@@ -330,7 +330,6 @@ namespace Royale2D
         static readonly List<string> BotTeamSizeOptions = ["2", "3", "4"];
         static readonly int MaxBotFillTo = OnlineMatch.GetMaxBotFillTo(isGladiator: false);
         static readonly int MaxGladiatorBotFillTo = OnlineMatch.GetMaxBotFillTo(isGladiator: true);
-        static readonly List<string> LanRelayServerModeOptions = ["embedded", "external"];
         // Menu order, which also makes Team Only the default (index 0). Separate from ChatMode's values, which are serialized
         // and whose default (Disabled) keeps chat off in offline matches
         static readonly List<ChatMode> ChatModeOrder = [ChatMode.TeamOnly, ChatMode.Global, ChatMode.Disabled];
@@ -342,7 +341,6 @@ namespace Royale2D
         bool isTeams;
         bool isOver;
         bool isEditing;
-        int lanRelayServerModeIndex;
         int botCount;
         int botTeamCount;
         int botTeamSizeIndex;
@@ -382,7 +380,6 @@ namespace Royale2D
                     chatMode = ChatModeOrder[chatModeIndex],
                     isP2P = isP2P,
                     matchName = matchName,
-                    // LAN joins by ip take the server's first listed match, so a LAN match must never be hidden
                     isPrivate = isPrivate && localContext.mode == CreateOrJoinMenuMode.Internet
                 };
 
@@ -474,15 +471,10 @@ namespace Royale2D
             botTeamSizeIndex = Math.Clamp(Options.main.lastOnlineBotTeamSizeIndex, 0, BotTeamSizeOptions.Count - 1);
             gladiatorBotFillTo = Math.Clamp(Options.main.lastOnlineGladiatorBotFillTo, 0, MaxGladiatorBotFillTo);
             botTeamCount = Math.Clamp(Options.main.lastOnlineBotTeamCount, 0, maxBotTeamCount);
-            lanRelayServerModeIndex = Math.Clamp(Options.main.lastLanRelayServerModeIndex, 0, LanRelayServerModeOptions.Count - 1);
             chatModeIndex = Math.Clamp(Options.main.lastOnlineChatModeIndex, 0, ChatModeOptions.Count - 1);
             isP2P = Options.main.lastOnlineIsP2P;
             isPrivate = Options.main.lastOnlineIsPrivate;
             botDifficulty = Options.main.lastOnlineBotDifficulty;
-            if (CanChangeLanRelayServerMode())
-            {
-                localContext = OnlineMatchLocalContext.CreateForLanHost((LanRelayServerMode)lanRelayServerModeIndex);
-            }
         }
 
         void SaveOptions()
@@ -493,7 +485,6 @@ namespace Royale2D
             Options.main.lastOnlineBotTeamCount = botTeamCount;
             Options.main.lastOnlineBotTeamSizeIndex = botTeamSizeIndex;
             Options.main.lastOnlineGladiatorBotFillTo = gladiatorBotFillTo;
-            Options.main.lastLanRelayServerModeIndex = lanRelayServerModeIndex;
             Options.main.lastOnlineChatModeIndex = chatModeIndex;
             Options.main.lastOnlineIsP2P = isP2P;
             Options.main.lastOnlineIsPrivate = isPrivate;
@@ -559,18 +550,15 @@ namespace Royale2D
         {
             string originalMatchName = matchName;
             int originalChatModeIndex = chatModeIndex;
-            int originalLanRelayServerModeIndex = lanRelayServerModeIndex;
             bool originalIsP2P = isP2P;
             bool originalIsPrivate = isPrivate;
             NetplaySettingsMenu menu = new NetplaySettingsMenu(this,
-                hasChanges: () => matchName != originalMatchName || isPrivate != originalIsPrivate || chatModeIndex != originalChatModeIndex ||
-                    lanRelayServerModeIndex != originalLanRelayServerModeIndex || isP2P != originalIsP2P,
+                hasChanges: () => matchName != originalMatchName || isPrivate != originalIsPrivate || chatModeIndex != originalChatModeIndex || isP2P != originalIsP2P,
                 discard: () =>
                 {
                     matchName = originalMatchName;
                     isPrivate = originalIsPrivate;
                     chatModeIndex = originalChatModeIndex;
-                    if (lanRelayServerModeIndex != originalLanRelayServerModeIndex) SetLanRelayServerModeIndex(originalLanRelayServerModeIndex);
                     isP2P = originalIsP2P;
                 });
 
@@ -597,13 +585,6 @@ namespace Royale2D
             {
                 helpText = "Who players can send messages to: just their team, everyone, or no one."
             });
-            if (CanChangeLanRelayServerMode())
-            {
-                options.Add(new ListMenuOption("Relay Server Mode: ", LanRelayServerModeOptions, () => lanRelayServerModeIndex, SetLanRelayServerModeIndex)
-                {
-                    helpText = "Embedded runs the relay server inside your game. External uses a standalone one on this computer."
-                });
-            }
             options.Add(new BoolMenuOption("Direct Connections: ", () => isP2P, (value) => isP2P = value)
             {
                 helpText = "Players also send inputs straight to each other, which lowers lag. Shares IP addresses."
@@ -628,17 +609,6 @@ namespace Royale2D
                 matchNameOption.text = GetMatchNameOptionText(netplaySettingsMenu);
                 ChangeMenu(netplaySettingsMenu);
             }) { text = matchName };
-        }
-
-        bool CanChangeLanRelayServerMode()
-        {
-            return !isEditing && !inGame && localContext.mode == CreateOrJoinMenuMode.Lan;
-        }
-
-        void SetLanRelayServerModeIndex(int index)
-        {
-            lanRelayServerModeIndex = index;
-            localContext = OnlineMatchLocalContext.CreateForLanHost((LanRelayServerMode)lanRelayServerModeIndex);
         }
 
         void SetTeams(bool value)
@@ -750,7 +720,7 @@ namespace Royale2D
                     {
                         MatchSettings settings = matchSettings;
                         AssetChecksums.Stamp(settings);
-                        editingOnlineMatch.matchTcpClient.SendTcpRequest<bool>(new ChangeMatchSettingsRequest(editingOnlineMatch.settings.matchId, settings, editingOnlineMatch.mainPlayer.id, OnlineMatch.JoinToken));
+                        editingOnlineMatch.matchUdpClient.SendRequest(new ClientToServerChangeMatchSettingsUM(settings));
                         editingOnlineMatch.settings = settings;
                         if (!settings.isTeams)
                         {

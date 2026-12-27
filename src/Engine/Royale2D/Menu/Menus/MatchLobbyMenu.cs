@@ -281,7 +281,7 @@ namespace Royale2D
             try
             {
                 Logger.Log("Initiating request to relay server to start the match as host.");
-                match.matchTcpClient.SendTcpRequest<bool>(new StartMatchRequest(match.settings.matchId, match.mainPlayer.id, OnlineMatch.JoinToken));
+                match.matchUdpClient.SendRequest(new ClientToServerStartMatchUM());
                 // The host starts from the relay server's sync like clients. In player choice mode that waits until everyone picks their items
                 if (match.settings.gameModeSettings.spawnItemMode == SpawnItemMode.PlayerChoice) match.choosingSpawnItems = true;
                 else match.startRequested = true;
@@ -314,7 +314,7 @@ namespace Royale2D
                 return;
             }
 
-            // Players count as joined before their relay UDP connection is up, which the relay server needs before it will start, so keep retrying
+            // The relay server refuses while a player's connection is closing, so keep retrying
             if (!StartMatch(showError: false))
             {
                 autoStartRetryFrames = AutoStartRetryDelayFrames;
@@ -366,7 +366,7 @@ namespace Royale2D
 
             try
             {
-                match.matchTcpClient.SendTcpRequest<bool>(new ChangePlayerAllianceRequest(match.settings.matchId, player.id, alliance, match.mainPlayer.id, OnlineMatch.JoinToken));
+                match.matchUdpClient.SendRequest(new ClientToServerChangeAllianceUM(player.id, alliance));
                 player.alliance = alliance;
             }
             catch (Exception ex)

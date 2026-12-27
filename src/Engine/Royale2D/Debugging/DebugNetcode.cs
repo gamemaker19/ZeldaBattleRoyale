@@ -110,7 +110,7 @@ namespace Royale2D
 
         OnlineMatch QuickJoinServerMatch()
         {
-            return OnlineMatch.JoinFirstOpenMatch(OnlineMatchLocalContext.CreateForLanJoin("localhost"));
+            return OnlineMatch.Join(OnlineMatchLocalContext.CreateForLanJoin("localhost"));
         }
 
         void QuickStartReplay()

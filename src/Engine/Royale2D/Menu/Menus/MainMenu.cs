@@ -49,7 +49,7 @@ namespace Royale2D
             return option switch
             {
                 "LAN" => new CreateOrJoinLanMenu(this),
-                "Internet" => InternetServersMenu.CreateFromServersIni(this),
+                "Internet" => new MessageMenu(this, "INTERNET", "", "Not available on this experimental build yet."),
                 _ => new CreateOfflineMatchMenu(this)
             };
         }
