@@ -29,6 +29,6 @@
 	<key>NSDocumentsFolderUsageDescription</key>
 	<string>$(GameName) saves your settings, controls, logs and replays in Documents/$(GameName).</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>$(GameName) connects to other players and relay servers on your local network for LAN matches.</string>
+	<string>$(GameName) connects to other players on your local network for LAN matches.</string>
 </dict>
 </plist>

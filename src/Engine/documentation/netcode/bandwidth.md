@@ -114,7 +114,7 @@ Weak network hardware usually runs out of packets per second before Mbps, Wi-Fi 
 - A home Wi-Fi player with a good 5 GHz signal should be fine. A weak 2.4 GHz signal or an old 802.11g/n adapter can spend much of its airtime on ~1,800 tiny packets a second, which shows up as jitter and stalls. Stalled direct connections also start sending via the relay, adding packets to the same weak link.
 - Laptop Wi-Fi power saving adds jitter (10 - 100 ms) that delay based netcode feels, likely a bigger real world problem than raw capacity.
 - Many Wi-Fi players on one access point would be the worst case, since direct traffic between them crosses the air twice, but it takes most of a 16 human match on one access point to matter, which is unusual.
-- A self hosted internet relay forwarding a full match handles ~14,000 packets a second, more with several matches at once. A small VPS usually manages that, but it's the main place fewer packets would help without any Wi-Fi involved.
+- A host whose players can't connect directly forwards up to ~14,000 packets a second for a full match, all through their home connection. It's the main place fewer packets would help without any Wi-Fi involved.
 
 Two ways to cut packets, neither done since no real problem has been seen yet, so measure first:
 - Flushing the relay every few ms instead of every loop would pack forwarded inputs to the same recipient together, at the cost of that much latency. The gain is uncertain since senders aren't in step.

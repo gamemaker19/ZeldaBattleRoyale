@@ -18,7 +18,7 @@ Each csproj sets its own TargetFramework. When bumping the .NET version, bump it
 |---|---|---|---|
 | [SFML.Net](https://www.nuget.org/packages/SFML.Net) | 2.6.1 | Royale2D | Graphics, audio, windowing and input |
 | [CSFML](https://www.nuget.org/packages/CSFML) | 2.6.1 | Royale2D | Transitive via SFML.Net; native SFML binaries for Windows, Linux and macOS (Intel and Apple Silicon). Also ships SFML's audio/font libraries (OpenAL, FLAC, ogg, vorbis, freetype) for Windows and macOS, but not Linux. Its macOS binaries are built for macOS 14+, which sets the game's Mac minimum (.NET 10's is 12), and its Linux binaries need glibc 2.34+ plus the system's libX11, libXrandr, libXcursor (new in 2.6), libudev and FreeType. Royale2D.csproj works around a typo'd vorbisenc path in its macOS audio library (SFML/SFML.Net#280) |
-| [SpaceWizards.Lidgren.Network](https://www.nuget.org/packages/SpaceWizards.Lidgren.Network) | 0.2.7 | Netcode (and so Royale2D and RelayServer) | UDP networking. Maintained fork of Lidgren |
+| [SpaceWizards.Lidgren.Network](https://www.nuget.org/packages/SpaceWizards.Lidgren.Network) | 0.2.7 | Netcode (and so Royale2D and MasterServer) | UDP networking. Maintained fork of Lidgren |
 
 The engine doesn't use Windows Forms or WPF, since they can't be trimmed. The few Windows-only calls it needs (error popup, caps lock state) are direct Win32 calls in WindowsNative.cs.
 
@@ -78,7 +78,7 @@ Used by the engine's Tests project and the MapEditorTests and SpriteEditorTests 
 
 ## Trimming
 
-The game and relay server release builds are trimmed (see Trimming in the [engine readme](../src/Engine/readme.md)), so trim support must be considered whenever adding or updating a dependency of Royale2D, RelayServer, Netcode or Shared, or bumping .NET. The editors and tools aren't trimmed.
+The game and master server release builds are trimmed (see Trimming in the [engine readme](../src/Engine/readme.md)), so trim support must be considered whenever adding or updating a dependency of Royale2D, MasterServer, Netcode or Shared, or bumping .NET. The editors and tools aren't trimmed.
 
 - Trimming uses partial mode, which trims the .NET framework and any package marked trimmable (`IsTrimmable`), and keeps everything else whole. A package that isn't marked trimmable is safe to use reflection inside. One that is marked trimmable, or a framework library, can break if reflection or serialization reaches into it, i.e. JSON or protobuf-net serializing one of its types.
 - Avoid packages that need runtime code generation or heavy reflection when a simpler option exists. Prefer ones that support trimming or AOT, which also keeps those options open later.

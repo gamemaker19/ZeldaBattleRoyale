@@ -1,6 +1,6 @@
 # Release process
 
-How to put a new version of the game, relay server or editors on GitHub Releases. At the time of this writing, only Windows can build releases. For local or throwaway builds, see Build in the [engine readme](../src/Engine/readme.md) instead.
+How to put a new version of the game, master server or editors on GitHub Releases. At the time of this writing, only Windows can build releases. For local or throwaway builds, see Build in the [engine readme](../src/Engine/readme.md) instead.
 
 - `release_checklist.md`: what to check by hand before a public release
 - `release.ps1`: checks, builds and scans a release, and writes the steps left to do
@@ -34,10 +34,10 @@ The login is stored on the PC and covers all of the account's repos, so anything
 5. Run `release.ps1` with the version of each thing to release, i.e. from the repo root:
    ```
    .\release_process\release.ps1 -game 0.2
-   .\release_process\release.ps1 -relay 0.2 -editors 1.1
-   .\release_process\release.ps1 -game 1.0 -relay 1.0
+   .\release_process\release.ps1 -master 1.1 -editors 1.1
+   .\release_process\release.ps1 -game 1.0 -master 1.1
    ```
-   A BREAK bump (the last example) needs both the game and relay server with the same version, while PATCH bumps go alone.
+   Each has its own version, so release only what changed.
 6. Scan the files in the `virus_scan` folder of the folder the script made in [VirusTotal](https://www.virustotal.com) before publishing anything. The script only scans with Microsoft Defender. They are organized by priority, with windows game build being highest, and with external libraries being in subfolders that are lower pri to scan (but still could be useful in case of compromised build machines)
 7. Follow the top level `README.txt` in the same folder: write the change notes, sign the Mac build and commit, without pushing.
 8. Make draft releases, look them over on GitHub, then make them public (see Publishing below):
@@ -55,7 +55,7 @@ Each is released only when its own version changes:
 | Series | Tag | Files | Latest |
 |---|---|---|---|
 | Game | `v0.2` | Windows x64 and x86, Mac (Apple Silicon, signed) and Mac Intel, Linux | Yes |
-| Relay server | `relay-v0.2` | Windows, Linux | No |
+| Master server | `master-v1.1` | Windows, Linux | No |
 | Editors | `editors-v1.1` | Windows x64 | No |
 
 Only game releases are marked latest, so the repo's releases page always shows players the game.
@@ -65,11 +65,11 @@ Only game releases are marked latest, so the repo's releases page always shows p
 In order, stopping if anything fails:
 
 1. For a game release, checks that every tip fits on a dialog page (`src/Engine/build/check_tips.js`, which needs Node.js) and that the sounds in `assets/sounds`, `assets/voices` and the skin workspace's `skin_voices` are mono, since stereo ones don't pan.
-2. Runs the unit tests of what it releases: `src/Engine/Tests` for the game or relay server, `src/Editor/MapEditorTests` and `SpriteEditorTests` for the editors. Nothing has been changed up to here.
+2. Runs the unit tests of what it releases: `src/Engine/Tests` for the game or master server, `src/Editor/MapEditorTests` and `SpriteEditorTests` for the editors. Nothing has been changed up to here.
 3. Sets the versions in `Versions.cs`, points the website's version text and download links at the release, and adds its release history entry.
 4. For a game release, exports every map and sprite workspace, so it never ships stale ones. This comes after setting the versions since map exports are stamped with the editor version.
-5. Builds every file into a new folder, i.e. `ZBR Release 2026-12-17 1430` on the desktop (or in `-outputPath <full path>`). It holds a folder per series released (`relay`, `game`, `editors`), each with a `README.txt` on what goes in GitHub's new release form, and the top level `README.txt`.
-6. Copies every executable and library (Windows, Mac and Linux) out of the built zips into a `virus_scan` folder in it, for scanning in VirusTotal by hand. Each build has a folder in it, numbered by scan priority (`Pri0_` first): Windows builds before Mac and Linux, and the game, relay server then editors within each. Third party files are in its `libs` subfolder, and matter less. Files that are the same in several builds are only copied once, into the first one's folder.
+5. Builds every file into a new folder, i.e. `ZBR Release 2026-12-17 1430` on the desktop (or in `-outputPath <full path>`). It holds a folder per series released (`master`, `game`, `editors`), each with a `README.txt` on what goes in GitHub's new release form, and the top level `README.txt`.
+6. Copies every executable and library (Windows, Mac and Linux) out of the built zips into a `virus_scan` folder in it, for scanning in VirusTotal by hand. Each build has a folder in it, numbered by scan priority (`Pri0_` first): Windows builds before Mac and Linux, and the game, master server then editors within each. Third party files are in its `libs` subfolder, and matter less. Files that are the same in several builds are only copied once, into the first one's folder.
 7. Scans the whole folder with Microsoft Defender, which only reports threats and never quarantines the build. It comes with Windows, but turns itself off when another antivirus is installed. The scan is then skipped with a warning.
 
 It doesn't commit, upload or delete anything, so delete old run folders by hand.

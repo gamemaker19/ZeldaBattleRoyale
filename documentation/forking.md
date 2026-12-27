@@ -13,21 +13,21 @@ A quick checklist to make a fork a separate edition that can't accidentally mix 
 1. Change `AppId` in `src/Shared/Versions.cs` (it follows `ShortGameName` by default) to something likely to be unique.
 2. Change `DocumentsFolderName` in `src/Shared/PathConstants.cs` (it follows `GameName` by default), so the fork's settings, replays and `custom_assets` don't share a folder with the original.
 3. If you want Mac builds, change the Mac bundle identifier (`CFBundleIdentifier`) in `src/Engine/build/mac_files/Info.plist`.
-4. Run your own relay server(s), built from the fork, and give players their address for `servers.txt`.
+4. Run a master server, or use an existing one, and give players its address for `master_servers.txt`.
 5. Rebrand whatever names players see. `GameName`, `ShortGameName` and `ExeName` in `src/Shared/Versions.cs` cover the window title, dialogs, exe, app and build file names. The website and icons are separate.
 
 Royale2D is the engine's name, not the game's (see the [readme](../readme.md)), so namespaces, projects and `ROYALE2D_*` env vars can stay as they are.
 
 ## AppId and compatibility
 
-The AppId is probably the biggest thing to change. It's a string identifying the name of your game, used for composing unique ids determining netplay and replay support. Players only see it in replay version errors and hosts in the relay server's startup message. The name players see is `GameName`, rebranded separately.
+The AppId is probably the biggest thing to change. It's a string identifying the name of your game, used for composing unique ids determining netplay and replay support. Players only see it in replay version errors. The name players see is `GameName`, rebranded separately.
 
 `BackCompatId` (`AppId` + `_` + the engine version without PATCH) is the only thing that decides whether two builds are compatible:
 
 - **Online play:** it's the Lidgren `NetPeerConfiguration` app identifier for every UDP connection (relay server matches, relay clients, and direct P2P/LAN peers), so builds with a different one can't connect to each other at all.
 - **Replays:** a replay stores the `BackCompatId` it was recorded with (`replayVersion`) and won't load in a build with a different one.
 
-So a fork that keeps the original `AppId` and the same version (ignoring PATCH) will happily connect to the original's relay servers and players and load their replays, then desync, since the simulation differs. Change `AppId` if the fork only changes even a little gameplay that affects netcode/replays.
+So a fork that keeps the original `AppId` and the same version (ignoring PATCH) will happily connect to the original's players and load their replays, then desync, since the simulation differs. Change `AppId` if the fork only changes even a little gameplay that affects netcode/replays.
 
 Nothing else reads `AppId`. In particular it doesn't namespace folders, ports or exports (below).
 
@@ -35,13 +35,13 @@ Nothing else reads `AppId`. In particular it doesn't namespace folders, ports or
 
 All versions live in `src/Shared/Versions.cs` (plus two elsewhere), and [versioning.md](versioning.md) explains each one and when to bump it.
 
-A fork's versions are its own. Since the new `AppId` already separates it from the original, it can keep numbering from where it forked or restart, whatever reads best to its players. It can also add a big update number in front (`MAJOR.BREAK.PATCH`), see "Why two numbers" in [versioning.md](versioning.md). The engine and relay server must still share everything but PATCH (the build script enforces it).
+A fork's versions are its own. Since the new `AppId` already separates it from the original, it can keep numbering from where it forked or restart, whatever reads best to its players. It can also add a big update number in front (`MAJOR.BREAK.PATCH`), see "Why two numbers" in [versioning.md](versioning.md).
 
 ## Shared folders on a player's machine
 
 None of these use `AppId`, so a fork that doesn't change them shares them with the original on the same machine:
 
-- **Save folder:** `Documents/<DocumentsFolderName>` when the player chose (or on Mac, allowed) Documents, otherwise the game folder. It holds `options.txt`, `controls.txt`, `servers.txt`, `replays/`, logs, presets and **`custom_assets/`** (custom maps, skins and sprite exports). A fork sharing it would load the original's options and custom content, and list replays it can't play. Change `PathConstants.DocumentsFolderName`.
+- **Save folder:** `Documents/<DocumentsFolderName>` when the player chose (or on Mac, allowed) Documents, otherwise the game folder. It holds `options.txt`, `controls.txt`, `master_servers.txt`, `replays/`, logs, presets and **`custom_assets/`** (custom maps, skins and sprite exports). A fork sharing it would load the original's options and custom content, and list replays it can't play. Change `PathConstants.DocumentsFolderName`.
 - **Debug folder:** the desktop (`PathConstants.debugFolderPath`). Dev-only output: debug logs, screenshots, `diagsessions/` and `r2d_*` files, plus the editors' and AudioFileAdjuster's configs if `saveDevConfigsOnDesktop` is set to true. Only matters if you develop the original and a fork on the same machine.
 - **Editor workspaces:** `workspace_preferences.json` (gitignored) inside each workspace holds the dev's own paths.
 
@@ -49,17 +49,15 @@ None of these use `AppId`, so a fork that doesn't change them shares them with t
 
 | What | Value | Where |
 |---|---|---|
-| Relay server TCP port | `10000` | `RelayServer.baseTcpPort`, `src/Engine/Netcode/RelayServer.cs` |
-| Relay server match UDP ports | `10000` and up, one per match | `RelayServer.baseUdpPort` |
+| Relay server UDP port | `10000` | `RelayServer.UdpPort`, `src/Engine/Netcode/RelayServer.cs` |
+| Master server UDP port | `10500` | `MasterServerProtocol.UdpPort`, `src/Engine/Netcode/MasterServer/MasterServerProtocol.cs` |
 | P2P/LAN peer listen port | `11000 + playerId` | `NetcodeConfig.BaseUdpPeerListenPort` |
 | Max UDP packet | `1200` bytes | `src/Engine/Netcode/NetcodeConfig.cs` |
 | Library | `SpaceWizards.Lidgren.Network` `0.2.7` (maintained fork of Lidgren) | `src/Engine/Netcode/Netcode.csproj` |
 
-The ports don't need changing: a different `AppId` already keeps the fork's connections apart, and two relay servers on one host only clash if both run at once.
+The ports don't need changing: a different `AppId` already keeps the fork's connections apart, and two hosts on one machine only clash if both run at once.
 
-There are no built-in relay servers. Players list them in `servers.txt` in the save folder (`host,Display Name` per line), which the game creates with only comments. So a fork has to run distinct relay servers (built from the fork, with the matching `BackCompatId`, see `src/Engine/build/build.ps1 -target relay`) and tell players the address. The relay server also does NAT punchthrough introduction for direct P2P connections, so it's needed for that too. LAN play needs no server.
-
-Relay servers have to be redeployed on every BREAK bump, see [versioning.md](versioning.md).
+There are no built-in master servers. Players list them in `master_servers.txt` in the save folder (`host,Display Name` per line), which the game creates with only comments. A master server isn't tied to a game or version: it only shows players matches with their own `BackCompatId`, so a fork can share one with the original as long as neither changed the master server protocol. LAN play needs no server.
 
 ## Assets and skins
 

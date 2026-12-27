@@ -28,11 +28,11 @@ Exporting workspaces: to export map or sprite workspaces into assets/ without th
 
 Polish mode: when the dev wants to polish or tune values (offsets, timings, arcs) or asks to "burn in", use the polish-mode skill (.claude/skills/polish-mode/SKILL.md), which works from src/Engine/documentation/local_dev/polish_mode.md. Polish values live in a temporary hot reloadable JSON only while being polished, then get burned back into code
 
-Releases and dev builds: to build or publish a GitHub release of the game, relay server or editors, a dev build (a throwaway local Release build of one platform), or test the release scripts, use the release-builds skill (.claude/skills/release-builds/SKILL.md)
+Releases and dev builds: to build or publish a GitHub release of the game, master server or editors, a dev build (a throwaway local Release build of one platform), or test the release scripts, use the release-builds skill (.claude/skills/release-builds/SKILL.md)
 
-Versioning: documentation/versioning.md lists every version (engine, relay server, editors, skin conversion, export format) and when to bump it. Engine and relay versions are bumped at release time, not per change, so don't bump them unless asked
+Versioning: documentation/versioning.md lists every version (engine, master server, editors, skin conversion, export format) and when to bump it. Engine and master server versions are bumped at release time, not per change, so don't bump them unless asked
 
-Dependencies: the game and relay server release builds are trimmed, so adding or updating a dependency of the engine, relay server or Shared, or bumping .NET, must consider trim support. See documentation/dependencies.md
+Dependencies: the game and master server release builds are trimmed, so adding or updating a dependency of the engine, master server or Shared, or bumping .NET, must consider trim support. See documentation/dependencies.md
 
 Encoded exports: sprite and map exports (assets/sprites, assets/spritesheets, assets/maps, and maps in custom_assets) store their JSON and PNG files encoded as <file>.bin, i.e. map.json.bin. They can't be read as text. To analyze one, decode it first with `dotnet run --project src/ExportDecoder -- <full path to file.json.bin>` (prints the JSON) or `-- <full path to export folder> <full path to new folder>` (decodes everything into a new folder). Usually prefer reading the workspace (asset_workspaces/), which is the plain source of the export. Code that reads exported files must go through ExportedFile (src/Shared) with the plain path, never FilePath/File directly. See src/Editor/documentation/workspaces_and_export.md
 

@@ -38,7 +38,7 @@
   // Standalone pages, in a dropdown after the nav links
   const miscLinks = [
     ["system_requirements.html", "System Requirements"],
-    ["internet_server.html", "Hosting an Internet Server"],
+    ["internet_server.html", "Hosting a Master Server"],
     ["presets.html", "Preset Viewer"],
     ["release_history.html", "Release History"],
     ["ai_disclaimer.html", "AI Disclaimer"],

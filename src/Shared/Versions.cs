@@ -10,25 +10,26 @@ namespace Shared
         // If forking the code into your own repo/mod/edition, I suggest changing this to something likely to be unique
         public const string AppId = ShortGameName;
 
-        // The game's name as players see it, its short form (which names the relay server and editor builds, and the Linux exe), and the name of the exe, Mac app and game build (Linux builds use underscores for its spaces).
+        // The game's name as players see it, its short form (which names the master server and editor builds, and the Linux exe), and the name of the exe, Mac app and game build (Linux builds use underscores for its spaces).
         // Royale2D.csproj and the engine and editor build.ps1 scripts read these lines by regex, so keep them plain string literals
-        public const string GameName = "Zelda Battle Royale";
-        public const string ShortGameName = "ZBR";
-        public const string ExeName = "Zelda Battle Royale";
+        public const string GameName = "Zelda Battle Royale MS";
+        public const string ShortGameName = "ZBR_MS";
+        public const string ExeName = "Zelda Battle Royale MS";
 
-        // Both the engine version and relay server version are BREAK.PATCH
+        // The engine version is BREAK.PATCH
         // BREAK = backcompat/contract breaking update for netcode and/or replays, PATCH = changes that don't break backcompat.
         // So players can tell compatibility by comparing the first number. A fork may put a big update number in front (MAJOR.BREAK.PATCH), see documentation/versioning.md
-        // NOTE: both the engine version and relay server version MUST share everything but PATCH. This is enforced by the build script.
-        // This invariant solves a lot of backcompat problems. It makes it very easy to detect when a replay or netcode compatibility will no longer work between components.
         // Any time you make a change that affects replay or netcode compatibility, you MUST bump BREAK. Error on the safe side if unsure.
         public const string EngineVersion = "2.1";
-        public const string RelayServerVersion = "2.0";
 
-        // Everything but PATCH of the engine version (identical to the relay server's, per the invariant above)
-        public static readonly string EngineRelaySharedVersionPrefix = EngineVersion.Substring(0, EngineVersion.LastIndexOf('.'));
+        // Everything but PATCH of the engine version
+        public static readonly string EngineCompatVersionPrefix = EngineVersion.Substring(0, EngineVersion.LastIndexOf('.'));
 
-        public static string BackCompatId => AppId + "_" + EngineRelaySharedVersionPrefix;
+        public static string BackCompatId => AppId + "_" + EngineCompatVersionPrefix;
+
+        // The master server works with any game version, so this is independent of the engine's. Also BREAK.PATCH, where BREAK means older
+        // games can't use the new master server
+        public const string MasterServerVersion = "1.0";
 
         // The map and sprite editors ship together (with a shared help guide) under this one MAJOR.MINOR version, independent of the engine's.
         // It doesn't track netcode/replay contract breaks, so custom maps and editor usage aren't affected by those bumps. Its MAJOR is

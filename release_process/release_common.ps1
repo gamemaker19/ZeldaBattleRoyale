@@ -14,7 +14,7 @@ $isBuildComplete = $false
 # Keyed by the release's folder name in a run folder. Each has its own section in docs/release_history.html and its own tag prefix
 $releaseHistorySections = @{
     'game' = @{ id = 'game'; heading = 'Game Releases'; tagPrefix = 'v' }
-    'relay' = @{ id = 'relay-server'; heading = 'Relay Server Releases'; tagPrefix = 'relay-v' }
+    'master' = @{ id = 'master-server'; heading = 'Master Server Releases'; tagPrefix = 'master-v' }
     'editors' = @{ id = 'editors'; heading = 'Editor Releases'; tagPrefix = 'editors-v' }
 }
 
@@ -69,34 +69,25 @@ function Assert-EngineVersionShape([string]$version) {
     }
 }
 
-# The game and relay server can each bump PATCH on their own, but a BREAK bump breaks compatibility, so it needs both released
-# together with the same version. Either version can be empty, for not releasing it
-function Assert-GameAndRelayVersions([string]$gameVersion, [string]$relayVersion) {
-    $engineCurrent = Get-VersionsConst 'EngineVersion'
-    $relayCurrent = Get-VersionsConst 'RelayServerVersion'
-    if ($gameVersion) { Assert-EngineVersionShape $gameVersion }
-    if ($relayVersion) { Assert-EngineVersionShape $relayVersion }
-    $gameBumpsBreak = $gameVersion -and ((Get-CompatPrefix $gameVersion) -cne (Get-CompatPrefix $engineCurrent))
-    $relayBumpsBreak = $relayVersion -and ((Get-CompatPrefix $relayVersion) -cne (Get-CompatPrefix $relayCurrent))
-    if (-not ($gameBumpsBreak -or $relayBumpsBreak)) {
-        if ($gameVersion -and (Compare-Versions $gameVersion $engineCurrent) -lt 0) {
-            throw "Game v$gameVersion is older than the current v$engineCurrent"
-        }
-        if ($relayVersion -and (Compare-Versions $relayVersion $relayCurrent) -lt 0) {
-            throw "Relay server v$relayVersion is older than the current v$relayCurrent"
-        }
-        return
+# A game BREAK bump breaks compatibility, and starts PATCH over
+function Assert-GameRelease([string]$version) {
+    Assert-EngineVersionShape $version
+    $current = Get-VersionsConst 'EngineVersion'
+    if ((Compare-Versions $version $current) -lt 0) {
+        throw "Game v$version is older than the current v$current"
     }
-    if ($gameVersion -cne $relayVersion) {
-        throw "Changing the first number breaks compatibility, so the game and relay server are released together: pass -game and -relay with the same version"
+    if ((Get-CompatPrefix $version) -cne (Get-CompatPrefix $current) -and (ConvertTo-VersionParts $version)[-1] -ne 0) {
+        throw "v$version should end in .0, since bumping the first number starts the last one over"
     }
-    if ((ConvertTo-VersionParts $gameVersion)[-1] -ne 0) {
-        throw "v$gameVersion should end in .0, since bumping the first number starts the last one over"
+}
+
+function Assert-MasterRelease([string]$version) {
+    if ($version -notmatch '^\d+\.\d+$') {
+        throw "'$version' isn't a BREAK.PATCH version, i.e. 1.1"
     }
-    foreach ($current in @($engineCurrent, $relayCurrent)) {
-        if ((Compare-Versions (Get-CompatPrefix $gameVersion) (Get-CompatPrefix $current)) -lt 0) {
-            throw "v$gameVersion lowers the first number of the current v$current"
-        }
+    $current = Get-VersionsConst 'MasterServerVersion'
+    if ((Compare-Versions $version $current) -lt 0) {
+        throw "Master server v$version is older than the current v$current"
     }
 }
 
@@ -183,17 +174,17 @@ function Test-ExecutableEntry([System.IO.Compression.ZipArchiveEntry]$entry) {
 
 # File names without extensions of the programs and libraries built from this repo. The rest in the zips are third party
 function Get-OurExecutableNames {
-    return @((Get-VersionsConst 'ExeName'), (Get-VersionsConst 'ShortGameName'), 'RelayServer', 'MapEditor', 'SpriteEditor', 'Shared')
+    return @((Get-VersionsConst 'ExeName'), (Get-VersionsConst 'ShortGameName'), 'MasterServer', 'MapEditor', 'SpriteEditor', 'Shared')
 }
 
-# The built zips in the order to scan them: Windows ones before Mac and Linux, and the game, relay server then editors within each
+# The built zips in the order to scan them: Windows ones before Mac and Linux, and the game, master server then editors within each
 function Get-ZipsByScanPriority([object[]]$components) {
     $zips = foreach ($component in $components) {
         foreach ($file in Get-ChildItem -LiteralPath $component.folder -File -Filter *.zip) {
             [pscustomobject]@{
                 file = $file
                 isOtherOs = $file.Name -match '_(Mac|Linux)_'
-                componentOrder = [Array]::IndexOf(@('game', 'relay', 'editors'), $component.name)
+                componentOrder = [Array]::IndexOf(@('game', 'master', 'editors'), $component.name)
                 name = $file.Name
             }
         }
@@ -381,9 +372,9 @@ function Get-ReleaseInfo([string]$component, [string]$version) {
             $release.files = @((Get-GameZipNames $version).Values)
             $release.signedMacFile = (Get-GameZipNames $version)['game-mac']
         }
-        'relay' {
-            $release.title = "$shortName Relay Server v$version"
-            $release.files = @((Get-RelayZipNames $version).Values)
+        'master' {
+            $release.title = "$shortName Master Server v$version"
+            $release.files = @((Get-MasterZipNames $version).Values)
         }
         'editors' {
             $release.title = "$shortName Editors v$version"
@@ -549,35 +540,35 @@ function Get-GameBuildZipNames([string]$version) {
     return @($zipNames.Keys | Where-Object { $_ -cne 'game-mac' } | ForEach-Object { $zipNames[$_] }) + (Get-UnsignedMacZipName $version)
 }
 
-# ---------------------------------------------------------------- Relay server
+# ---------------------------------------------------------------- Master server
 
-function Get-RelayZipNames([string]$version) {
-    $baseName = Get-ZipBaseName "$(Get-VersionsConst 'ShortGameName') Relay Server"
+function Get-MasterZipNames([string]$version) {
+    $baseName = Get-ZipBaseName "$(Get-VersionsConst 'ShortGameName') Master Server"
     return [ordered]@{
-        'relay-windows' = "${baseName}_Windows_v$version.zip"
-        'relay-linux' = "${baseName}_Linux_v$version.zip"
+        'master-windows' = "${baseName}_Windows_v$version.zip"
+        'master-linux' = "${baseName}_Linux_v$version.zip"
     }
 }
 
-function Update-RelayRepoFiles([string]$version) {
-    Set-VersionsConst 'RelayServerVersion' $version
-    $file = 'docs\netplay.html'
+function Update-MasterRepoFiles([string]$version) {
+    Set-VersionsConst 'MasterServerVersion' $version
+    $file = 'docs\internet_server.html'
     $original = Read-RepoFile $file
-    $updated = Set-VersionSpans $original $file 'relay-version' $version
-    $zipNames = Get-RelayZipNames $version
+    $updated = Set-VersionSpans $original $file 'master-version' $version
+    $zipNames = Get-MasterZipNames $version
     foreach ($key in $zipNames.Keys) {
-        $updated = Set-DownloadLink $updated $file $key "releases/download/relay-v$version/$($zipNames[$key])"
+        $updated = Set-DownloadLink $updated $file $key "releases/download/master-v$version/$($zipNames[$key])"
     }
     Write-RepoFile $file $original $updated
-    Add-ReleaseHistoryEntry 'relay' $version
+    Add-ReleaseHistoryEntry 'master' $version
 }
 
-function Build-RelayRelease([string]$folder, [string]$version) {
+function Build-MasterRelease([string]$folder, [string]$version) {
     foreach ($os in @('win-x64', 'linux-x64')) {
-        Write-Output "=== Building the relay server for $os ==="
-        & $engineBuildScript -target relay -os $os -baseOutputPath $folder -release true -folder false
+        Write-Output "=== Building the master server for $os ==="
+        & $engineBuildScript -target master -os $os -baseOutputPath $folder -release true -folder false
     }
-    Assert-ReleaseFilesExist $folder @((Get-RelayZipNames $version).Values)
+    Assert-ReleaseFilesExist $folder @((Get-MasterZipNames $version).Values)
 }
 
 # ---------------------------------------------------------------- Editors

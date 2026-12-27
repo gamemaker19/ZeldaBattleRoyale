@@ -1,7 +1,7 @@
 param(
 [Parameter(Mandatory=$true)]
 [string]
-[ValidateSet('game', 'relay', 'all')]
+[ValidateSet('game', 'master', 'all')]
 $target,
 
 [string]
@@ -29,7 +29,7 @@ $includeHelp = 'true',
 [ValidateSet('false', 'true')]
 $zip = 'true',
 
-# Whether a zipped build keeps its folder next to the zip. By default Windows game builds and relay server builds do, for local testing,
+# Whether a zipped build keeps its folder next to the zip. By default Windows game builds and master server builds do, for local testing,
 # while Mac and Linux game builds don't, since their folder made on Windows is only useful for checking what went in
 [string]
 [ValidateSet('', 'false', 'true')]
@@ -47,7 +47,7 @@ $ErrorActionPreference = "Stop"
 $engineRoot = (Resolve-Path "$PSScriptRoot\..").Path
 $repoRoot = (Resolve-Path "$PSScriptRoot\..\..\..").Path
 
-# Versions live in Versions.cs. Read them from there and enforce that engine and relay server share everything but PATCH
+# Versions live in Versions.cs. Read them from there
 $versionsSource = Get-Content "$engineRoot\..\Shared\Versions.cs" -Raw
 function Get-StringConst([string]$constName) {
     if ($versionsSource -notmatch "const\s+string\s+$constName\s*=\s*""([^""]*)""") {
@@ -68,30 +68,24 @@ function Get-VersionConst([string]$constName) {
 $exeName = Get-StringConst 'ExeName'
 $isLinuxBuild = $os -eq 'linux-x64'
 $engineVersion = Get-VersionConst 'EngineVersion'
-$relayServerVersion = Get-VersionConst 'RelayServerVersion'
-
-$engineCompatPrefix = $engineVersion.Substring(0, $engineVersion.LastIndexOf('.'))
-$relayServerCompatPrefix = $relayServerVersion.Substring(0, $relayServerVersion.LastIndexOf('.'))
-if ($engineCompatPrefix -ne $relayServerCompatPrefix) {
-    throw "Engine version ($engineVersion) and relay server version ($relayServerVersion) in Versions.cs must share everything but PATCH"
-}
+$masterServerVersion = Get-VersionConst 'MasterServerVersion'
 
 $isMac = $os.StartsWith('osx-')
-if ($isMac -and $target -eq 'relay') {
-    throw "The relay server isn't built for Mac"
+if ($isMac -and $target -eq 'master') {
+    throw "The master server isn't built for Mac"
 }
 $buildGame = ($target -eq 'game') -or ($target -eq 'all')
-$buildRelayServer = (($target -eq 'relay') -or ($target -eq 'all')) -and -not $isMac
+$buildMasterServer = (($target -eq 'master') -or ($target -eq 'all')) -and -not $isMac
 
 $keepGameFolder = If ($folder -ne '') {$folder -eq 'true'} Else {-not ($isMac -or $isLinuxBuild)}
-$keepRelayServerFolder = $folder -ne 'false'
+$keepMasterServerFolder = $folder -ne 'false'
 if ($zip -ne 'true' -and $folder -eq 'false') {
     throw "-zip false with -folder false would keep nothing"
 }
 
 $buildDescriptions = @()
 if ($buildGame) { $buildDescriptions += "engine $engineVersion" }
-if ($buildRelayServer) { $buildDescriptions += "relay server $relayServerVersion" }
+if ($buildMasterServer) { $buildDescriptions += "master server $masterServerVersion" }
 Write-Output "Building $($buildDescriptions -join ' and ')"
 
 if ($baseOutputPath -eq "") {
@@ -137,12 +131,12 @@ function Get-ZipPath([string]$folderPath) {
 }
 $gameFolderName = Get-OutputName $exeName $(If ($os -eq 'osx-arm64') {"$platformName unsigned"} Else {$platformName}) $engineVersion $isLinuxBuild
 $gameOutputPath = "$baseOutputPath\$gameFolderName"
-$relayServerBaseName = "$(Get-StringConst 'ShortGameName') Relay Server"
-$relayServerOutputPath = "$baseOutputPath\$(Get-OutputName $relayServerBaseName $platformName $relayServerVersion $true)"
+$masterServerBaseName = "$(Get-StringConst 'ShortGameName') Master Server"
+$masterServerOutputPath = "$baseOutputPath\$(Get-OutputName $masterServerBaseName $platformName $masterServerVersion $true)"
 
 $outputPaths = @()
 if ($buildGame) { $outputPaths += $gameOutputPath }
-if ($buildRelayServer) { $outputPaths += $relayServerOutputPath }
+if ($buildMasterServer) { $outputPaths += $masterServerOutputPath }
 
 # Required for Remove-BuildFolder's deletion to be safe: every output folder must be new, so it only ever holds what this run put there.
 # -LiteralPath since a plain path with [ or ] would be treated as a wildcard pattern and could miss a folder that exists
@@ -424,16 +418,16 @@ function Build-Game {
     }
 }
 
-function Build-RelayServer {
-    Publish-Project "Relay server" "$engineRoot\RelayServer\RelayServer.csproj" $relayServerOutputPath @()
+function Build-MasterServer {
+    Publish-Project "Master server" "$engineRoot\MasterServer\MasterServer.csproj" $masterServerOutputPath @()
     if ($zip -ne 'true') { return }
-    $unixExecutableEntries = If ($os -eq 'linux-x64') {@('RelayServer')} Else {@()}
-    New-ZipOfContents $relayServerOutputPath $unixExecutableEntries
+    $unixExecutableEntries = If ($os -eq 'linux-x64') {@('MasterServer')} Else {@()}
+    New-ZipOfContents $masterServerOutputPath $unixExecutableEntries
 
-    if (-not $keepRelayServerFolder) {
-        Remove-BuildFolder $relayServerOutputPath
+    if (-not $keepMasterServerFolder) {
+        Remove-BuildFolder $masterServerOutputPath
     }
 }
 
 if ($buildGame) { Build-Game }
-if ($buildRelayServer) { Build-RelayServer }
+if ($buildMasterServer) { Build-MasterServer }
