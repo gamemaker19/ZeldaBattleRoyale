@@ -19,11 +19,11 @@ namespace Royale2D
         public string playerName = DefaultPlayerName;
         public int soundVolume = 100;
         public int musicVolume = 100;
-        // For slow connections: waits longer for the relay server's replies (TCP) and for the match connection to open (UDP)
+        // For slow connections: waits longer for the relay server's replies and to connect to a match
         public bool longConnectWaitTime;
         public static readonly List<string> ConnectWaitTimeOptions = ["Normal", "Long"];
-        public int GetTcpTimeoutSeconds() => longConnectWaitTime ? 10 : 4;
-        public int GetUdpTimeoutSeconds() => longConnectWaitTime ? 20 : 10;
+        public int GetRequestTimeoutSeconds() => longConnectWaitTime ? 10 : 4;
+        public int GetConnectTimeoutSeconds() => longConnectWaitTime ? 20 : 10;
         public bool hideSpectateHelpText;
         // While spectating or watching a replay, the view can zoom, and when zoomed out widens to the window even if the match doesn't allow widescreen
         public bool spectateWideView = true;
@@ -125,7 +125,6 @@ namespace Royale2D
         public int lastOnlineBotTeamCount = NetcodeConfig.DefaultCpuCount / NetcodeConfig.DefaultTeamSize;
         public int lastOnlineBotTeamSizeIndex = NetcodeConfig.DefaultTeamSize - OfflineMatch.MinOpponentTeamSize;
         public int lastOnlineGladiatorBotFillTo;
-        public int lastLanRelayServerModeIndex;
         public int lastOnlineChatModeIndex;
         public bool lastOnlineIsP2P = true;
         public bool lastOnlineIsPrivate;
@@ -235,7 +234,6 @@ namespace Royale2D
             lastOnlineBotCount = Math.Clamp(lastOnlineBotCount, 0, OfflineMatch.MaxBotCount);
             lastOnlineBotTeamCount = Math.Clamp(lastOnlineBotTeamCount, 0, OfflineMatch.MaxBotCount);
             lastOnlineBotTeamSizeIndex = Math.Clamp(lastOnlineBotTeamSizeIndex, 0, OfflineMatch.MaxTeamSize - OfflineMatch.MinOpponentTeamSize);
-            lastLanRelayServerModeIndex = Math.Clamp(lastLanRelayServerModeIndex, 0, 1);
             lastOnlineChatModeIndex = Math.Clamp(lastOnlineChatModeIndex, 0, 2);
             if (!Enum.IsDefined(botPathfindingThreads)) botPathfindingThreads = BotPathfindingThreads.Normal;
             if (!Enum.IsDefined(particles)) particles = ParticleSetting.Normal;

@@ -13,7 +13,6 @@ namespace Royale2D
 
         // True as soon as Start() is called, even while still waiting out the start delay before the world exists
         public bool started => startTimestamp != null;
-        public bool isRestarting;
         // Minimum real time from Start() to the world starting. Loading the world (map assets, skins, etc) counts toward it, since it's created early (see pendingWorldHost)
         // This is to prevent a quick jarring transition and make loading the match feel more like LTTP loading the game from main menu
         static double StartDelaySeconds => Debug.main != null ? 0 : 2;

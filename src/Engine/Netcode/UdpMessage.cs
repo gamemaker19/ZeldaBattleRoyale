@@ -22,5 +22,11 @@ namespace Royale2D
         public const byte ClientToServerMapMarker = 9;
         public const byte ServerToClientMapMarker = 10;
         public const byte ClientToServerHostCommand = 11;
+        public const byte ServerToClientJoinAccepted = 12;
+        public const byte ServerToClientRequestReply = 13;
+        public const byte ClientToServerStartMatch = 14;
+        public const byte ClientToServerChangeAlliance = 15;
+        public const byte ClientToServerChangeMatchSettings = 16;
+        public const byte ClientToServerSetSpawnItems = 17;
     }
 }

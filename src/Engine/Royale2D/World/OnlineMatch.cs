@@ -5,13 +5,11 @@ namespace Royale2D
 {
     public class OnlineMatch : Match
     {
-        // Identifies this process's Create/Join attempts to RelayServerMatch.AddPlayer so a retried request (e.g.
-        // from QuickJoinMenu, or a player re-clicking Join after a timeout) re-attaches to the player it already
-        // created server-side instead of adding a duplicate. See PlayerRequestData.joinToken.
-        // Also proves to the relay server that a request or connection really comes from this player, so it must never be sent to other clients
+        // Identifies this process's join attempts to RelayServerMatch.AddPlayer so a retried one (e.g. from QuickJoinMenu, or a player
+        // re-clicking Join after a timeout) re-attaches to the player it already created server-side instead of adding a duplicate.
+        // Also proves to the relay server that a connection really comes from this player, so it must never be sent to other clients
         public static readonly string JoinToken = Guid.NewGuid().ToString();
 
-        public RelayServerTcpClient matchTcpClient;   // This is the TCP connection to the relay server.
         public RelayServerUdpClient matchUdpClient;   // This is the UDP connection to the relay server
         public UdpInputSyncPeer? udpInputSyncPeer;
 
@@ -57,21 +55,34 @@ namespace Royale2D
         // The host waits for the relay server's start sync like everyone else, so it starts from the same players and settings
         public bool startRequested;
 
-        OnlineMatch(OnlineMatchLocalContext localContext, MatchSettings settings, RelayServerTcpClient matchTcpClient, int matchUdpPort, SyncedPlayerData mainPlayer, RelayServer? relayServer) :
-            base(settings, mainPlayer)
+        OnlineMatch(OnlineMatchLocalContext localContext, ServerToClientJoinAcceptedUM joinAccepted, RelayServerUdpClient matchUdpClient, RelayServer? relayServer) :
+            base(joinAccepted.settings, joinAccepted.playerData)
         {
+            this.localContext = localContext;
+            this.relayServer = relayServer;
+            this.matchUdpClient = matchUdpClient;
+            matchUdpClient.receiveCallback = OnReceiveUdpMessage;
+            matchUdpClient.disconnectCallback = OnDisconnectedFromRelayServer;
+
+            // Without the full list until the first match sync arrives, a joiner would briefly compute itself as host
+            if (joinAccepted.playerDatas.Count > 0)
+            {
+                players = joinAccepted.playerDatas;
+            }
+        }
+
+        static OnlineMatch Connect(OnlineMatchLocalContext localContext, RelayServer? relayServer)
+        {
+            PlayerRequestData playerRequestData = Options.main.getPlayerRequestData();
+            playerRequestData.joinToken = JoinToken;
+            var udpClient = new RelayServerUdpClient(localContext.relayServerIp, RelayServer.UdpPort, Options.main.GetConnectTimeoutSeconds(), Options.main.GetRequestTimeoutSeconds());
             try
             {
-                this.matchTcpClient = matchTcpClient;
-                this.localContext = localContext;
-                this.relayServer = relayServer;
-
-                matchUdpClient = new RelayServerUdpClient(localContext.relayServerIp, matchUdpPort, Options.main.GetUdpTimeoutSeconds(), OnReceiveUdpMessage, OnDisconnectedFromRelayServer);
-                matchUdpClient.Connect(mainPlayer.id, JoinToken);
+                return new OnlineMatch(localContext, udpClient.Connect(playerRequestData), udpClient, relayServer);
             }
             catch
             {
-                Disconnect("error", true);
+                udpClient.Disconnect("error");
                 throw;
             }
         }
@@ -86,105 +97,39 @@ namespace Royale2D
             matchSettings.networkMode = GetMatchNetworkMode(localContext.mode);
             AssetChecksums.Stamp(matchSettings);
             RelayServer? relayServer = existingRelayServer;
-            if (relayServer?.disconnected == true)
+            if (relayServer == null || relayServer.disconnected)
             {
-                relayServer = null;
+                relayServer = new RelayServer(matchSettings, JoinToken);
+            }
+            else
+            {
+                relayServer.RestartMatch(matchSettings, JoinToken);
             }
 
-            bool createdRelayServer = false;
-            RelayServerTcpClient? matchTcpClient = null;
             try
             {
-                if (relayServer == null && localContext.inProcRelayServer)
-                {
-                    relayServer = new RelayServer(true);
-                    createdRelayServer = true;
-                }
-
-                matchTcpClient = new RelayServerTcpClient(localContext.relayServerIp, Options.main.GetTcpTimeoutSeconds());
-                PlayerRequestData playerRequestData = Options.main.getPlayerRequestData();
-                playerRequestData.joinToken = JoinToken;
-                CreateMatchResponse matchResponse = matchTcpClient.SendTcpRequest<CreateMatchResponse>(new CreateMatchRequest(matchSettings, playerRequestData));
-
-                SyncedPlayerData mainPlayer = matchResponse.playerData;
-
-                OnlineMatch match = new OnlineMatch(localContext, matchResponse.settings, matchTcpClient, matchResponse.udpPort, mainPlayer, relayServer);
-                if (matchResponse.playerDatas.Count > 0)
-                {
-                    match.players = matchResponse.playerDatas;
-                }
-                return match;
+                return Connect(localContext, relayServer);
             }
             catch
             {
-                if (createdRelayServer)
-                {
-                    relayServer?.Disconnect("error");
-                }
-                matchTcpClient?.Disconnect("error");
+                relayServer.Disconnect("error");
                 throw;
             }
         }
 
-        public static OnlineMatch Join(int matchId, OnlineMatchLocalContext localContext)
+        public static OnlineMatch Join(OnlineMatchLocalContext localContext)
         {
-            RelayServerTcpClient? matchTcpClient = null;
-            try
-            {
-                matchTcpClient = new RelayServerTcpClient(localContext.relayServerIp, Options.main.GetTcpTimeoutSeconds());
-                PlayerRequestData playerRequestData = Options.main.getPlayerRequestData();
-                playerRequestData.joinToken = JoinToken;
-                JoinMatchResponse matchResponse = matchTcpClient.SendTcpRequest<JoinMatchResponse>(new JoinMatchRequest(matchId, playerRequestData));
+            OnlineMatch match = Connect(localContext, null);
 
-                SyncedPlayerData mainPlayer = matchResponse.playerData;
-                OnlineMatch match = new OnlineMatch(localContext, matchResponse.settings, matchTcpClient, matchResponse.udpPort, mainPlayer, null);
-
-                // Checked after connecting so disconnecting cleanly removes this player from the relay's match
-                string assetMismatchError = AssetChecksums.GetMismatchError(matchResponse.settings);
-                if (assetMismatchError != "")
-                {
-                    match.Disconnect(assetMismatchError, false);
-                    throw new AssetMismatchException(assetMismatchError);
-                }
-                match.lastCheckedSettings = matchResponse.settings;
-
-                // Without the full list until the first match sync arrives, the joiner would briefly compute itself as host
-                if (matchResponse.playerDatas.Count > 0)
-                {
-                    match.players = matchResponse.playerDatas;
-                }
-                return match;
-            }
-            catch
+            // Checked after connecting so disconnecting cleanly removes this player from the relay's match
+            string assetMismatchError = AssetChecksums.GetMismatchError(match.settings);
+            if (assetMismatchError != "")
             {
-                matchTcpClient?.Disconnect("error");
-                throw;
+                match.Disconnect(assetMismatchError, false);
+                throw new AssetMismatchException(assetMismatchError);
             }
-        }
-
-        public static OnlineMatch JoinFirstOpenMatch(OnlineMatchLocalContext localContext)
-        {
-            List<OpenMatchInfo> openMatches = GetOpenMatches(localContext.relayServerIp);
-            if (openMatches.Count == 0)
-            {
-                throw new Exception("No open matches found.");
-            }
-            return Join(openMatches[0].matchId, localContext);
-        }
-
-        // The relay server's matches that haven't started yet, sorted by id
-        public static List<OpenMatchInfo> GetOpenMatches(string relayServerIp)
-        {
-            RelayServerTcpClient? matchTcpClient = null;
-            try
-            {
-                matchTcpClient = new RelayServerTcpClient(relayServerIp, Options.main.GetTcpTimeoutSeconds());
-                return matchTcpClient.SendTcpRequest<GetOpenMatchesResponse>(new GetOpenMatchesRequest()).matches;
-            }
-            finally
-            {
-                matchTcpClient?.Disconnect("done");
-            }
+            match.lastCheckedSettings = match.settings;
+            return match;
         }
 
         static MatchNetworkMode GetMatchNetworkMode(CreateOrJoinMenuMode mode)
@@ -486,16 +431,6 @@ namespace Royale2D
             if (leftMatch) return;
             if (udpMessage is ServerToClientMatchSyncUM matchSyncUM)
             {
-                if (matchSyncUM.isRestarting && !isRestarting)
-                {
-                    Logger.Log("Match is restarting.");
-                    if (isClient)
-                    {
-                        shouldJoinRestartedMatch = true;
-                    }
-                }
-                isRestarting = matchSyncUM.isRestarting;
-
                 if (!started && !isHost && !TryAcceptAssetChecksums(matchSyncUM.settings))
                 {
                     return;
@@ -605,17 +540,6 @@ namespace Royale2D
             UdpHelper.Send(matchUdpClient.client, new ClientToServerHostCommandUM(targetPlayerId, command));
         }
 
-        public void SetRestarting()
-        {
-            if (!isHost)
-            {
-                throw new Exception("Only host can mark match as restarting");
-            }
-
-            matchTcpClient.SendTcpRequest<bool>(new SetMatchRestartingRequest(settings.matchId, mainPlayer.id, JoinToken));
-            isRestarting = true;
-        }
-
         const string RestartNotice = "Host created new match.";
 
         // Leaves this match for the restart on the main thread, and returns the blocking part (creating the restarted match) to run
@@ -627,7 +551,6 @@ namespace Royale2D
                 throw new Exception("Only host can restart match");
             }
 
-            SetRestarting();
             LeaveForRestart();
             OnlineMatchLocalContext restartLocalContext = localContext;
             RelayServer? restartRelayServer = relayServer;
@@ -660,10 +583,9 @@ namespace Royale2D
                     return;
                 }
 
-                int matchId = settings.matchId;
                 OnlineMatchLocalContext joinLocalContext = localContext;
                 restartJoinAttempts++;
-                restartJoinTask = Task.Run(() => Logger.WithoutReleaseLogs(() => Join(matchId, joinLocalContext)));
+                restartJoinTask = Task.Run(() => Logger.WithoutReleaseLogs(() => Join(joinLocalContext)));
                 return;
             }
 
@@ -739,6 +661,13 @@ namespace Royale2D
 
         void OnDisconnectedFromRelayServer(string reason)
         {
+            if (reason == MatchDisconnectMessages.RestartingMatchReason)
+            {
+                Logger.Log("Match is restarting.");
+                shouldJoinRestartedMatch = true;
+                return;
+            }
+
             kickedByHost = reason == MatchDisconnectMessages.KickedReason;
             Leave(MatchDisconnectMessages.GetMatchDisconnectAlert(reason, isClient), true);
         }
@@ -771,7 +700,6 @@ namespace Royale2D
         {
             // Debug only, since failures that lead here are already logged where they happen
             Logger.Log("Disconnecting. Reason: " + reason);
-            matchTcpClient?.Disconnect(reason);
             matchUdpClient?.Disconnect(reason);
             udpInputSyncPeer?.Disconnect(reason, this);
 

@@ -27,7 +27,7 @@ namespace Royale2D
             buffer.ResetWrittenCount();
             Serializer.Serialize(buffer, obj);
             byte[] bytes = buffer.WrittenSpan.ToArray();
-            // Rare big messages (i.e. TCP requests with match settings) shouldn't pin a big buffer to the thread
+            // Rare big messages (i.e. match settings) shouldn't pin a big buffer to the thread
             if (buffer.Capacity > MaxKeptSerializeBufferBytes) serializeBuffer = null;
             return bytes;
         }

@@ -92,6 +92,30 @@ namespace Royale2D
             {
                 return NetcodeSerialization.Deserialize<ClientToServerHostCommandUM>(bytes);
             }
+            else if (udpMessageId == UdpMessageId.ServerToClientJoinAccepted)
+            {
+                return NetcodeSerialization.Deserialize<ServerToClientJoinAcceptedUM>(bytes);
+            }
+            else if (udpMessageId == UdpMessageId.ServerToClientRequestReply)
+            {
+                return NetcodeSerialization.Deserialize<ServerToClientRequestReplyUM>(bytes);
+            }
+            else if (udpMessageId == UdpMessageId.ClientToServerStartMatch)
+            {
+                return NetcodeSerialization.Deserialize<ClientToServerStartMatchUM>(bytes);
+            }
+            else if (udpMessageId == UdpMessageId.ClientToServerChangeAlliance)
+            {
+                return NetcodeSerialization.Deserialize<ClientToServerChangeAllianceUM>(bytes);
+            }
+            else if (udpMessageId == UdpMessageId.ClientToServerChangeMatchSettings)
+            {
+                return NetcodeSerialization.Deserialize<ClientToServerChangeMatchSettingsUM>(bytes);
+            }
+            else if (udpMessageId == UdpMessageId.ClientToServerSetSpawnItems)
+            {
+                return NetcodeSerialization.Deserialize<ClientToServerSetSpawnItemsUM>(bytes);
+            }
 
             throw new Exception("Udp message id not found");
         }
@@ -209,14 +233,16 @@ namespace Royale2D
 
         static void ValidateUdpMessageSize(IUdpMessage udpMessage, int packetByteSize)
         {
-            // Match sync is expected to be large in big lobbies, and is sent too often to log every time
-            if (udpMessage is not ServerToClientMatchSyncUM && packetByteSize > NetcodeConfig.UdpPacketWarningBytes)
+            // These carry the match settings and every player, so they're expected to be large. They're reliable, so Lidgren can fragment them
+            if (udpMessage is ServerToClientMatchSyncUM or ServerToClientJoinAcceptedUM or ClientToServerChangeMatchSettingsUM) return;
+
+            if (packetByteSize > NetcodeConfig.UdpPacketWarningBytes)
             {
                 Logger.Log($"Warning: UDP message {udpMessage.GetType().Name} is {packetByteSize} bytes, over warning threshold {NetcodeConfig.UdpPacketWarningBytes} bytes.");
             }
 
 #if DEBUG
-            if (udpMessage is not (PeerToPeerInputUM or ServerToClientMatchSyncUM) && packetByteSize > NetcodeConfig.MaxUdpPacketBytes)
+            if (udpMessage is not PeerToPeerInputUM && packetByteSize > NetcodeConfig.MaxUdpPacketBytes)
             {
                 throw new Exception($"UDP message {udpMessage.GetType().Name} is {packetByteSize} bytes, over MTU {NetcodeConfig.MaxUdpPacketBytes} bytes.");
             }

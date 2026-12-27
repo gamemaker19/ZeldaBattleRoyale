@@ -10,22 +10,25 @@ namespace Royale2D
 
         public string relayServerIp;
         public int relayServerUdpPort;
-        public int sendFlushFrames;
-        public Action<IUdpMessage> receiveCallback;
-        public Action<string> disconnectCallback;
+        public Action<IUdpMessage> receiveCallback = _ => { };
+        public Action<string> disconnectCallback = _ => { };
         Stopwatch heartbeatStopwatch;
-        readonly List<IUdpMessage> messagesReceivedWhileConnecting = new();
+        int lastRequestId;
 
-        // How long Connect waits for the UDP handshake before giving up
+        // Read while blocking on a reply, and kept for UpdateReceive, since dropping them would lose reliable messages
+        readonly List<IUdpMessage> deferredMessages = new();
+        string? deferredDisconnectReason;
+
+        // How long Connect waits to be let into the match before giving up
         readonly float connectTimeoutSeconds;
+        readonly float requestTimeoutSeconds;
 
-        public RelayServerUdpClient(string relayServerIp, int relayServerUdpPort, float connectTimeoutSeconds, Action<IUdpMessage> receiveCallback, Action<string> disconnectCallback)
+        public RelayServerUdpClient(string relayServerIp, int relayServerUdpPort, float connectTimeoutSeconds, float requestTimeoutSeconds)
         {
             this.relayServerIp = relayServerIp;
             this.relayServerUdpPort = relayServerUdpPort;
             this.connectTimeoutSeconds = connectTimeoutSeconds;
-            this.receiveCallback = receiveCallback;
-            this.disconnectCallback = disconnectCallback;
+            this.requestTimeoutSeconds = requestTimeoutSeconds;
 
             NetPeerConfiguration config = new NetPeerConfiguration(Versions.BackCompatId);
             config.MaximumConnections = NetcodeConfig.MaxConnections;
@@ -47,45 +50,72 @@ namespace Royale2D
             heartbeatStopwatch = new Stopwatch();
         }
 
-        public void Connect(int playerId, string joinToken)
+        // Connects and joins the match in one step. Blocks, and throws if it couldn't join
+        public ServerToClientJoinAcceptedUM Connect(PlayerRequestData playerRequestData)
         {
-            NetOutgoingMessage hailMessage = client.CreateMessage(playerId.ToString() + NetcodeConfig.HailSeparator + joinToken);
-            client.Connect(relayServerIp, relayServerUdpPort, hailMessage);
-
-            string? rejectReason = null;
-            long timeoutMilliseconds = (long)(connectTimeoutSeconds * 1000);
-            Stopwatch connectStopwatch = Stopwatch.StartNew();
-            while (connectStopwatch.ElapsedMilliseconds < timeoutMilliseconds && client.ConnectionStatus != NetConnectionStatus.Connected)
+            NetOutgoingMessage hailMessage = client.CreateMessage(NetcodeSerialization.SerializeBase64(playerRequestData));
+            try
             {
-                // Reading is needed to finish the handshake. Data that arrives right as it connects is kept for UpdateReceive, since
-                // dropping it would lose reliable messages
+                client.Connect(relayServerIp, relayServerUdpPort, hailMessage);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(RelayErrorMessages.ForAddressFailure(ex, relayServerIp), ex);
+            }
+
+            ServerToClientJoinAcceptedUM? joinAccepted = WaitForMessage<ServerToClientJoinAcceptedUM>(_ => true, connectTimeoutSeconds, out bool connected);
+            return joinAccepted ?? throw new Exception(RelayErrorMessages.ForConnectFailure(deferredDisconnectReason, connected, relayServerIp, relayServerUdpPort));
+        }
+
+        // Blocks until the relay server answers, which freezes the game for that long, so it's only for menus. Throws if the request was refused
+        // or not answered. It could still have gone through in the latter case
+        public void SendRequest<T>(T request) where T : IRequestUM
+        {
+            if (client.ConnectionStatus != NetConnectionStatus.Connected) throw new Exception("Not connected to the server.");
+
+            int requestId = ++lastRequestId;
+            request.requestId = requestId;
+            UdpHelper.Send(client, request);
+            client.FlushSendQueue();
+
+            ServerToClientRequestReplyUM? reply = WaitForMessage<ServerToClientRequestReplyUM>(r => r.requestId == requestId, requestTimeoutSeconds, out _);
+            if (reply == null)
+            {
+                throw new Exception(deferredDisconnectReason != null ? "Lost connection to the server." : "The server took too long to respond.");
+            }
+            if (!string.IsNullOrEmpty(reply.errorMessage)) throw new Exception(reply.errorMessage);
+        }
+
+        // Returns null if it timed out or the connection closed first
+        T? WaitForMessage<T>(Predicate<T> isWanted, float timeoutSeconds, out bool connected) where T : class, IUdpMessage
+        {
+            connected = false;
+            Stopwatch stopwatch = Stopwatch.StartNew();
+            while (deferredDisconnectReason == null && stopwatch.Elapsed.TotalSeconds < timeoutSeconds)
+            {
+                T? wanted = null;
                 NetIncomingMessage? im;
-                while ((im = client.ReadMessage()) != null)
+                while (wanted == null && (im = client.ReadMessage()) != null)
                 {
                     if (im.MessageType == NetIncomingMessageType.Data)
                     {
                         IUdpMessage? udpMessage = UdpHelper.TryGet(im);
-                        if (udpMessage != null) messagesReceivedWhileConnecting.Add(udpMessage);
+                        if (udpMessage is T message && isWanted(message)) wanted = message;
+                        else if (udpMessage != null) deferredMessages.Add(udpMessage);
                     }
-                    else if (im.MessageType == NetIncomingMessageType.StatusChanged && (NetConnectionStatus)im.ReadByte() == NetConnectionStatus.Disconnected)
+                    else if (im.MessageType == NetIncomingMessageType.StatusChanged)
                     {
-                        rejectReason = im.ReadString();
+                        NetConnectionStatus status = (NetConnectionStatus)im.ReadByte();
+                        if (status == NetConnectionStatus.Connected) connected = true;
+                        else if (status == NetConnectionStatus.Disconnected) deferredDisconnectReason = im.ReadString();
                     }
                     client.Recycle(im);
                 }
 
-                if (rejectReason != null)
-                {
-                    break;
-                }
-
-                Thread.Sleep(100);
+                if (wanted != null) return wanted;
+                Thread.Sleep(1);
             }
-
-            if (client.ConnectionStatus != NetConnectionStatus.Connected)
-            {
-                throw new Exception(RelayErrorMessages.ForUdpConnectFailure(rejectReason, relayServerIp, relayServerUdpPort));
-            }
+            return null;
         }
 
         public void UpdateSend()
@@ -96,13 +126,21 @@ namespace Royale2D
         public void UpdateReceive()
         {
             heartbeatStopwatch.Start(); // Start here instead of constructor to avoid building up a potentially huge value at first and tripping up IsLagging()
-            if (messagesReceivedWhileConnecting.Count > 0)
+            if (deferredMessages.Count > 0)
             {
-                foreach (IUdpMessage udpMessage in messagesReceivedWhileConnecting)
+                foreach (IUdpMessage udpMessage in deferredMessages)
                 {
                     receiveCallback.Invoke(udpMessage);
                 }
-                messagesReceivedWhileConnecting.Clear();
+                deferredMessages.Clear();
+            }
+
+            if (deferredDisconnectReason != null)
+            {
+                string reason = deferredDisconnectReason;
+                deferredDisconnectReason = null;
+                OnDisconnected(reason);
+                return;
             }
 
             NetIncomingMessage? im;
@@ -119,12 +157,7 @@ namespace Royale2D
                         NetConnectionStatus status = (NetConnectionStatus)im.ReadByte();
                         if (status == NetConnectionStatus.Disconnected)
                         {
-                            string reason = im.ReadString();
-                            if (!MatchDisconnectMessages.IsIntentionalDisconnect(reason))
-                            {
-                                Logger.LogRelease("Disconnected from relay server. Reason: " + reason);
-                            }
-                            disconnectCallback.Invoke(reason);
+                            OnDisconnected(im.ReadString());
                         }
                         break;
                     default:
@@ -133,6 +166,15 @@ namespace Royale2D
                 heartbeatStopwatch.Restart();
                 client.Recycle(im);
             }
+        }
+
+        void OnDisconnected(string reason)
+        {
+            if (!MatchDisconnectMessages.IsIntentionalDisconnect(reason))
+            {
+                Logger.LogRelease("Disconnected from relay server. Reason: " + reason);
+            }
+            disconnectCallback.Invoke(reason);
         }
 
         public void Disconnect(string reason)

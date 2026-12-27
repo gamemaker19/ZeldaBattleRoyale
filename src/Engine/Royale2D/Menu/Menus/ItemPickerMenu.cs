@@ -231,7 +231,7 @@ namespace Royale2D
             if (!CheckHasChoiceItem()) return;
             try
             {
-                match.matchTcpClient.SendTcpRequest<bool>(new SetPlayerSpawnItemsRequest(match.settings.matchId, match.mainPlayer.id, GetSpawnItems(), OnlineMatch.JoinToken));
+                match.matchUdpClient.SendRequest(new ClientToServerSetSpawnItemsUM(GetSpawnItems()));
                 SaveAsLastPlayerChoiceItems();
                 ChangeMenu(new SpawnItemsWaitingMenu(match));
             }
