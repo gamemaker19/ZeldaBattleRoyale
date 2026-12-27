@@ -14,7 +14,7 @@ namespace Royale2D
 #else
             bool consoleLogs = args.Contains(ConsoleLogsArg);
 #endif
-            Logger.programVersion = $"{Versions.AppId} master server";
+            Logger.programVersion = $"{Versions.AppId} master server v{Versions.MasterServerVersion}";
             Logger.maskIpAddresses = false;
             Logger.releaseLogsToConsole = consoleLogs;
             Logger.logFolderOverride = Logger.GetAppLogFolder();
@@ -29,7 +29,7 @@ namespace Royale2D
             AppDomain.CurrentDomain.ProcessExit += (_, _) => Logger.SaveLogFile();
 
             var masterServer = new MasterServer();
-            string runningMessage = $"Running {Versions.AppId} master server on UDP port {MasterServerProtocol.UdpPort}. Press Ctrl+C to stop.";
+            string runningMessage = $"Running {Versions.AppId} master server v{Versions.MasterServerVersion} on UDP port {MasterServerProtocol.UdpPort}. Press Ctrl+C to stop.";
             Logger.LogRelease(runningMessage);
             if (!consoleLogs) Console.WriteLine(runningMessage);
 

@@ -8,9 +8,25 @@ Game state must be deterministic per the same set of player inputs, which puts s
 
 ## Relay Server and P2P
 
-A separate entity called the Relay Server is responsible for doing its namesake (relaying input and other packets across clients) as well as acting as a centralized server for hosting matches. The relay server can be a standalone exe running on a separate machine, or it can run embedded in the hoster's game client for convenience (useful when hosting in a LAN/VPN).
+A separate entity called the Relay Server is responsible for doing its namesake (relaying input and other packets across clients) as well as acting as a centralized server for hosting matches. It runs embedded in the hoster's game client, on its own thread, and all of its traffic goes over one UDP port.
 
-Note that clients can and will try to connect directly to each other (P2P) in online matches to send/receive inputs, instead of going through the relay, which can greatly reduce input lag, as it doesn't have to make a trip to the relay, then to the outbound client. It can just go straight to the outbound client, cutting input lag by half or more. So why is there still a relay server? Because P2P is unreliable - it relies on IPv6 and/or Nat Punchthrough, both of which won't always work, so the relay is a fallback. However if playing on a VPN, it should generally always work, so this is more for matches on self-hosted, dedicated internet servers. The consolidated match hosting also greatly simplifies things and makes a dedicated online server more feasible, should you desire that.
+Note that clients can and will try to connect directly to each other (P2P) in online matches to send/receive inputs, instead of going through the relay, which can greatly reduce input lag, as it doesn't have to make a trip to the relay, then to the outbound client. It can just go straight to the outbound client, cutting input lag by half or more. So why is there still a relay server? Because P2P is unreliable - it relies on IPv6 and/or Nat Punchthrough, both of which won't always work, so the relay is a fallback. However if playing on a VPN, it should generally always work, so this is more for internet matches. The consolidated match hosting also greatly simplifies things. Direct connections don't help between the host and anyone else, since the relay is already on the host's machine.
+
+## Master Server
+
+Internet matches run on the host's machine like LAN ones, usually behind a router that drops packets from anyone the host hasn't sent to. The master server (`src/Engine/MasterServer`) lists the matches and gets joiners through that router. No match traffic goes through it. Its messages are in `MasterServerProtocol.cs`:
+
+1. The host sends `MasterRegister` from the match's own socket for as long as the match runs. This keeps the match listed, tells the master the match's public address, and keeps the router's mapping for it open. The match is only listed once the host echoes a key sent to that address, so no one can list a match at someone else's.
+2. A joiner sends `MasterJoinRequest` from the socket it will connect with. The master introduces the two with Lidgren's `NetPeer.Introduce`, and also sends a `MasterJoinReply`, since Lidgren only ever reports success. Lidgren then makes both sides send packets to each other ("punch"), which makes their routers let the other in. The joiner repeats this step until a punch gets through.
+3. Lidgren gives the joiner the address that got through (`NatIntroductionSuccess`), with the token from its request to prove it's from this introduction. The joiner connects to that with the normal netcode.
+
+The socket for direct P2P connections is introduced to the host in the same way, but already knows the host's address, so it only needs the host's punches and ignores its own side of the introduction. The relay sees its public address, and gives it to the other players so they can punch through to each other. After a restart, players rejoin from a new socket, so they go through the master again.
+
+Everything is sent unconnected, which skips Lidgren's app identifier check, so one master server can serve every game version. Matches are filtered by `BackCompatId` instead. Any message can get lost, so senders repeat them. A list reply is never bigger than its request, so the master can't be used to flood someone with a forged address.
+
+Hole punching fails when a router uses a different public port for each destination (symmetric NAT, common on mobile networks) and the other side's router is strict too. There's no fallback for joining the host. Two players behind the same public IP are introduced by both their local and public addresses. If they aren't on the same local network (CGNAT), only the public ones can work, and only if the provider's router supports hairpinning.
+
+Lidgren handles introductions by itself and can't check that they're from the master server. Anyone who knows a host's address can therefore make it send a few small packets to addresses of their choice while it hosts an internet match.
 
 ## Message Delivery
 

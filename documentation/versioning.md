@@ -6,8 +6,10 @@ Every version number in the project, what it protects, and when to bump it. Chec
 
 | If you changed... | Bump | Example | Where |
 |---|---|---|---|
-| Anything that can change how a match plays out: gameplay logic, the World update loop, bot logic, RNG draws, how map or sprite data is interpreted | Engine **and** relay server BREAK (resets PATCH) | `12.3` -> `13.0` | `src/Shared/Versions.cs` |
-| What goes over the network or into a replay file: input sync packets, `MatchSettings`, `ReplayData`, relay server protocol | Engine **and** relay server BREAK (resets PATCH) | `12.3` -> `13.0` | `src/Shared/Versions.cs` |
+| Anything that can change how a match plays out: gameplay logic, the World update loop, bot logic, RNG draws, how map or sprite data is interpreted | Engine BREAK (resets PATCH) | `12.3` -> `13.0` | `src/Shared/Versions.cs` |
+| What goes over the network or into a replay file: input sync packets, `MatchSettings`, `ReplayData`, relay server protocol | Engine BREAK (resets PATCH) | `12.3` -> `13.0` | `src/Shared/Versions.cs` |
+| Messages between the game and the master server (`MasterServerProtocol.cs`), in a way that older games can't use the new master server | `MasterServerVersion` BREAK (resets PATCH), and `MasterServerProtocol.UdpPort` so both can run side by side | `1.2` -> `2.0` | `src/Shared/Versions.cs` |
+| Anything else in the master server | `MasterServerVersion` PATCH | `1.0` -> `1.1` | `src/Shared/Versions.cs` |
 | Anything else in the game (menus, rendering, audio, HUD, options, UI text, performance with identical results) | Engine PATCH | `13.0` -> `13.1` | `src/Shared/Versions.cs` |
 | Something in the map or sprite editor that makes existing workspaces or exports need work to keep using, i.e. a workspace format change or an export format change that needs everything re-exported | `EditorVersion` MAJOR (resets MINOR) | `1.2` -> `2.0` | `src/Shared/Versions.cs` |
 | Anything else in the map or sprite editor: tools, scripts, export options, validations, fixes | `EditorVersion` MINOR | `1.1` -> `1.2` | `src/Shared/Versions.cs` |
@@ -15,22 +17,20 @@ Every version number in the project, what it protects, and when to bump it. Chec
 | The encoded export format | `FormatVersion` | `1` -> `2` | `src/Shared/ExportedFile.cs` |
 | Only official map or sprite data (re-exported workspaces) | Nothing, the asset checksums catch it | | |
 
-A release only needs the biggest bump that applies: a release with both a gameplay change and a menu fix goes `12.3` -> `13.0`, not `12.4`. The relay server only gets a PATCH bump for its own fixes, i.e. engine `13.1` with relay server `13.0` is fine.
+A release only needs the biggest bump that applies: a release with both a gameplay change and a menu fix goes `12.3` -> `13.0`, not `12.4`.
 
 When unsure whether a change affects netcode or replays, bump BREAK. A needless bump only costs compatibility with the previous release. A missing one lets mismatched clients join a match and desync partway through, or lets replays load and play back wrong.
 
-## Engine and relay server
+## Engine
 
-`EngineVersion` and `RelayServerVersion` are `BREAK.PATCH` and must always share BREAK. The build script refuses to build otherwise, so bump them together.
+`EngineVersion` is `BREAK.PATCH`. BREAK plus `AppId` makes `Versions.BackCompatId` (i.e. `ZBR_0`). It's the only thing that decides compatibility:
 
-The shared BREAK plus `AppId` makes `Versions.BackCompatId` (i.e. `ZBR_0`). It's the only thing that decides compatibility:
-
-- **Online play:** clients and relay servers use it as the connection's app identifier, so builds with a different one can't connect to each other at all.
+- **Online play:** players and hosts use it as the connection's app identifier, so builds with a different one can't connect to each other at all.
 - **Replays:** a replay stores the `BackCompatId` it was recorded with and won't load in a build with a different one.
 
-So any BREAK bump makes the new release incompatible with every older one, and **relay servers have to be redeployed** with the new version too, or new clients can't use them. A PATCH bump changes nothing about compatibility: the top right of the game's menus (outside a match) and the relay's startup log are the only places it shows.
+So any BREAK bump makes the new release incompatible with every older one. Master servers don't need updating for it, since they only use it to show players the matches they can join. A PATCH bump changes nothing about compatibility: the top right of the game's menus (outside a match) is the only place it shows.
 
-The website shows each version next to its download links: `EngineVersion` on the home page, `RelayServerVersion` on the Netplay page and `EditorVersion` on the Modding page. The release scripts update these (see [Releases](#releases)).
+The website shows each version next to its download links: `EngineVersion` on the home page, `MasterServerVersion` on the Hosting a Master Server page and `EditorVersion` on the Modding page. The release scripts update these (see [Releases](#releases)).
 
 ### What counts as affecting netcode or replays
 
@@ -60,7 +60,7 @@ A fork that does want a big update number can put one in front, `MAJOR.BREAK.PAT
 
 ## Releases
 
-The game, relay server and editors are each released on GitHub when their own version changes. See the [release process readme](../release_process/readme.md).
+The game, master server and editors are each released on GitHub when their own version changes. See the [release process readme](../release_process/readme.md).
 
 ## AppId
 

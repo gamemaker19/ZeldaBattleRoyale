@@ -10,7 +10,7 @@ As mentioned, this project has two main components: the editors, and the game en
 
 For general conventions that apply to all projects, see the doc [here](documentation/general_conventions.md)
 
-For every version number (engine, relay server, editors, skin conversion, export format) and when to bump it, see [Versioning](documentation/versioning.md)
+For every version number (engine, master server, editors, skin conversion, export format) and when to bump it, see [Versioning](documentation/versioning.md)
 
 For releasing a new version on GitHub, see [Release process](release_process/readme.md)
 
@@ -72,7 +72,7 @@ The projects target .NET 10 and are developed on Windows. To set up:
 1. **Install Visual Studio 2026.** The free Community edition is enough: download it from https://visualstudio.microsoft.com/downloads/. Visual Studio 2022 won't work, since it can't build .NET 10 projects.
 2. **Pick the ".NET desktop development" workload** when the installer asks which workloads to install. It includes everything the repo needs: the C# compiler, the .NET 10 SDK, WPF (editors) and Windows Forms (engine). No other workloads or individual components are needed. If Visual Studio is already installed, add the workload with Tools > Get Tools and Features.
 3. **Clone the repo** and open a solution:
-   - `src/Engine/Royale2D.sln`: the game, relay server and engine tests
+   - `src/Engine/Royale2D.sln`: the game, master server and engine tests
    - `src/Editor/Editor.sln`: the sprite and map editors
    - `src/AudioFileAdjuster/AudioFileAdjuster.sln`: audio volume, loop point and music export tool
    - `src/ExportDecoder/ExportDecoder.sln`: decodes encoded exports

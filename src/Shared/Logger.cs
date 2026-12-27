@@ -40,7 +40,7 @@ public static class Logger
         }
     }
 
-    // Windows game builds have no console, but on Mac/Linux the game is usually launched from a terminal. Console apps like the relay server set this
+    // Windows game builds have no console, but on Mac/Linux the game is usually launched from a terminal. Console apps like the master server set this
     public static bool releaseLogsToConsole = !OperatingSystem.IsWindows();
 
     public static void LogRelease(string message)
@@ -62,7 +62,7 @@ public static class Logger
     // Program name and version, set at startup. Written at the top of each log file along with the OS
     public static string programVersion = "";
 
-    // Players share their logs publicly in bug reports, and they'd have other players' addresses too. The standalone relay server
+    // Players share their logs publicly in bug reports, and they'd have other players' addresses too. The master server
     // turns this off, since its operator may need them to deal with abuse
     public static bool maskIpAddresses = true;
 
@@ -108,7 +108,7 @@ public static class Logger
         return homeFolderRegex?.Replace(text, _ => homeFolderAlias) ?? text;
     }
 
-    // Null uses the save folder's logs folder. Programs without a save folder (relay server, editors) set this at startup
+    // Null uses the save folder's logs folder. Programs without a save folder (master server, editors) set this at startup
     public static FolderPath? logFolderOverride;
 
     // The log folder next to the executable. Doesn't touch PathConstants, whose setup can create the game's folder in Documents on Mac
@@ -178,7 +178,7 @@ public static class Logger
     // Only reached if writes keep failing, since flushed text leaves memory. Past the max, the oldest half is dropped
     const int MaxBufferChars = 2_000_000;
     // Past this, the session goes on in a new file, keeping only its latest few. Guards against a runaway log call filling the disk, while
-    // a long running relay server still logs whatever happened last
+    // a long running master server still logs whatever happened last
     const int MaxFileChars = 5_000_000;
     const int MaxSessionFiles = 3;
     const int MaxSessionFileNameAttempts = 1000;

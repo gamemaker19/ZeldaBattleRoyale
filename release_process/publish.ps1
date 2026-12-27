@@ -13,7 +13,7 @@ $publish
 . "$PSScriptRoot\release_common.ps1"
 
 # What the release changes in the repo, which has to be committed before tagging
-$releaseRepoFiles = @('src/Shared/Versions.cs', 'docs/index.html', 'docs/netplay.html', 'docs/modding_and_tools.html', 'docs/release_history.html')
+$releaseRepoFiles = @('src/Shared/Versions.cs', 'docs/index.html', 'docs/internet_server.html', 'docs/modding_and_tools.html', 'docs/release_history.html')
 
 function Invoke-Checked([string]$failMessage, [scriptblock]$command) {
     $output = & $command
@@ -60,7 +60,7 @@ function Get-RunFolderReleases {
     if ($runFolder -notmatch '^([A-Za-z]:\\|\\\\)' -or -not (Test-Path -LiteralPath $runFolder -PathType Container)) {
         throw "Pass the full path of a run folder made by release.ps1 with -runFolder, got: '$runFolder'"
     }
-    $versionConsts = [ordered]@{ relay = 'RelayServerVersion'; editors = 'EditorVersion'; game = 'EngineVersion' }
+    $versionConsts = [ordered]@{ master = 'MasterServerVersion'; editors = 'EditorVersion'; game = 'EngineVersion' }
     $releases = @()
     foreach ($name in $versionConsts.Keys) {
         $folder = Join-Path $runFolder $name
@@ -83,7 +83,7 @@ function Get-RunFolderReleases {
         }
         $releases += $release
     }
-    if ($releases.Count -eq 0) { throw "$runFolder has no relay, editors or game folder" }
+    if ($releases.Count -eq 0) { throw "$runFolder has no master, editors or game folder" }
     return $releases
 }
 

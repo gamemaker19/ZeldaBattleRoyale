@@ -1,6 +1,5 @@
-# Builds GitHub releases of any of the game, relay server and editors into one new folder on the desktop (or -outputPath), with a
-# README.txt on finishing each. The game and relay server can each bump the last number on their own, but bumping the first number
-# needs both, with the same version. It first checks the tips and sounds (game only) and runs the unit tests of what it releases, and
+# Builds GitHub releases of any of the game, master server and editors into one new folder on the desktop (or -outputPath), with a
+# README.txt on finishing each. Each has its own version. It first checks the tips and sounds (game only) and runs the unit tests of what it releases, and
 # stops if any fail. The builds are scanned with Microsoft Defender at the end. -dryRun does everything but build, writing empty
 # placeholders for the zips, for quick checks of the process. See readme.md
 param(
@@ -8,7 +7,7 @@ param(
 $game = '',
 
 [string]
-$relay = '',
+$master = '',
 
 [string]
 $editors = '',
@@ -23,15 +22,16 @@ $dryRun
 . "$PSScriptRoot\release_common.ps1"
 
 Invoke-Release "Release" $(If ($dryRun) {"Dry run done."} Else {"Release built."}) {
-    if (-not ($game -or $relay -or $editors)) {
-        throw "Pass at least one of -game, -relay and -editors with its version, i.e. -game 0.2"
+    if (-not ($game -or $master -or $editors)) {
+        throw "Pass at least one of -game, -master and -editors with its version, i.e. -game 0.2"
     }
-    Assert-GameAndRelayVersions $game $relay
+    if ($game) { Assert-GameRelease $game }
+    if ($master) { Assert-MasterRelease $master }
     if ($editors) { Assert-EditorRelease $editors }
     $runFolder = Get-RunFolderPath (Get-ReleaseBasePath $outputPath) $dryRun
 
     $components = New-Object System.Collections.Generic.List[hashtable]
-    if ($relay) { $components.Add(@{ name = 'relay'; version = $relay }) }
+    if ($master) { $components.Add(@{ name = 'master'; version = $master }) }
     if ($game) { $components.Add(@{ name = 'game'; version = $game }) }
     if ($editors) { $components.Add(@{ name = 'editors'; version = $editors }) }
     foreach ($component in $components) { $component.folder = Join-Path $runFolder $component.name }
@@ -44,11 +44,11 @@ Invoke-Release "Release" $(If ($dryRun) {"Dry run done."} Else {"Release built."
     # Skipped by dry runs, which are for quick checks of the process
     if (-not $dryRun) {
         $testProjects = @()
-        if ($game -or $relay) { $testProjects += 'src\Engine\Tests\Tests.csproj' }
+        if ($game -or $master) { $testProjects += 'src\Engine\Tests\Tests.csproj' }
         if ($editors) { $testProjects += @('src\Editor\MapEditorTests\MapEditorTests.csproj', 'src\Editor\SpriteEditorTests\SpriteEditorTests.csproj') }
         Invoke-ReleaseTests $testProjects
     }
-    if ($relay) { Update-RelayRepoFiles $relay }
+    if ($master) { Update-MasterRepoFiles $master }
     if ($game) { Update-GameRepoFiles $game }
     if ($editors) { Update-EditorRepoFiles $editors }
     if ($game -and -not $dryRun) { Export-MapsAndSprites }
@@ -56,9 +56,9 @@ Invoke-Release "Release" $(If ($dryRun) {"Dry run done."} Else {"Release built."
 
     foreach ($component in $components) {
         switch ($component.name) {
-            'relay' {
-                if ($dryRun) { New-PlaceholderFiles $component.folder @((Get-RelayZipNames $relay).Values) }
-                else { Build-RelayRelease $component.folder $relay }
+            'master' {
+                if ($dryRun) { New-PlaceholderFiles $component.folder @((Get-MasterZipNames $master).Values) }
+                else { Build-MasterRelease $component.folder $master }
             }
             'game' {
                 if ($dryRun) { New-PlaceholderFiles $component.folder @((Get-GameBuildZipNames $game)) }
