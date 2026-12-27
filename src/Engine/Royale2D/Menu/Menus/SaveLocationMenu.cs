@@ -22,6 +22,7 @@ namespace Royale2D
         void Choose(bool useDocuments)
         {
             PathConstants.ChooseGameOutputFolder(useDocuments);
+            InternetServersMenu.CreateDefaultServersFileIfMissing();
             Assets.CreateCustomAssetsFolderIfMissing();
             Logger.SaveLogFile();
             ChangeMenu(nextMenu);

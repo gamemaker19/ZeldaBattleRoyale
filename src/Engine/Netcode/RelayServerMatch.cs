@@ -29,6 +29,7 @@ namespace Royale2D
         public int nonDisconnectedPlayerCount => players.Count(p => !p.data.disconnected);
         public byte? currentHostPlayerId => GetCurrentHostPlayerId();
         public bool isFull => players.Count >= MaxPlayerCount;
+        public bool canJoin => hostJoined && !lobbyClosed && !isFull;
 
         // If and when we get a separate relay server project, measure its CPU usage from this value. Benchmark with the async approach.
         const int sleepTimeMs = 1;
@@ -224,11 +225,16 @@ namespace Royale2D
                             }
                         }
                         break;
+                    case NetIncomingMessageType.UnconnectedData:
+                        relayServer.registration?.OnUnconnectedMessage(im, this);
+                        break;
                     default:
                         break;
                 }
                 server.Recycle(im);
             }
+
+            relayServer.registration?.Update(this);
 
             if (!HasConnectedPlayer())
             {
@@ -1211,6 +1217,7 @@ namespace Royale2D
             if (Interlocked.Exchange(ref disconnectedFlag, 1) == 0)
             {
                 Log("Shutting down match: " + message);
+                relayServer.registration?.Unregister(server);
                 server.Shutdown(message);
             }
         }
@@ -1229,7 +1236,7 @@ namespace Royale2D
             return true;
         }
 
-        void Log(string message, bool logInRelease = false)
+        public void Log(string message, bool logInRelease = false)
         {
             relayServer.Log(message, logInRelease);
         }

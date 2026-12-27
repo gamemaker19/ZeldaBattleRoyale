@@ -79,6 +79,8 @@ namespace Royale2D
         readonly byte mainPlayerId;
         NetConnection? natPunchthruRegistrationConnection;
         bool natPunchthruRegistrationAttempted;
+        // Gets the registration connection through the host's router. Null when the host is reachable without it
+        HostIntroducer? registrationIntroducer;
         bool ipv6Enabled;
         bool isInternetMatch;
         readonly List<DirectP2PEndpoint> endpointsBuffer = new List<DirectP2PEndpoint>();
@@ -140,6 +142,11 @@ namespace Royale2D
 
         public void UpdateConnections(OnlineMatch match)
         {
+            if (registrationIntroducer != null && natPunchthruRegistrationConnection != null && natPunchthruRegistrationConnection.Status != NetConnectionStatus.Connected)
+            {
+                registrationIntroducer.Update(peer);
+            }
+
             double now = NetTime.Now;
             SyncedPlayerData mainPlayer = match.mainPlayer;
             foreach (SyncedPlayerData otherPlayer in match.players)
@@ -488,6 +495,7 @@ namespace Royale2D
             }
 
             natPunchthruRegistrationAttempted = true;
+            registrationIntroducer = match.matchUdpClient.CreateIntroducerForOtherSocket();
             string configuredRelayServerIp = match.matchUdpClient.relayServerIp;
             string relayServerIp = GetIpv4RelayServerIp(configuredRelayServerIp);
             string endpoint = relayServerIp + ":" + match.matchUdpClient.relayServerUdpPort;

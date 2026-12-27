@@ -890,7 +890,10 @@ namespace Royale2D
 
             try
             {
+                bool isOnline = Match.current is OnlineMatch;
                 Match.current?.Leave(crashed ? MatchDisconnectMessages.CrashedReason : MatchDisconnectMessages.ManualLeaveReason, false);
+                // The goodbyes to the other players and the master server are sent from another thread, and exiting right away can lose them
+                if (isOnline) Thread.Sleep(100);
                 Options.main.SaveToFile();
             }
             finally

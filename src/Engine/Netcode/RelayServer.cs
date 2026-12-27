@@ -11,9 +11,12 @@ namespace Royale2D
         readonly object matchLock = new object();
         RelayServerMatch match;
         public bool disconnected => match.disconnected;
+        // Null for a LAN match
+        public readonly MatchRegistration? registration;
 
-        public RelayServer(MatchSettings settings, string hostJoinToken)
+        public RelayServer(MatchSettings settings, string hostJoinToken, MatchRegistration? registration = null)
         {
+            this.registration = registration;
             match = StartMatch(settings, hostJoinToken, OpenUdpServer());
         }
 
@@ -29,7 +32,7 @@ namespace Royale2D
 
         RelayServerMatch StartMatch(MatchSettings settings, string hostJoinToken, NetServer udpServer)
         {
-            settings.matchId = 1;
+            settings.matchId = registration == null ? 1 : registration.matchId;
             settings.matchName = MatchSettings.SanitizeMatchName(settings.matchName);
             var newMatch = new RelayServerMatch(this, settings, hostJoinToken, udpServer);
             newMatch.Start();
@@ -47,6 +50,13 @@ namespace Royale2D
             config.PingInterval = NetcodeConfig.PingIntervalSeconds;
             config.ConnectionTimeout = NetcodeConfig.RelayConnectionTimeoutSeconds;
             config.AcceptIncomingConnections = true;
+            if (registration != null)
+            {
+                config.EnableMessageType(NetIncomingMessageType.UnconnectedData);
+                // Lets Lidgren answer introductions. It can't check that they're from the master server, so anyone who knows this address
+                // can make it send a few small packets elsewhere
+                config.EnableMessageType(NetIncomingMessageType.NatIntroductionSuccess);
+            }
 #if DEBUG
             config.SimulatedMinimumLatency = NetcodeConfig.SimulatedMinimumLatency;
             config.SimulatedLoss = NetcodeConfig.SimulatedLoss;

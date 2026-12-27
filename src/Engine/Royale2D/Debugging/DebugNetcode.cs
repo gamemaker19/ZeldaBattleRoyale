@@ -7,6 +7,8 @@ namespace Royale2D
     public partial class Debug
     {
         public QuickStartType quickStartType;
+        // Quick started online matches go through the master server at this address, i.e. "localhost", instead of LAN
+        public string? quickStartMasterServerHost;
 
         // Chance (0-1) a sent packet is duplicated; real networks are near 0%, so 0.02+ is an aggressive stress test, not "typical".
         public float simulatedDuplicates;
@@ -99,7 +101,8 @@ namespace Royale2D
                 };
                 if (rngSeed != null) settings.rngSeed = rngSeed.Value;
                 ApplyForcedViewSettings(settings.gameModeSettings);
-                return OnlineMatch.Create(OnlineMatchLocalContext.CreateForLanHost(), settings);
+                return OnlineMatch.Create(quickStartMasterServerHost == null ? OnlineMatchLocalContext.CreateForLanHost()
+                    : OnlineMatchLocalContext.CreateForInternetHost(new InternetServerInfo(quickStartMasterServerHost, quickStartMasterServerHost)), settings);
             }, new MainMenu(), new MainMenu(), "QUICK CREATE"));
         }
 
@@ -110,7 +113,11 @@ namespace Royale2D
 
         OnlineMatch QuickJoinServerMatch()
         {
-            return OnlineMatch.Join(OnlineMatchLocalContext.CreateForLanJoin("localhost"));
+            if (quickStartMasterServerHost == null) return OnlineMatch.Join(OnlineMatchLocalContext.CreateForLanJoin("localhost"));
+
+            List<OpenMatchInfo> openMatches = MasterServerClient.GetOpenMatches(quickStartMasterServerHost, Options.main.GetRequestTimeoutSeconds());
+            if (openMatches.Count == 0) throw new Exception("No open matches found.");
+            return OnlineMatch.Join(OnlineMatchLocalContext.CreateForInternetJoin(new InternetServerInfo(quickStartMasterServerHost, quickStartMasterServerHost), openMatches[0].matchId));
         }
 
         void QuickStartReplay()
