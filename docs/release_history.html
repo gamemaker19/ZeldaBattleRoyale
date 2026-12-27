@@ -23,14 +23,28 @@
   <section class="panel prose" id="game">
     <h2><span class="gem"></span>Game Releases<span class="gem"></span></h2>
     <p>
-      Versions have two numbers. The first part, if incremented, breaks netcode and replay compat. The second part won't. So players with the same first number can play <a href="netplay.html">online</a> together and watch each other's replays, i.e. 12.0 and 12.3 can, but 12.3 and 13.0 can't.
+      Versions have two numbers. The first part, if incremented, breaks netcode and replay compat. The second part won't. So players with the same first number can play <a href="netplay.html">online</a> together and watch each other's replays, i.e. 2.0 and 2.1 can, but 2.0 and 1.0 can't.
     </p>
     <p>
-      The game has no plans for any content updates, so there is no number reserved for indicating "major updates" (though a fork of the game can add that if it wants with a third number in the beginning, i.e. 2.0.0)
+      The game has no plans for any content updates, so there is no number reserved for indicating "major content updates" (though a fork of the game can add that if it wants with a third number in the beginning, i.e. 2.0.0)
     </p>
 
     <p class="web-only">Every release is also on the <a data-github="releases">GitHub releases page</a>.</p>
 
+    <h3 id="v2.0">v2.0</h3>
+    <p class="web-only"><a data-github="releases/tag/v2.0">Download v2.0</a></p>
+    <ul>
+      <li>Fixed a rare crash that could occur from bot pathfinding.</li>
+      <li>Fixed the boomerang or hookshot sometimes going through walls if another was used at the same time in the match.</li>
+      <li>Fixed a bug where ledge jumps out of a roll could land inside walls.</li>
+      <li>Fixed an uncommon desync edge case with laggy spectators and disconnects.</li>
+      <li>Fixed chest placement in a Dark World shed that made nearby ledges unreliable.</li>
+      <li>Fixed some tile z-index issues in the OOT map.</li>
+      <li>Fixed most skins getting cut off while rolling.</li>
+      <li>Fixed stray palette colors showing beside characters in the up roll.</li>
+      <li>Fixed shopkeeper and other NPC yes/no prompts not showing your own key bindings.</li>
+      <li>Various help text and website improvements/clarifications.</li>
+    </ul>
     <h3 id="v1.0">v1.0</h3>
     <p class="web-only"><a data-github="releases/tag/v1.0">Download v1.0</a></p>
     <ul>
@@ -44,6 +58,11 @@
       The <a href="netplay.html#relay-server">relay server</a> has its own releases. Its first, left number must match that of the game, for compatibility, but the second, right number can be different. So 1.1 of game can play with 1.0 of relay, but 2.0 of game can't.
     </p>
 
+    <h3 id="relay-v2.0">v2.0</h3>
+    <p class="web-only"><a data-github="releases/tag/relay-v2.0">Download v2.0</a></p>
+    <ul>
+      <li>Updated for compatibility with v2.0 of the game. No other changes.</li>
+    </ul>
     <h3 id="relay-v1.0">v1.0</h3>
     <p class="web-only"><a data-github="releases/tag/relay-v1.0">Download v1.0</a></p>
     <ul>
