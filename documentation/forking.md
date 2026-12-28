@@ -64,7 +64,7 @@ Relay servers have to be redeployed on every BREAK bump, see [versioning.md](ver
 ## Assets and skins
 
 - **Exported assets** (`assets/sprites`, `assets/spritesheets`, `assets/maps`, `assets/music`) aren't in git. Export them from `asset_workspaces/` with the editors (music with AudioFileAdjuster, see `src/AudioFileAdjuster/readme.md`), see `src/Engine/readme.md` and `src/Editor/documentation/workspaces_and_export.md`. The official maps are in `asset_workspaces/map_workspaces` and the game's sprites in `asset_workspaces/sprite_workspace`.
-- **Asset checksums** (`AssetChecksums`, `WorkspaceChecksum`) compare players' map and sprite data before an online match and when loading a replay. A fork that changes official assets doesn't need a version bump for them, only `AppId` to stay apart from the original.
+- **Asset checksums** (`AssetChecksums`, `WorkspaceChecksum`) compare players' map and sprite data before an online match and when loading a replay. A fork that changes official assets should change `AppId` to stay apart from the original, and bump versions for later asset changes as described in [Versioning](versioning.md#asset-changes-need-a-bump-too).
 - **Skins** are versioned in `asset_workspaces/skin_workspace` and exported into `assets/skins` (not in git) by `src/SkinConversion/SkinExporter`, which the release build runs. The original's were downloaded from the ALTTPR (A Link to the Past Randomizer) skin collection. A fork can add or remove skin folders in the workspace by hand, see `src/SkinConversion/readme.md`. The workspace's `rejected_skins.json` lists skins the export leaves out.
 - **Raw assets** (sounds, music, images, fonts, shaders) are tracked in git under `assets/`.
 

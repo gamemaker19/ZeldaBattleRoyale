@@ -8,12 +8,12 @@ Every version number in the project, what it protects, and when to bump it. Chec
 |---|---|---|---|
 | Anything that can change how a match plays out: gameplay logic, the World update loop, bot logic, RNG draws, how map or sprite data is interpreted | Engine **and** relay server BREAK (resets PATCH) | `12.3` -> `13.0` | `src/Shared/Versions.cs` |
 | What goes over the network or into a replay file: input sync packets, `MatchSettings`, `ReplayData`, relay server protocol | Engine **and** relay server BREAK (resets PATCH) | `12.3` -> `13.0` | `src/Shared/Versions.cs` |
-| Anything else in the game (menus, rendering, audio, HUD, options, UI text, performance with identical results) | Engine PATCH | `13.0` -> `13.1` | `src/Shared/Versions.cs` |
+| Official map or sprite JSON data (tiles, instances, nav meshes, hitboxes, frame durations) | Engine **and** relay server BREAK (resets PATCH) | `12.3` -> `13.0` | `src/Shared/Versions.cs` |
+| Anything else in the game (images, menus, rendering, audio, HUD, options, UI text, performance with identical results) | Engine PATCH | `13.0` -> `13.1` | `src/Shared/Versions.cs` |
 | Something in the map or sprite editor that makes existing workspaces or exports need work to keep using, i.e. a workspace format change or an export format change that needs everything re-exported | `EditorVersion` MAJOR (resets MINOR) | `1.2` -> `2.0` | `src/Shared/Versions.cs` |
 | Anything else in the map or sprite editor: tools, scripts, export options, validations, fixes | `EditorVersion` MINOR | `1.1` -> `1.2` | `src/Shared/Versions.cs` |
 | Skin conversion output (`SkinConverter.cs`, `ZSprite.cs`, `RgbaImage.cs`) | `SkinConverter.Version`, then rerun the sprite editor's `gcs` script and export so `char.png` (the default skin) matches | `1` -> `2` | `src/SkinConversion/SkinConverter.cs` |
 | The encoded export format | `FormatVersion` | `1` -> `2` | `src/Shared/ExportedFile.cs` |
-| Only official map or sprite data (re-exported workspaces) | Nothing, the asset checksums catch it | | |
 
 A release only needs the biggest bump that applies: a release with both a gameplay change and a menu fix goes `12.3` -> `13.0`, not `12.4`. The relay server only gets a PATCH bump for its own fixes, i.e. engine `13.1` with relay server `13.0` is fine.
 
@@ -43,9 +43,12 @@ The game is deterministic lockstep (see `src/Engine/documentation/netcode/`): ev
 
 Things that don't: rendering, shaders, menus, sounds and music, HUD, options and controls, chat UI, logging, and performance changes that keep the simulation identical.
 
-### Asset changes don't need a bump
+### Asset changes need a bump too
 
-Players' map and sprite files are compared with checksums (`AssetChecksums`, `WorkspaceChecksum`): before joining an online match, against the host's, and when loading a replay, against the ones it was recorded with. A mismatch gives a clear error instead of a desync. So re-exporting an official map or the sprite workspace needs no version bump. Only code that changes how the same data plays out does.
+Players' map and sprite files are compared with checksums (`AssetChecksums`, `WorkspaceChecksum`): before joining an online match, against the host's, and when loading a replay, against the ones it was recorded with. A mismatch gives an error instead of a desync, but still means the two builds can't play together or share replays, so a release that changes official map or sprite JSON data needs a BREAK bump for clarity. The checksums are a safety net for custom assets, tampered files and forgotten bumps, not a replacement for one.
+
+- Images aren't part of the checksums, so a release that only changes those (or sounds and music) is a PATCH.
+- Map exports stamp `EditorVersion` into `map.json`, which is part of the map's checksum. So if `EditorVersion` changed since the last game release, the next one needs a BREAK bump even if no map was edited.
 
 ### Why two numbers
 
