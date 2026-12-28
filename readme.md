@@ -30,7 +30,7 @@ Please keep reports civil, and don't spam or re-open things.
 
 You're also free to fork/clone the repo and take it in your own direction (codebase is MIT, see license section at the bottom).
 
-See policies in FAQ of the help site for more details.
+See policies in FAQ of the help site for more details: https://gamemaker19.github.io/ZeldaBattleRoyale/faq.html
 
 ## Royale2D and Zelda Battle Royale
 
