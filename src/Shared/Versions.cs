@@ -22,7 +22,7 @@ namespace Shared
         // NOTE: both the engine version and relay server version MUST share everything but PATCH. This is enforced by the build script.
         // This invariant solves a lot of backcompat problems. It makes it very easy to detect when a replay or netcode compatibility will no longer work between components.
         // Any time you make a change that affects replay or netcode compatibility, you MUST bump BREAK. Error on the safe side if unsure.
-        public const string EngineVersion = "2.0";
+        public const string EngineVersion = "2.1";
         public const string RelayServerVersion = "2.0";
 
         // Everything but PATCH of the engine version (identical to the relay server's, per the invariant above)
