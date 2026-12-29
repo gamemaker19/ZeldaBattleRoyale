@@ -28,6 +28,7 @@ namespace Royale2D
         readonly bool originalShowGameActionsMenu;
         readonly bool originalShowRollMeter;
         readonly bool originalShowStatusMeter;
+        readonly bool originalShowInputDelay;
         readonly bool originalSkinVoices;
         readonly bool originalEmoteHidesSword;
         readonly OnlineChatSetting originalOnlineChat;
@@ -67,6 +68,7 @@ namespace Royale2D
             originalShowGameActionsMenu = Options.main.showGameActionsMenu;
             originalShowRollMeter = Options.main.showRollMeter;
             originalShowStatusMeter = Options.main.showStatusMeter;
+            originalShowInputDelay = Options.main.showInputDelay;
             originalSkinVoices = Options.main.skinVoices;
             originalEmoteHidesSword = Options.main.emoteHidesSword;
             originalOnlineChat = Options.main.onlineChat;
@@ -205,6 +207,7 @@ namespace Royale2D
             });
             menuOptions.Add(new BoolMenuOption("Roll Meter: ", () => Options.main.showRollMeter, (value) => { Options.main.showRollMeter = value; }) { helpText = "Shows a meter under your character while your roll recharges." });
             menuOptions.Add(new BoolMenuOption("Status Meter: ", () => Options.main.showStatusMeter, (value) => { Options.main.showStatusMeter = value; }) { helpText = "Shows bars under your character for how long you stay stunned, frozen or transformed." });
+            menuOptions.Add(new BoolMenuOption("Show Input Delay: ", () => Options.main.showInputDelay, (value) => { Options.main.showInputDelay = value; }) { helpText = "Shows your current input delay in online matches, in frames (60 per second) and milliseconds." });
             menuOptions.Add(new BoolMenuOption("Game Actions Menu: ", () => Options.main.showGameActionsMenu, (value) => { Options.main.showGameActionsMenu = value; })
             {
                 helpText = "Adds big map, emote, voice commands and bot takeover to the in-game menu, for controllers with few buttons."
@@ -284,6 +287,7 @@ namespace Royale2D
             Options.main.showGameActionsMenu = originalShowGameActionsMenu;
             Options.main.showRollMeter = originalShowRollMeter;
             Options.main.showStatusMeter = originalShowStatusMeter;
+            Options.main.showInputDelay = originalShowInputDelay;
             Options.main.skinVoices = originalSkinVoices;
             Options.main.emoteHidesSword = originalEmoteHidesSword;
             Options.main.onlineChat = originalOnlineChat;
@@ -343,6 +347,7 @@ namespace Royale2D
                 Options.main.showGameActionsMenu != originalShowGameActionsMenu ||
                 Options.main.showRollMeter != originalShowRollMeter ||
                 Options.main.showStatusMeter != originalShowStatusMeter ||
+                Options.main.showInputDelay != originalShowInputDelay ||
                 Options.main.skinVoices != originalSkinVoices ||
                 Options.main.emoteHidesSword != originalEmoteHidesSword ||
                 Options.main.onlineChat != originalOnlineChat ||

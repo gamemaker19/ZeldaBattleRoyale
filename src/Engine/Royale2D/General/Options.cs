@@ -39,6 +39,7 @@ namespace Royale2D
         public bool showGameActionsMenu;
         public bool showRollMeter;
         public bool showStatusMeter;
+        public bool showInputDelay;
         // Skins play their own sounds instead of the usual character sounds
         public bool skinVoices = PlaytestFlags.SkinVoicesOnByDefault;
         // The spin emote draws no sword, and its end sparkle comes from the hand, so new players don't mistake it for a spin attack

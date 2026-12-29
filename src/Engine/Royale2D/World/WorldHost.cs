@@ -163,12 +163,13 @@ namespace Royale2D
         public void AdjustDelayFromPing()
         {
             int highestOneWayMs = 0;
-            foreach (SyncedPlayerData player in match.players)
+            foreach (RemotePlayerSyncedInputs remotePlayer in inputSyncer.remotePlayers)
             {
                 // A disconnected player keeps their last ping
-                if (player.id == match.mainPlayer.id || player.disconnected) continue;
-                // Relayed inputs travel through both players' connections to the relay
-                int? oneWayMs = (match.mainPlayer.ping + player.ping) / 2;
+                if (remotePlayer.disconnected) continue;
+                // Dead players and spectators aren't waited on, so inputs reaching them late only sets their own view back
+                if (remotePlayer.noMoreInputs) continue;
+                int? oneWayMs = onlineMatch.GetInputRoundtripMs(remotePlayer.playerData) / 2;
                 if (oneWayMs != null && oneWayMs.Value > highestOneWayMs)
                 {
                     highestOneWayMs = oneWayMs.Value;
@@ -177,7 +178,8 @@ namespace Royale2D
 
             // Frames to cover the one way trip (rounded up), plus one for waiting on the receiver's next tick and one for jitter
             int targetDelayFrames = (highestOneWayMs * 60 + 999) / 1000 + 2;
-            targetDelayFrames = MyMath.Clamp(targetDelayFrames, MinDelayFrames, match.settings.maxDelayFrames);
+            targetDelayFrames = Math.Max(targetDelayFrames, MinDelayFrames) + onlineMatch.extraDelayFrames;
+            targetDelayFrames = Math.Min(targetDelayFrames, match.settings.maxDelayFrames);
 
             if (targetDelayFrames >= inputSyncer.delayFrames)
             {

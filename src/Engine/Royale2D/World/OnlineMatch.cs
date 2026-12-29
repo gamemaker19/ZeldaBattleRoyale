@@ -18,6 +18,11 @@ namespace Royale2D
         public OnlineMatchLocalContext localContext;
         public RelayServer? relayServer;              // If running the relay server in the same process, this is the object for it
 
+        // Extra frames of input delay the player picked for this match, which gives their inputs more time to reach the others. It doesn't help
+        // others' inputs get here. Not saved, so nobody is left with input lag from a match long ago
+        public int extraDelayFrames;
+        public static readonly List<string> ExtraDelayFramesOptions = ["0", "1", "2", "3", "4", "5", "6"];
+
         const int RestartJoinRetryDelayFrames = 60;
         // Early attempts are expected to fail until the host has created the restarted match, so this allows plenty of time for that
         const int MaxRestartJoinAttempts = 15;
@@ -797,6 +802,16 @@ namespace Royale2D
         {
             direct = udpInputSyncPeer?.IsConnected(recipientId) == true;
             viaRelay = !direct || udpInputSyncPeer!.ShouldAlsoSendViaRelay(recipientId, GetRelayRoundtripSeconds(recipientId));
+        }
+
+        // Round trip of the route inputs to this player rely on. If they're also sent via the relay, the direct connection is stalled
+        // or slower, so it's the relay's. Null if not measured yet
+        public int? GetInputRoundtripMs(SyncedPlayerData player)
+        {
+            GetInputRoutes(player.id, out _, out bool viaRelay);
+            ushort? directPing = viaRelay ? null : udpInputSyncPeer?.GetDirectPing(player.id);
+            // Relayed inputs travel through both players' connections to the relay
+            return directPing ?? mainPlayer.ping + player.ping;
         }
 
         // A direct message has a single recipient. A relayed one can list several, and the relay server copies it to each

@@ -118,6 +118,11 @@ namespace Royale2D
             {
                 selectAction = () => SetOnlineChat(((int)Options.main.onlineChat + 1) % Options.OnlineChatOptions.Count)
             });
+            menuOptions.Add(new ListMenuOption("Extra Input Delay: ", OnlineMatch.ExtraDelayFramesOptions, () => onlineMatch.extraDelayFrames, (index) => { onlineMatch.extraDelayFrames = index; }, wrap: true)
+            {
+                selectAction = () => { onlineMatch.extraDelayFrames = (onlineMatch.extraDelayFrames + 1) % OnlineMatch.ExtraDelayFramesOptions.Count; },
+                helpText = "Raise it if the match often waits for you. Adds input lag to you only, in frames."
+            });
             if (world.ShouldShowInGameSaveReplayOption())
             {
                 menuOptions.Add(new MenuOption("Save Replay", () => ReplayMenuActions.OpenSaveReplayMenu(world, this)));

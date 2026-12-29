@@ -661,11 +661,23 @@ namespace Royale2D
 
         const string VersionText = "v" + Versions.EngineVersion;
 
-        // The HUD's top right corner text in a match: the screenshot status while it's showing, else the FPS. Null if there's nothing to show
+        static readonly StringBuilder cornerText = new();
+
+        // The HUD's top right corner text in a match: the screenshot status while it's showing, else the FPS and input delay. Null if there's nothing to show
         public static StringBuilder? GetCornerText()
         {
             if (time < screenshotStatusEndTime) return screenshotStatusText;
-            return Options.main.showFps ? fpsText : null;
+
+            cornerText.Clear();
+            if (Options.main.showFps) cornerText.Append(fpsText);
+            // Means nothing once dead or spectating
+            if (Options.main.showInputDelay && Match.current is OnlineMatch { onlineWorldHost.inputSyncer: InputSyncer inputSyncer } match && match.world?.mainCharacter?.IsAlive() == true)
+            {
+                if (cornerText.Length > 0) cornerText.Append('\n');
+                int delayMs = (int)MathF.Round(inputSyncer.delayFrames * 1000 / 60f);
+                cornerText.Append("Delay: ").AppendFormatted(inputSyncer.delayFrames).Append(" (").AppendFormatted(delayMs).Append(" ms)");
+            }
+            return cornerText.Length > 0 ? cornerText : null;
         }
 
         // The capture is taken from the frame already rendered before the status text is set, so the text never ends up in it

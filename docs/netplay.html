@@ -298,6 +298,7 @@ zbr.example.com,Friday Night Server</code></pre>
       <li>Reduce the amount of human players in a match. A single bad connection can ruin it for all, and with more players, that's more likely. Also, more players means more network traffic and more potential congestion on slower networks.</li>
       <li>Play with players you have the lowest direct ping to.</li>
       <li>Be sure the "Direct Connections" option under "Netplay Settings" is enabled (it should be by default), because as mentioned, it can save a huge amount of input lag. The exception is a host whose upload can't keep up with lots of bots (see <a href="#bandwidth">Bandwidth requirements</a>).</li>
+      <li>If the match often waits for you, try raising "Extra Input Delay" under "Match Options" in the in-game menu. It can smooth over small lag spikes, but won't fix a bad connection. It adds input lag for you, and goes back to 0 each match.</li>
       <li>Prefer wired connections (i.e. Ethernet) and avoid downloads, streaming, or other congestion while playing.</li>
       <li>
         On Wi-Fi, use the 5 GHz network if your router has one, and sit close to it. On a laptop, plug it in or turn off Wi-Fi power saving, which can add delay spikes.
@@ -421,7 +422,7 @@ zbr.example.com,Friday Night Server</code></pre>
         For internet play, make sure the relay server is still running. Its console window should show a line like "Running ... relay server, version ...", with no errors after it.
         It saves what it's doing to a <code>logs</code> folder next to the relay server, and also prints it to that window if started with <code>--console-logs</code> (see <a href="#relay-logs">Logs and crashes</a>).
       </li>
-      <li>Make sure the relay server's version matches the game version everyone is playing.</li>
+      <li>Make sure the first number of the relay server's version matches the game version everyone is playing.</li>
       <li>For a server behind a home router, check the router still forwards the ports to it. Routers can give the server machine a different local IP after a restart, which breaks the forwarding.</li>
     </ul>
 
