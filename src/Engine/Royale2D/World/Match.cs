@@ -41,6 +41,8 @@ namespace Royale2D
         }
         public bool savedReplayAfterMatchEnd;
         public bool autoSavedLastReplayOnDeath;
+        // Picked on the first auto save, so the save at the end of the match replaces the one from when the player died
+        public FilePath? autoSaveReplayFilePath;
         // Background write of lastreplay.bin once the match is over. Never cleared, so it only runs once
         public Task<bool>? lastReplayFinalSaveTask;
         // Null for replays, which play back what was recorded instead, and for training, which is never saved as one

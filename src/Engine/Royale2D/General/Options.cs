@@ -25,6 +25,8 @@ namespace Royale2D
         public int GetTcpTimeoutSeconds() => longConnectWaitTime ? 10 : 4;
         public int GetUdpTimeoutSeconds() => longConnectWaitTime ? 20 : 10;
         public bool hideSpectateHelpText;
+        // Auto saves each match under its own name instead of over lastreplay.bin
+        public bool saveAllReplays;
         // While spectating or watching a replay, the view can zoom, and when zoomed out widens to the window even if the match doesn't allow widescreen
         public bool spectateWideView = true;
         // Each bot's mode, difficulty and behavior over it, in any match. Replays use what the replay recorded

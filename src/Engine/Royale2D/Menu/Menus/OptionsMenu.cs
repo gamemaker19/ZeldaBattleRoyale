@@ -22,6 +22,7 @@ namespace Royale2D
         readonly string originalHudLayout;
         private readonly bool originalHideSpectateHelpText;
         readonly bool originalSpectateWideView;
+        readonly bool originalSaveAllReplays;
         private readonly bool originalItemHotkeysUseItem;
         readonly bool originalSwapItemsWhenFull;
         private readonly bool originalShowBotDebugText;
@@ -62,6 +63,7 @@ namespace Royale2D
             originalHudLayout = Options.main.hudLayout;
             originalHideSpectateHelpText = Options.main.hideSpectateHelpText;
             originalSpectateWideView = Options.main.spectateWideView;
+            originalSaveAllReplays = Options.main.saveAllReplays;
             originalItemHotkeysUseItem = Options.main.itemHotkeysUseItem;
             originalSwapItemsWhenFull = Options.main.swapItemsWhenFull;
             originalShowBotDebugText = Options.main.showBotDebugText;
@@ -113,6 +115,10 @@ namespace Royale2D
             });
             menuOptions.Add(new BoolMenuOption("Skin Voices: ", () => Options.main.skinVoices, (value) => { Options.main.skinVoices = value; }) { helpText = "Plays the voices skins come with instead of the usual ones." });
             menuOptions.Add(new BoolMenuOption("Emote Sword: ", () => !Options.main.emoteHidesSword, (value) => { Options.main.emoteHidesSword = !value; }) { helpText = "Homage setting to show sword during the emote's spin. Off by default so it's not mistaken for a spin attack." });
+            menuOptions.Add(new BoolMenuOption("Save All Replays: ", () => Options.main.saveAllReplays, (value) => { Options.main.saveAllReplays = value; })
+            {
+                helpText = "Keeps the replay of every match you finish or die in, instead of only the last one."
+            });
             menuOptions.Add(new ListMenuOption("Online Chat: ", Options.OnlineChatOptions, () => (int)Options.main.onlineChat, (index) => { Options.main.onlineChat = (OnlineChatSetting)index; }, wrap: true)
             {
                 helpText = "Hides text chat, or text chat and voice commands, from you in online matches. You also can't send what's hidden."
@@ -281,6 +287,7 @@ namespace Royale2D
             Options.main.hudLayout = originalHudLayout;
             Options.main.hideSpectateHelpText = originalHideSpectateHelpText;
             Options.main.spectateWideView = originalSpectateWideView;
+            Options.main.saveAllReplays = originalSaveAllReplays;
             Options.main.itemHotkeysUseItem = originalItemHotkeysUseItem;
             Options.main.swapItemsWhenFull = originalSwapItemsWhenFull;
             Options.main.showBotDebugText = originalShowBotDebugText;
@@ -341,6 +348,7 @@ namespace Royale2D
                 Options.main.hudLayout != originalHudLayout ||
                 Options.main.hideSpectateHelpText != originalHideSpectateHelpText ||
                 Options.main.spectateWideView != originalSpectateWideView ||
+                Options.main.saveAllReplays != originalSaveAllReplays ||
                 Options.main.itemHotkeysUseItem != originalItemHotkeysUseItem ||
                 Options.main.swapItemsWhenFull != originalSwapItemsWhenFull ||
                 Options.main.showBotDebugText != originalShowBotDebugText ||

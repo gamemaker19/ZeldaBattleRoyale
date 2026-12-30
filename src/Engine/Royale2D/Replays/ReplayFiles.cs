@@ -117,7 +117,7 @@ namespace Royale2D
             {
                 ReplayFolder.CreateIfNotExists();
                 FilePath filePath = replayName == null
-                    ? GetUnusedReplayFilePath(match.settings.mapName, match is OnlineMatch ? "online" : "offline")
+                    ? GetUnusedReplayFilePath(match)
                     : ReplayFolder.AppendFile(replayName.Trim(), ReplayFileExtension);
 
                 if (replayName == null || !TryRenameFinalLastReplay(match, filePath))
@@ -175,7 +175,7 @@ namespace Royale2D
             }
 
             List<(string fileName, string text)>? botStories = SnapshotBotStories(match);
-            FilePath filePath = LastReplayFilePath;
+            FilePath filePath = match.autoSaveReplayFilePath ??= Options.main.saveAllReplays ? GetUnusedReplayFilePath(match) : LastReplayFilePath;
             // Not a .bin, so the replays menu never lists a half-written file
             FilePath tempFilePath = ReplayFolder.AppendFile(LastReplayName, "tmp");
             lastReplaySaveTask = lastReplaySaveTask.ContinueWith(_ =>
@@ -263,7 +263,7 @@ namespace Royale2D
 
             try
             {
-                LastReplayFilePath.MoveTo(newFilePath);
+                match.autoSaveReplayFilePath!.MoveTo(newFilePath);
                 lastReplaySaveTask = Task.FromResult(false);
                 return true;
             }
@@ -658,10 +658,11 @@ namespace Royale2D
             return false;
         }
 
-        static FilePath GetUnusedReplayFilePath(string mapName, string mode)
+        static FilePath GetUnusedReplayFilePath(Match match)
         {
+            string mode = match is OnlineMatch ? "online" : "offline";
             string timestamp = DateTime.Now.ToString("yyyyMMdd-HHmmss");
-            string baseFileName = timestamp + "-" + SanitizeFileNamePart(mapName) + "-" + mode;
+            string baseFileName = timestamp + "-" + SanitizeFileNamePart(match.settings.mapName) + "-" + mode;
             FilePath filePath = ReplayFolder.AppendFile(baseFileName, ReplayFileExtension);
             int suffix = 2;
             while (filePath.Exists())
