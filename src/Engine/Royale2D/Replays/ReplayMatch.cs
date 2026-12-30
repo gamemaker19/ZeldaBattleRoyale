@@ -86,6 +86,9 @@ namespace Royale2D
         int playbackSpeedIndex;
         // Separate from the menu pause, so closing the in-game menu doesn't resume a replay the viewer paused
         public bool viewerPaused;
+        // Everything replays draw over the game, except the desync warning
+        public bool overlayHidden;
+        bool wasMenuOpen;
 
         public string playbackSpeedText => PlaybackSpeedTexts[playbackSpeedIndex];
 
@@ -127,11 +130,18 @@ namespace Royale2D
             }
         }
 
-        // Item left/right and menu select tertiary go unused while spectating, unlike the other menu select buttons, which free look uses
+        // Item left/right, menu back and menu select tertiary go unused while spectating, unlike the other menu select buttons, which free look uses
         void UpdatePlaybackControls()
         {
+            // Menus update first, so the press that backs out of one would also count here
+            bool menuJustClosed = wasMenuOpen && Menu.current == null;
+            wasMenuOpen = Menu.current != null;
             if (Menu.current != null) return;
 
+            if (!menuJustClosed && world.fullscreenMap?.isOpen != true && Game.input.IsFreshPressed(Control.MenuBack))
+            {
+                overlayHidden = !overlayHidden;
+            }
             if (Game.input.IsPressed(Control.MenuSelectTertiary))
             {
                 viewerPaused = !viewerPaused;

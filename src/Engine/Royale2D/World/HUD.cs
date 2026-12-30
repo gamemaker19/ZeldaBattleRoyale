@@ -24,7 +24,7 @@ namespace Royale2D
         const int ReplayKillFeedOffsetY = -20;
         // Raises the kill feed on the big minimap screens so its bottom row clears their controls text at the screen bottom
         const int BigMinimapKillFeedOffsetY = -10;
-        static readonly string ReplayHotkeysText = $"{Control.MenuSelectTertiary}: Pause  {Control.ItemLeft}/{Control.ItemRight}: Speed";
+        static readonly string ReplayHotkeysText = $"{Control.MenuSelectTertiary}: Pause  {Control.ItemLeft}/{Control.ItemRight}: Speed  {Control.MenuBack}: Hide";
         // Rebuilt only when the shown second changes, rather than every frame
         int replayTimeTextSeconds = -1;
         string replayTimeText = "";
@@ -251,7 +251,7 @@ namespace Royale2D
             gui.SetNodeText("match-over-text", showOverLeave && world.match is not ReplayMatch ? Game.input.GetInputText(HudMocks.isActive ? HostSaveReplayMatchOverText : GetMatchOverText()) : default(TextSource));
             UpdateVictoryPlacement();
             // The gui is shared across matches, so this resets it outside replays too
-            killFeedNode.runtimeOffsetY = world.match is ReplayMatch ? ReplayKillFeedOffsetY
+            killFeedNode.runtimeOffsetY = world.match.worldHost is ReplayWorldHost { overlayHidden: false } ? ReplayKillFeedOffsetY
                 : world.IsBigMinimapScreenShown() ? BigMinimapKillFeedOffsetY
                 : 0;
             UpdateAlertNodes();
@@ -349,6 +349,11 @@ namespace Royale2D
                 {
                     gui.SetNodeText("alert2", Game.input.GetInputText($"{Control.MenuSelectPrimary}: Spectate"));
                 }
+            }
+            else if (world.match.worldHost is ReplayWorldHost { overlayHidden: true })
+            {
+                gui.SetNodeText("alert1", default(TextSource));
+                gui.SetNodeText("alert2", default(TextSource));
             }
             else
             {
@@ -791,7 +796,7 @@ namespace Royale2D
 
         void RenderReplayBar(Drawer drawer)
         {
-            if (world.match.worldHost is not ReplayWorldHost replayHost) return;
+            if (world.match.worldHost is not ReplayWorldHost { overlayHidden: false } replayHost) return;
 
             float progress = replayHost.maxRecordedFrameCount == 0 ? 1 : Math.Clamp((float)replayHost.frameNum / replayHost.maxRecordedFrameCount, 0, 1);
             float knobX = MathF.Round(ReplayBarX1 + (ReplayBarX2 - ReplayBarX1) * progress);
@@ -807,7 +812,7 @@ namespace Royale2D
                 replayTimeText = $"{seconds / 60}:{seconds % 60:00}";
             }
             drawer.DrawText(replayTimeText, ReplayBarX1, ReplayBarTextY, AlignX.Left, AlignY.Middle, FontType.Small);
-            drawer.DrawText(Game.input.GetInputText(ReplayHotkeysText), ReplayBarX2, ReplayBarTextY, AlignX.Right, AlignY.Middle, FontType.Small);
+            drawer.DrawText(Game.input.GetInputText(ReplayHotkeysText), ReplayBarX2, ReplayBarTextY, AlignX.Right, AlignY.Middle, FontType.Small, letterSpacing: -1);
         }
 
         void RenderChatInputIfActive(Drawer drawer)
@@ -871,11 +876,11 @@ namespace Royale2D
             {
                 drawer.DrawText(ReplayDesyncDetectedText, Game.HalfScreenW, Game.HalfScreenH, AlignX.Center, AlignY.Middle, color: SFML.Graphics.Color.Red);
             }
-            else if (world.match is ReplayMatch { isAtEnd: true })
+            else if (world.match is ReplayMatch { isAtEnd: true, worldHost: ReplayWorldHost { overlayHidden: false } })
             {
                 drawer.DrawText(EndOfReplayText, Game.HalfScreenW, Game.HalfScreenH, AlignX.Center, AlignY.Middle, color: SFML.Graphics.Color.White);
             }
-            else if (world.match.worldHost is ReplayWorldHost { viewerPaused: true })
+            else if (world.match.worldHost is ReplayWorldHost { viewerPaused: true, overlayHidden: false })
             {
                 drawer.DrawText(ReplayPausedText, Game.HalfScreenW, Game.HalfScreenH, AlignX.Center, AlignY.Middle, color: SFML.Graphics.Color.White);
             }
