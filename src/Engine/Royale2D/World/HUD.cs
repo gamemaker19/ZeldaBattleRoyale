@@ -811,8 +811,8 @@ namespace Royale2D
                 replayTimeTextSeconds = seconds;
                 replayTimeText = $"{seconds / 60}:{seconds % 60:00}";
             }
-            drawer.DrawText(replayTimeText, ReplayBarX1, ReplayBarTextY, AlignX.Left, AlignY.Middle, FontType.Small);
             drawer.DrawText(Game.input.GetInputText(ReplayHotkeysText), ReplayBarX2, ReplayBarTextY, AlignX.Right, AlignY.Middle, FontType.Small, letterSpacing: -1);
+            drawer.DrawText(replayTimeText, ReplayBarX1, ReplayBarTextY, AlignX.Left, AlignY.Middle, FontType.Small);
         }
 
         void RenderChatInputIfActive(Drawer drawer)
