@@ -372,7 +372,7 @@ namespace Royale2D
                     }
                     else if (world.CanEnterFreeLook() && world.CanChangeZoom())
                     {
-                        gui.SetNodeText("alert2", Game.input.GetInputText($"</>: change, {Control.Up}/{Control.Down}: zoom, {Control.MenuSelectPrimary}: Free look"));
+                        gui.SetNodeText("alert2", Game.input.GetInputText($"</>: change, ^/`: zoom, {Control.MenuSelectPrimary}: Free look"));
                     }
                     else if (world.CanEnterFreeLook())
                     {
