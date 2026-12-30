@@ -95,6 +95,14 @@ zbr.example.com,Friday Night Server</code></pre>
       You can give the match a name with "Match Name" under "Netplay Settings", which the match list shows next to the ID. It's only a label for spotting your match in the list, so others still join with the ID, and two matches can share a name.
       To keep your match out of the list, turn on "Private" under "Netplay Settings" when creating it. A private match is hidden from the match list and gets a random 5 digit ID instead of the lowest free number, so it's hard to stumble onto. It isn't password protected though: anyone who has the ID can still join. A match can't be made private after it's created.
     </p>
+
+    <h3 id="other-options">Other options</h3>
+    <p>
+      The above is not a comprehensive list of your netplay options. Computer networking, though very complex, is also very flexible. If you have the technical know how, you can use the <a data-github="">source code</a> to pursue combinations of the options above, or even experiment with new options and tools altogether.
+    </p>
+    <p>
+      For example, one option you can try is to pursue a "Master Server" architecture where instead of hosting the <a href="#relay-server">Relay Server</a> on the internet, you host a lightweight Master Server that simply connects computers directly, with the Relay Server running embedded/locally. This should be much cheaper to host, but it may not always be reliable and work for all connections/internet providers. A Github branch for this approach (which also demonstrates what the changes like AppId, display name, etc. for a <a href="modding_and_tools.html#forking">fork</a> could look like) can be found here: <a data-github="tree/experimental/master-server-prototype-rebased">master server prototype</a> (NOTE: this is just a prototype so may require further fixes/polish).
+    </p>
   </section>
 
   <section class="panel prose" id="host">
