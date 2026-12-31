@@ -23,7 +23,7 @@
   <section class="panel prose" id="game">
     <h2><span class="gem"></span>Game Releases<span class="gem"></span></h2>
     <p>
-      Versions have two numbers. The first part, if incremented, breaks netcode and replay compat. The second part won't. So players with the same first number can play <a href="netplay.html">online</a> together and watch each other's replays, i.e. 2.0 and 2.1 can, but 2.0 and 1.0 can't.
+      Versions have two numbers. The first part, if incremented, breaks netcode and replay compat. The second part won't. So players with the same first number can play <a href="netplay.html">online</a> together and watch each other's replays, i.e. 2.0 and 2.1 can, but 2.0 and 1.0 can't. Thus, minor version bumps are completely optional updates if others in your group have the same major version.
     </p>
     <p>
       The game has no plans for any content updates, so there is no number reserved for indicating "major content updates" (though a fork of the game can add that if it wants with a third number in the beginning, i.e. 2.0.0)
@@ -31,6 +31,14 @@
 
     <p class="web-only">Every release is also on the <a data-github="releases">GitHub releases page</a>.</p>
 
+    <h3 id="v2.2">v2.2</h3>
+    <p class="web-only"><a data-github="releases/tag/v2.2">Download v2.2</a></p>
+    <ul>
+      <li>Added a "Save All Replays" option to the general options, which keeps the replay of every match you finish or die in, instead of only the last one. Off by default.</li>
+      <li>Added a hotkey (the menu back key, Z by default) to hide and show the replay bar and text while watching a replay, useful for recording clips.</li>
+      <li>The spectate help text now shows arrows for the zoom keys, reducing clutter.</li>
+      <li>Various website improvements/clarifications.</li>
+    </ul>
     <h3 id="v2.1">v2.1</h3>
     <p class="web-only"><a data-github="releases/tag/v2.1">Download v2.1</a></p>
     <ul>
@@ -39,7 +47,7 @@
       <li>Added an "Extra Input Delay" option to the in-game "Match Options" menu, for online matches that often wait for you. Laggy players can try increasing this to reduce stuttering. It is reset to 0 on every new match.</li>
       <li>Added a "Show Input Delay" option to the interface options, useful for monitoring and troubleshooting input delay/lag.</li>
       <li>Various website clarifications.</li>
-      <li>Note: 2.1 and 2.0 should be fully compatible with each other, but only users on 2.1 will get input lag improvements.</li>
+      <li>Note: 2.1 and 2.0 should be fully compatible with each other, as usual, but keep in mind that only users on 2.1 will get the input lag improvements.</li>
     </ul>
     <h3 id="v2.0">v2.0</h3>
     <p class="web-only"><a data-github="releases/tag/v2.0">Download v2.0</a></p>

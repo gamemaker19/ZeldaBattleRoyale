@@ -9,22 +9,22 @@ After doing one, update its "Last run" with the date and commit, i.e. `2026-12-2
 ### General
 
 - Decide the final value of every playtest flag (`PlaytestFlags.cs` and `PlaytestFlagsHighPri.cs`), and make sure the help site matches
-  - Last run: 2026-12-29, dfb03de (no flags changed since v1.0)
+  - Last run: 2026-12-31, 3dddd58 (no flags changed since v1.0)
 - Ensure no leftover `RTODO`, `ANOW`, `ATODO`, or polish mode values (fields in `PolishData.cs`, which have to be burned into code)
-  - Last run: 2026-12-29, dfb03de
+  - Last run: 2026-12-31, 3dddd58
 - All changed maps need `apd`, `aga`, and `gmm` scripts re-run
   - Last run: 2026-12-27, dd4a18e, no maps changed since (`apd` and `aga` on OOT, `aga` on the dark world, the only maps changed since v1.0. `apd` on the dark world and `gmm` on both weren't needed, since the dark world only changed inside a house with no drop coords and OOT's main section looks identical. `gmm` shouldn't be run on the light and dark world, whose minimaps were not made with it and would be replaced)
 - Ensure new audio files added are normalized
-  - Last run: 2026-12-29, dfb03de (no audio added since v1.0)
+  - Last run: 2026-12-31, 3dddd58 (no audio added since v1.0)
 
 ### Writing
 
 - Vet `Tips.cs` for inaccuracies. (It can't be changed without a breaking update so is more important to get right than say, help site)
-  - Last run: 2026-12-29, dfb03de (no tips changed since v1.0)
+  - Last run: 2026-12-31, 3dddd58 (no tips changed since v1.0)
 - Be sure help site is up-to-date with changes
-  - Last run: 2026-12-29, dfb03de (only the changes since the last full pass, where every page was checked against the code, including the editor Help Guide)
+  - Last run: 2026-12-31, 3dddd58 (only the changes since the last full pass, where every page was checked against the code, including the editor Help Guide)
 - Ensure the help site's Custom Settings text (How to Play) and preset viewer (`docs/preset_viewer.js`) match the game
-  - Last run: 2026-12-29, dfb03de (no custom settings changed since v1.0)
+  - Last run: 2026-12-31, 3dddd58 (no custom settings changed since v1.0)
 
 ### Agentic Loops
 
@@ -41,7 +41,7 @@ After doing one, update its "Last run" with the date and commit, i.e. `2026-12-2
 ### Misc Investigations
 
 - Ensure saved options and controls from the previous version still load
-  - Last run: 2026-12-29, dfb03de (by reading the code: how they're saved and loaded hasn't changed since v1.0, and 2.1 only adds an option that's off by default. Not run with real files of older versions)
+  - Last run: 2026-12-31, 3dddd58 (by reading the code: how they're saved and loaded hasn't changed since v1.0, and 2.1 and 2.2 only add options that are off by default. Not run with real files of older versions)
 - Ensure no exploits/severe balance issues
   - Last run: 2026-12-24 (by reading the code. Not covered: tile by tile map checks for unreachable spots, and cheesing bots only lightly)
 - Ensure security: file system access and netcode vulnerabilities
@@ -51,5 +51,5 @@ After doing one, update its "Last run" with the date and commit, i.e. `2026-12-2
 - Ensure no sensitive information leaked in source code or Git history (credentials, PII, etc)
   - Last run: 2026-12-24. Nothing found
 - Dependencies have no known vulnerabilities (dotnet list package --vulnerable), and dependencies.md is current.
-  - Last run: 2026-12-29, dfb03de. NuGet scan clean
+  - Last run: 2026-12-31, 3dddd58. NuGet scan clean
 
